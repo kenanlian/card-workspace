@@ -1,0 +1,44 @@
+---
+title: Task view
+description: Browse, filter, sort, group, and edit checkbox tasks from Markdown notes.
+tags: [card-workspace, guides/tasks, features/task-view]
+workflow: [organize]
+---
+
+Use **Task view** at the top of navigation to switch the stream between note cards and tasks. The same switch works for folders, card boxes, outgoing links, and backlinks. Your mode is remembered on this device, and switching sources keeps it. In a single-pane layout, switching returns to the list; the task stream may first show **Reading tasks…** while Markdown files are checked.
+
+## Task cards
+
+Each card represents a root checkbox task. Nested checkbox tasks appear beneath it as subtasks; the footer reports their completed/total count. Plain list items are not cards. A checkbox nested under a plain bullet stays with its nearest checkbox ancestor, or becomes its own card if there is none. Only Markdown notes contribute tasks.
+
+Click a task’s text to open that line in its note using the normal card-opening behavior. Enter or Space does the same. Ctrl/Cmd-click and middle-click open a new tab. In the context menu, **Open task** uses the normal card-opening behavior, while **Open task in new tab** always opens another tab. Turn on **Show source note on task cards** to add a clickable note name to each card.
+
+Any checkbox status character other than a space counts as completed, including `[x]`, `[-]`, and `[/]`. Checking a task writes `[x]`; unchecking writes `[ ]`. Parent and child checkboxes are independent. Checking a task can also add today’s completion date when **Add completion date when checking off tasks** is enabled.
+
+Task text is shown without inline Markdown markers; links show their visible labels. Dates and a trailing block ID are omitted. Other task fields, such as priority and recurrence, remain part of the task text.
+
+## Find and organize tasks
+
+In task mode, the search box says **Filter tasks**. It matches a case-insensitive substring in the task text, nested subtasks, or note title. It is a local filter and does not use the full-text index. Existing tag and property filters still select source notes before their tasks are listed. For linked-note sources, the stream includes all tasks in associated Markdown notes, and tag and property browse filters pause.
+
+Use **Sort & group** to arrange tasks. The default is **Due date**, ascending, with **None** grouping. Sort fields are **Due date**, **Created date**, **Completed date**, **File**, and **Task text**. Missing dates stay last in either direction; ties keep note and line order. Groups include **None**, **File**, **Status**, **Tag**, **Wiki link**, **Due date**, **Created date**, and **Completed date**. Due-date groups are **Overdue**, **Today**, **Tomorrow**, **This week**, **Later**, and **No due date**; the week follows Obsidian’s first day of the week. Created-date and completed-date groups use **Day**, **Week**, **Two weeks**, **Month**, **Year**, or **Relative periods**, with tasks missing that date in a separate group. **Collapse all** and **Expand all** apply after groups exist.
+
+**Task status** filters for all, incomplete, or completed tasks. **Task dates** filters by created, completed, or due date, using a calendar week, reporting period, or custom inclusive range. Reporting periods use a configurable deadline weekday, initially Thursday; a Thursday deadline means Friday through Thursday. Select **Apply** to commit a date filter; cancelling or closing the form discards its draft. Each view keeps its own task filters while you switch sources or modes; they reset when that view closes. A task missing the selected date does not match. When a parent is filtered out, matching descendants attach to the nearest retained ancestor or appear as separate cards.
+
+Use **Copy results** to copy every task in the stream. Group headings and task menus also offer copy actions. Choose plain text, an unordered list, or a task list. Copies preserve task and group order, include nested tasks, and do not add source note names. **Preserve original task information** keeps inline Markdown and task dates in all formats; block IDs are always removed. Clipboard failures open selectable text for manual copying.
+
+Pins do not affect task mode, and task cards have no pin control; saved pins apply again in card mode. Bulk actions, note creation, and card-box management are also available again in note-card mode. On compact screens, copy and sort/group actions are under **More actions**.
+
+## Dates on task cards
+
+Each task line has **Created date** (➕), **Completed date** (✅), and **Due date** (📅) chips. Click a chip to set or clear the date. The calendar offers **Today**, **Tomorrow**, **Next Monday**, and **Clear**. On phones it opens as a bottom sheet; on other devices it opens beside the chip. A failed save leaves the picker open so you can retry.
+
+Dates are stored in the Markdown task line using Obsidian Tasks emoji syntax. A due date written with 📆 or 🗓 is read as a due date; editing it rewrites the marker as 📅. The first valid date of each kind is used. The default colors are blue for created, green for completed, yellow for due, and red for overdue open tasks. You can change each color in [Task view settings](../reference/settings.md#task-view).
+
+## Edit tasks in a note
+
+In Live Preview, **Enhanced task editing** adds date buttons at the end of task lines. The buttons set created, completed, and due dates using the same calendar as task cards. **Compact** shows unset dates on the hovered or current line; **Full** always shows all three. Choose **Chips** or **Dots** for their style. With **Hide task date text** on, valid date text is hidden except on the line being edited; the underlying Markdown does not change. Source mode and reading view keep the Markdown text and do not show date buttons.
+
+Run **Insert task or convert lines to tasks** from the command palette, assign a hotkey, or use Obsidian’s core Slash commands plugin. It converts the cursor line or selected lines in one undo step. It leaves headings, code fences, table rows, horizontal rules, and existing tasks unchanged. If **Add created date to new tasks** is on, the command adds today’s created date to tasks it creates or converts. With enhanced editing enabled, newly created editor checkboxes can also receive the date immediately.
+
+**Add completion date when checking off tasks** applies to task cards with enhanced editing either on or off. In the editor, it requires enhanced editing. An existing completion date is kept. Automatic editor date updates do not apply to paste, undo/redo, sync changes, or large edits. The date buttons do not appear in frontmatter, fenced code, or display math. See [Task view settings](../reference/settings.md#task-view) for the defaults and all related options.

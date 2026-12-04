@@ -5,36 +5,47 @@ tags: [card-workspace, reference/commands]
 workflow: [capture, gather, organize, reframe]
 ---
 
-Everyday work uses the ribbon, toolbar, right-click menus, and drag. The command palette opens the view and quick input, and provides search-index recovery rather than duplicating card navigation.
+Use the ribbon, toolbar, and context menus to work with cards. The command palette also opens quick input, converts Markdown lines to tasks, controls card-box draws, and provides search-index recovery.
 
 ## Ribbon and command palette
 
-The ribbon action **Open Card Workspace** opens the view: in the left sidebar on desktop, or as a page in the main workspace on phones and tablets.
+The ribbon action **Open Card Workspace** opens the view in Obsidian’s left sidebar on desktop, phones, and tablets.
 
 | Command id | Name |
 | --- | --- |
 | `open-view` | Open Card Workspace view |
 | `quick-input` | Open quick input |
+| `insert-task` | Insert task or convert lines to tasks |
+| `toggle-box-draw` | Draw cards: enter / exit |
+| `next-box-draw` | Draw cards: next group |
 | `show-folder-card-search-index-status` | Show Card Workspace local search index lifecycle status |
 | `recover-folder-card-search-index` | Recover Card Workspace local search index lifecycle |
 | `rebuild-folder-card-search-index` | Rebuild Card Workspace local search index from notes |
 | `clear-reset-folder-card-search-index` | Clear and reset Card Workspace local search index state |
 
-**Open quick input** opens a new draft each time; it is unavailable where quick input is not supported. A global shortcut that works from other apps can be set in [Settings](./settings.md#quick-input). The final four commands are recovery tools for the local index. Normal queries use **Search notes** in the panel; see [Browsing cards](../guides/browsing-cards.md).
+**Open quick input** appears on supported devices. It opens a new draft on desktop and reuses an open draft on mobile. On desktop, set the shortcut for opening drafts from other apps in [Quick input settings](./settings.md#quick-input).
+
+**Insert task or convert lines to tasks** acts on the cursor line or selected lines in an active Markdown editor. It works with **Enhanced task editing** turned off and can be assigned a hotkey or run through Obsidian’s core Slash commands plugin. See [Task view](../guides/task-view.md#edit-tasks-in-a-note).
+
+**Draw cards: enter / exit** is available when Card Workspace is the active view and a card box is showing note cards. **Draw cards: next group** requires an active **Random each time** or **Complete a round** draw, a nonempty pool, a clear search field, and no pending draw operation. See [Card boxes](../guides/card-boxes.md).
+
+The final four commands manage the local search index. To search notes, use **Search notes** in the panel. See [Browsing cards](../guides/browsing-cards.md).
 
 ## Toolbar
 
 The toolbar exposes **New**, **Sort & group**, bulk mode, active filter counts with **Clear filters**, and search according to the active source.
 
-Inside a [linked-note source](../guides/linked-notes.md), it also provides **Pin to this note** / **Resume following the active note** and **Save as card box…**. On phones, the current source and its filters appear in Obsidian’s page header instead.
+Inside a card box, use the dice button to start drawing. Inside a linked-note source, the toolbar also offers **Pin to this note** or **Resume following the active note**, and **Save as card box…**. On phones and compact tablets, the current source stays in the toolbar and **More actions** contains sorting and grouping and actions for the current source, including **Draw cards** in a card box. See [Linked notes](../guides/linked-notes.md) and [Phones and tablets](../guides/mobile.md).
+
+In task view, the toolbar offers **Task status**, **Task dates**, **Copy results**, **Sort & group**, and **Filter tasks**. On compact layouts, copying and sorting or grouping are under **More actions**.
 
 ## Navigation header
 
-From left to right, the navigation header offers **Expand all** / **Collapse all**, the search icon that shows **Filter navigation…**, and the paper-plane button that opens [quick input](../guides/quick-input-and-templates.md#quick-input). **Collapse navigation** gives the cards the full panel width.
+The navigation header offers the **Task view** switch, **Expand all** or **Collapse all**, the search icon that shows **Filter navigation…**, and the paper-plane button that opens quick input. In a single-pane layout, use the toolbar’s navigation button to reach these controls. See [Quick input and templates](../guides/quick-input-and-templates.md#quick-input).
 
 ## Navigation menus
 
-Right-click a section header or row in the navigation pane. On touch screens, use the row’s menu button or long-press it.
+Right-click a section header or row in the navigation pane. On touch screens, tap its menu button. Long-press a sortable row to start dragging.
 
 - **Sections** — collapse or expand, move up, move down, or hide the section
 - **Folders** — create notes, folders, canvases, Excalidraw files, or bases; rename, duplicate, move, copy paths, reveal, search, include subfolders, sort child folders, reveal the active note’s folder, expand or collapse trees, change the icon, favorite, hide, or delete

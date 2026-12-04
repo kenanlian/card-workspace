@@ -1,6 +1,7 @@
 import {
   COMMUNITY_PLUGIN,
   RELEASES,
+  CURRENT_RELEASE,
   REPO,
   VERSION,
   docsHref as docs,
@@ -146,7 +147,7 @@ export const landing: Record<Locale, LandingCopy> = {
   en: {
     version: VERSION,
     versionTitle: versionTitle.en,
-    versionHref: RELEASES,
+    versionHref: CURRENT_RELEASE,
     themeLabel: 'Switch color theme',
     languageMenuLabel: 'Choose language',
     languageHref: homeHref('zh'),
@@ -175,7 +176,7 @@ export const landing: Record<Locale, LandingCopy> = {
       kicker: 'Capture',
       title: 'Catch the thought before it slips away.',
       body:
-        'Open quick input from the navigation header, the command palette, or a global shortcut that works from any app. Each draft is a small window that stays on top: write the note, add a title, tags, and properties, pick a folder and card boxes, then press Ctrl/Cmd+Enter. For notes you write again and again, keep templates in navigation with the date and time filled in.',
+        'Open quick input from navigation or the command palette. On desktop, a global shortcut also opens a draft from another app. Start blank or load a template with the date filled in and the cursor where you want to write. Choose a folder and card boxes, then send the note.',
       labels: ['Floating windows', 'Global shortcut', 'Tags + properties', 'Send to card boxes', 'Templates'],
       mediaAlt:
         'Demo: the paper-plane button in the navigation header opens a quick input window beside the card sidebar; a title and a one-line idea are typed and an “idea” tag is added, and after Ctrl+Enter the new note appears at the top of the card stream.',
@@ -236,7 +237,7 @@ export const landing: Record<Locale, LandingCopy> = {
       kicker: 'Search locally',
       title: 'Find the passage, not just the filename.',
       body:
-        'Search the current folder, card box, outgoing links, or backlinks with a local full-text index. Each card shows short excerpts around its hits with the matches highlighted, plus a hit count; click an excerpt to open the note at that passage. Recent queries stay in the search history, and vault content never leaves your device.',
+        'Search titles or include body text in the current folder, card box, outgoing links, or backlinks. Sort by relevance, match count, or file dates. Expand body hits on a card and click a passage to open it in the note. Recent queries stay in the search history, and vault content never leaves your device.',
       labels: ['Current source only', 'Hit excerpts', 'Click to jump', 'Search history', 'Local index'],
       mediaAlt:
         'Demo: searching “interruption” in the card sidebar finds 9 notes with highlighted excerpts and per-note hit counts; clicking an excerpt opens the note at that passage.',
@@ -269,7 +270,7 @@ export const landing: Record<Locale, LandingCopy> = {
       body:
         'Card Workspace stays compact, predictable, and close to Obsidian’s own file model.',
       items: [
-        { title: 'Arrange the stream', body: 'Sort, group by folder, tags, tasks, or properties, and pin the notes you need within each group.' },
+        { title: 'Review tasks across notes', body: 'Switch to task view to see checkboxes from the current source, filter by due date, and check off tasks in their original notes.' },
         { title: 'Create in context', body: 'New notes inherit the selected tags and properties; create one inside a card box and it joins the box.' },
         { title: 'Return quickly', body: 'Favorite folders, files, tags, and card boxes, reveal the active note’s folder, and expand or collapse every section at once.' },
         { title: 'Tidy the navigation', body: 'Hide the sections and items you don’t use, and keep tags safe: renames and deletes update notes, filters, favorites, and card-box rules.' },
@@ -300,7 +301,7 @@ export const landing: Record<Locale, LandingCopy> = {
   zh: {
     version: VERSION,
     versionTitle: versionTitle.zh,
-    versionHref: RELEASES,
+    versionHref: CURRENT_RELEASE,
     themeLabel: '切换颜色主题',
     languageMenuLabel: '选择语言',
     languageHref: homeHref('en'),
@@ -329,7 +330,7 @@ export const landing: Record<Locale, LandingCopy> = {
       kicker: '记录',
       title: '想法一冒出来，就先记下。',
       body:
-        '从导航栏顶部、命令面板，或在任何软件里按下全局快捷键，都能打开快速输入。每个草稿都是一个置顶的小窗口：写下内容，按需添加标题、标签和属性，选好文件夹和卡片盒，按 Ctrl/Cmd+Enter 发送。经常重复写的笔记，可以存成导航里的模板，日期和时间自动填好。',
+        '从导航栏或命令面板打开快速输入。桌面端还可以在其他应用中用全局快捷键打开草稿。可以从空白开始，也可以载入模板，让日期自动填好，光标停在要写的位置。选好文件夹和卡片盒后即可发送。',
       labels: ['独立小窗口', '全局快捷键', '标签与属性', '发送到卡片盒', '模板'],
       mediaAlt: '演示：点击导航栏顶部的纸飞机按钮，卡片侧栏旁打开一个快速输入窗口；输入标题和一句想法，添加“想法”标签，按下 Ctrl+Enter 后，新笔记出现在卡片流顶部。',
       caption: '写下、加标签、发送；新卡片已经在卡片流里等着了。',
@@ -384,7 +385,7 @@ export const landing: Record<Locale, LandingCopy> = {
       kicker: '本地搜索',
       title: '找到正文里的那句话，而不只是文件名。',
       body:
-        '在当前文件夹、卡片盒、出链或反链中使用本地全文搜索。它针对连续中文文本做了专门优化，也支持中英文混合查询。每张卡片显示命中处的短片段并高亮命中词，附带命中数；点击片段即可打开笔记并定位到原文。最近的查询保存在搜索历史中，仓库内容全程不离开本机。',
+        '在当前文件夹、卡片盒、出链或反链中搜索标题，也可以同时搜索正文。支持中英文混合查询，结果可按相关性、命中数或文件时间排序。展开卡片中的正文命中片段，点击即可定位到原文。最近的查询保存在搜索历史中，仓库内容全程不离开本机。',
       labels: ['连续中文检索', '中英文混合查询', '命中片段', '点击定位', '搜索历史'],
       mediaAlt: '演示：在卡片侧栏搜索“打断”，找到 9 篇笔记，摘要高亮命中并显示每篇命中数；点击摘要片段即打开笔记并定位到原文。',
       caption: '高亮片段说明每篇为何命中；点击片段，直达原文位置。',
@@ -413,7 +414,7 @@ export const landing: Record<Locale, LandingCopy> = {
       title: '让工作区持续顺手的细节。',
       body: 'Card Workspace 保持紧凑、可预测，也始终贴近 Obsidian 原有的文件模型。',
       items: [
-        { title: '整理卡片流', body: '按文件夹、标签、任务或属性分组，折叠分组，并在组内置顶需要的笔记。' },
+        { title: '集中查看任务', body: '切换到任务视图，查看当前来源中各篇笔记的任务。按截止日期筛选，在卡片上勾选即可更新原笔记。' },
         { title: '就地新建', body: '新笔记自动带上当前选中的标签和属性；在卡片盒里新建，笔记直接加入该盒子。' },
         { title: '快速返回', body: '收藏文件夹、文件、标签和卡片盒，定位当前笔记所在的文件夹，也能一键展开或折叠全部分区。' },
         { title: '整理导航', body: '隐藏用不到的分区和条目；重命名或删除标签时会同步更新笔记、筛选、收藏与卡片盒规则。' },

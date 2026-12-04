@@ -5,17 +5,17 @@ tags: [card-workspace, guides/mobile]
 workflow: [gather, reframe]
 ---
 
-Card Workspace runs on Android and iOS/iPadOS with Obsidian 1.11.4 or later. Folders, card boxes, linked notes, search, quick input, and templates work as on desktop; the layout and a few interactions adapt to touch.
+Card Workspace runs on Android and iOS/iPadOS with Obsidian 1.11.4 or later. It opens in Obsidian’s left sidebar and uses a compact toolbar and touch-friendly navigation. Folders, card boxes, linked notes, search, quick input, and templates work as on desktop.
 
 ## Open the view
 
-Tap the ribbon icon or run **Open Card Workspace view** from the command palette. On mobile the view opens as a page in the main workspace, and later openings reuse the same page. Enabling the plugin does not open a page by itself. On startup, Card Workspace restores the last folder you browsed.
+Tap the ribbon icon or run **Open Card Workspace view** from the command palette. Mobile opens the view in the left sidebar. If you already have a Card Workspace page in the main workspace, the plugin moves it to the sidebar after its replacement is ready; later openings reuse the sidebar view. Enabling the plugin does not open a page by itself. On startup, Card Workspace restores the last folder and clears the active card box.
 
 ## Phone layout
 
-Phones show one card column. Navigation opens in a dialog; choosing a folder, box, or link direction closes it. Obsidian’s page header shows the current source and its active tag and property filters in place of the toolbar’s scope line.
+Phones show one card column and a single-row toolbar with navigation, the current source, **New**, search, and **More actions**. Navigation opens in the sidebar itself; choose a folder, box, link direction, or filter, then return to the cards. **More actions** contains sorting and grouping, bulk selection, and actions for the current source. On compact tablets, this toolbar appears when the card pane is narrower than 640 pixels. The toolbar stays visible even when Obsidian’s **Auto full screen** setting is on.
 
-With Obsidian’s **Auto full screen** setting turned on, scrolling the cards hides the header, bottom navigation, and toolbar, just as it does for notes. Scroll up or tap to bring them back.
+After a card opens successfully in the main workspace, the mobile sidebar collapses to reveal the note. Failed or superseded opens leave it available.
 
 ## Tablet layout
 
@@ -23,7 +23,7 @@ Tablets show the source in the toolbar. They use two panes when the view is at l
 
 ## Menus and long press
 
-Each card and navigation row has a menu button for the actions you would right-click on desktop. A 500 ms long press opens the same menu; moving more than 8 pixels or scrolling cancels it. Pins, bulk selection, and manual ordering use the same actions as on desktop.
+Each card and navigation row has a menu button for the actions you would right-click on desktop. A 500 ms long press on a card also starts a drag; moving more than 8 pixels or scrolling before activation keeps ordinary scrolling in control. Pins, bulk selection, and manual ordering use the same actions as on desktop. In bulk mode, **New** becomes an exit button; the selection count and bulk actions remain below the toolbar.
 
 ## Insert and copy card content
 
@@ -37,7 +37,7 @@ If you edit, close, switch, or rename that note in the meantime, insertion is re
 
 ## Drag on touch screens
 
-Long-press a card or a sortable navigation row for 500 ms to start dragging. Moving or scrolling before then keeps ordinary scrolling. On a single-pane layout, dragging a card opens the navigation dialog so you can drop it on a folder, tag, property value, or card box; the dialog closes when the drag ends. A second finger cancels the drag.
+Long-press a card or a sortable navigation row for 500 ms to start dragging. Moving or scrolling before then keeps ordinary scrolling. On a single-pane layout, dragging a card opens navigation in the sidebar so you can drop it on a folder, tag, property value, or card box. A second finger cancels the drag.
 
 ## Quick input
 

@@ -19,7 +19,7 @@ New notes start blank. To start with an empty `tags` property instead, change **
 
 ## Quick input
 
-Select the paper-plane button at the right of the navigation header, or run **Open quick input** from the command palette. Each opening creates a new blank draft.
+Select the paper-plane button at the right of the navigation header, or run **Open quick input** from the command palette. New drafts start blank unless you set a default template.
 
 On desktop, every draft is its own small window with a colored frame. Several drafts can stay open at once, even while the main Obsidian window is minimized. Drag the three-dot grip at the top to move a draft, and drag its edges or corners to resize it. The pin button at the bottom left keeps that window on top; it starts on for every new draft. Clicking elsewhere keeps the draft; **Cancel** discards it.
 
@@ -36,9 +36,17 @@ Type the note body; Enter inserts a new line and **Ctrl/Cmd+Enter** sends. Input
 - **Card boxes** — choose one or more boxes; the note is added to all of them when sent. Existing memberships are never removed.
 - **Add tags** and **Add property** — edit frontmatter with Obsidian’s own Properties editor. **Ctrl+;** adds a property even when its button is hidden. Properties left completely empty are not saved.
 
-All five controls are shown by default. Hide the ones you do not need under **Settings → Card Workspace → Quick input → Input fields**; hiding a control does not disable its keyboard shortcut. Changes apply to drafts opened afterwards.
+These five controls are shown by default. Use **Settings → Card Workspace → Quick input → Input fields** to change which controls appear in new drafts. Keyboard shortcuts also work for hidden controls.
 
 After a successful send, the draft closes and shows where the note was saved, without opening it. If sending fails, the draft is kept exactly as it was so you can try again. Drafts live only in memory: they do not survive closing the window through the operating system, quitting Obsidian, or restarting.
+
+### Start a draft from a template
+
+Under **Settings → Card Workspace → Quick input**, set **Default quick input template** to a registered template. New drafts use its title, body, YAML properties, and save folder, even when the title and folder fields are hidden. **No template** is the default.
+
+To pick a template for one draft, turn on **Show template selector** under **Input fields**. It is off by default. Select the **Templates** button below the editor to search your registered templates or choose **No template** to clear the template content and restore the draft’s original title and folder defaults. Switching a draft with edits asks for confirmation. Your choice applies to that draft only, and the configured default applies even with the selector hidden.
+
+Quick input reads the latest template, including unsaved edits, and expands date and time variables when it loads the template. If the template or its destination is unavailable, the draft stays as it was and shows a notice.
 
 ### When a note with that title exists
 
@@ -58,7 +66,7 @@ Under **Settings → Card Workspace → Quick input** you can set each new draft
 
 ### On phones and tablets
 
-Quick input opens as an Obsidian dialog: full screen on phones, centered on tablets. There is one draft at a time. Closing a changed draft asks for confirmation. Window size, color, and the global shortcut are desktop-only settings.
+On phones and tablets, open navigation in the left sidebar to reach the paper-plane button. Quick input opens as a full-screen dialog on phones and a centered dialog on tablets. Opening quick input again focuses the current draft. The default template and template selector work on mobile, too. Closing a changed, nonempty draft asks for confirmation. Window size, color, and the global shortcut are desktop-only settings.
 
 ## Templates
 
@@ -74,7 +82,7 @@ To use a Markdown file you already have, or one synced from another device, righ
 
 ### Use a template
 
-Click a template in navigation. If no note with the template’s title exists in its folder, a new note is created from the full template. If one exists, the template body is inserted into it and its properties and text are kept; **Insert position in an existing note** in the template’s menu chooses the start of the body or the end of the note (default). The note opens in editing mode with the cursor at the end of the inserted text.
+Click a template in navigation. If no note with the template’s title exists in its folder, a new note is created from the full template. If one exists, the template body is inserted into it, preserving the note’s properties and existing text. **Insert position in an existing note** in the template’s menu chooses the start of the body or the end of the note (default). The note opens in editing mode.
 
 Each click reads the latest version of the template, including unsaved edits.
 
@@ -82,10 +90,14 @@ Each click reads the latest version of the template, including unsaved edits.
 
 `{{date}}` and `{{time}}` in the title or body insert the current date and time, using the formats chosen in the template’s menu. To use another format at one spot, write `{{date:YYYY-MMMM-DD}}` or `{{time:HH:mm}}`, as in Obsidian’s Templates plugin. All variables in one note use the same moment. Characters that cannot appear in filenames become `-`, so date slashes never create folders.
 
+### Choose where typing starts
+
+Write `{{cursor}}` once in the template body where you want to start typing. For example, `Summary: {{cursor}}` places the cursor after the space that follows the colon. The marker disappears when you load the template in desktop or mobile quick input, create a note from it, or insert it into an existing note. Without a marker, the cursor goes to the end of the template text, immediately before the original body if you insert at the start.
+
+Saving a registered template with multiple markers shows a reminder to remove the extras. If you use it before correcting it, the first marker sets the cursor and all markers in the body are removed. Markers in filenames and YAML properties stay as literal text.
+
 ### Manage templates
 
 The template’s menu edits the file, renames the template, changes its note folder or date and time formats, and deletes it. **Delete template** uses Obsidian’s normal delete flow; cancelling keeps the template.
 
 All template files live in **Template storage folder** under **Settings → Card Workspace → New notes and templates**, `Card Workspace Templates` by default. Choose another folder and select **Apply** to move every template there, keeping filenames and content. A missing folder is created; if a file is missing or a name conflicts, nothing is overwritten and the move stops. Template files are ordinary Markdown notes, so they also appear in cards, search, and Obsidian’s file explorer.
-
-Quick input does not use templates.

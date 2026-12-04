@@ -26,7 +26,7 @@ Excerpts preserve light cues for headings, code, link text, list markers, and ta
 
 Cards containing tasks show **completed / total** in the footer, such as `2/5`. Notes without tasks have no task footer. Completed and open tasks use aligned checkboxes in the excerpt.
 
-If a Markdown note has no previewable text near the top, the card shows **No previewable text near the top.** Control the excerpt height with **Preview lines** in [Settings](../reference/settings.md): 0–8 lines, default 5. **0** hides the ordinary excerpt; a search with body hits still shows its snippets.
+If a Markdown note has no previewable text near the top, the card shows **No previewable text near the top.** Control the excerpt height with **Preview lines** in [Settings](../reference/settings.md): 0–8 lines, default 5. **0** hides the ordinary excerpt and card images; diagram previews still appear while browsing. A search with body hits still shows its snippets, but search results hide both card images and diagrams.
 
 Scrolling is virtualized, and excerpts load on demand. Content fills in progressively when you switch folders or first open a large source.
 
@@ -48,7 +48,7 @@ Canvas cards draw text, file, link, and group nodes and their connections from t
 
 Excalidraw cards show an SVG exported next to the drawing: `Drawing.svg` or `Drawing.excalidraw.svg`. If neither exists, turn on SVG auto-export in the Excalidraw plugin, then edit and save the drawing once, or export an SVG by hand. Turning on auto-export alone does not create exports for existing drawings. The drawing’s background is removed in the preview so it matches the card.
 
-Diagrams always appear below the title at full size, independently of the card image settings. Canvas files and SVG exports larger than 512 KiB show a message instead, and a canvas preview draws at most 200 nodes and 400 connections.
+When browsing a folder or card box, diagrams appear below the title with the whole image visible, independently of the card image settings. Search results hide diagram previews. Canvas files and SVG exports larger than 512 KiB show a message instead, and a canvas preview draws at most 200 nodes and 400 connections.
 
 ## Card images
 
@@ -74,9 +74,11 @@ Click a card to open its note. Switch notes in the editor and a matching card is
 
 The toolbar action **Toggle search** opens **Search notes** for the current folder, card box, outgoing-links source, or backlinks source. Matching text is highlighted on Markdown cards, and each card keeps its hit count.
 
-Body hits appear as separate snippets in source order, using the same lightweight list, task, heading, code, and link cues as an ordinary excerpt. Each snippet occupies two lines. [Settings](../reference/settings.md#maximum-search-hit-snippets-in-each-card-preview) chooses how many snippets a card shows: 1–5, default 2. Overlapping contexts are merged, and a short hit line continues into the following prose. Click a snippet, or press Enter or Space while it is focused, to open that hit in the note’s current editing or reading mode.
+Body hits appear as separate snippets in source order, using the same lightweight list, task, heading, code, and link cues as an ordinary excerpt. Each snippet occupies two lines. [Settings](../reference/settings.md#default-search-hit-snippets-in-each-card-preview) chooses how many snippets each card shows by default: 1–5, default 2. Expand the remaining hits on an individual card with **N more matching passages**; expanded cards can show 20 more at a time or collapse the matches. Overlapping contexts are merged, and a short hit line continues into the following prose. Click a snippet, or press Enter or Space while it is focused, to open that hit in the note’s current editing or reading mode.
 
 A title-only match highlights the title and keeps the opening excerpt. Clearing the query restores the source’s preview; see [Linked notes](./linked-notes.md) for link-context previews.
+
+The search controls also let you choose **Search fields** (**Title and body** or **Title only**) and **Search result order**: **Relevance** (the default), **Match count (high to low)**, **Match count (low to high)**, **Modified time (newest first)**, **Modified time (oldest first)**, **Created time (newest first)**, or **Created time (oldest first)**. Title-only search matches names without searching note bodies. These controls set search matching and order independently of **Sort & group**.
 
 **Search history** remembers the 30 most recent queries across card views. While you type, it offers up to six matching entries. Delete one entry, or choose **Clear history**. Closing search or clearing the query stores the current text first. Suggestions stay hidden when nothing in the history matches.
 
@@ -91,15 +93,16 @@ The local index persists across restarts. An unchanged vault reuses it to avoid 
 
 Open **Sort & group** on the toolbar. Folder cards sort by edited time, created time, or filename, in ascending or descending order. Outgoing links and backlinks add **Reference count** and each remember their own sort; both default to reference count, highest first. See [Linked notes](./linked-notes.md).
 
-Folder sources share one global grouping. A [card box](./card-boxes.md) keeps its own sort and grouping. Grouping options are:
+Folder and linked-note sources share one global grouping. A [card box](./card-boxes.md) keeps its own sort and grouping. Grouping options are:
 
 - **Folder** — group by the note’s parent folder.
 - **Tag** — group by the complete tag set, rather than the first tag. `#research` and `#research #draft` form different groups; the order of tags within the same set does not matter.
 - **Task status** — **Incomplete tasks**, **All tasks complete**, and **No tasks**.
 - **Property** — group by an enabled frontmatter property; see [Property filters](./property-filters.md) for the steps.
+- **Created time** or **Edited time** — group by file creation or modification time. Choose **Day**, **Week**, **Two weeks**, **Month**, **Year**, or **Relative periods**. Weeks start on Monday; two-week periods are anchored to Monday, January 5, 1970. Relative periods are **Future**, **Today**, **Yesterday**, **Past 7 days**, **Past 30 days**, **Older**, and **Unknown time**.
 - **Card box rule** — available only inside a box. A note matching several rules belongs to the first matching rule; manually added notes that match no rule enter **Manually added**.
 
-Order groups by the default sequence, name, or card count, ascending or descending. Headers show the grouping dimension, values, and count, and can be collapsed individually; the menu can collapse or expand all groups. While scrolling through a long group, its header stays at the top of the card stream until that group leaves the viewport.
+Time groups default to **Day**. Order groups by the default sequence, name, or card count, ascending or descending. Headers show the grouping dimension, values, and count, and can be collapsed individually; **Collapse all** and **Expand all** in Sort & group act on every group. While scrolling through a long group, its header stays at the top of the card stream until that group leaves the viewport.
 
 ## Pins
 

@@ -5,7 +5,7 @@ tags: [card-workspace, guides/navigation]
 workflow: [gather, organize]
 ---
 
-Card Workspace has its own two-column pane: a navigation column next to the card stream. You do not need Obsidian’s File Explorer to move between structure, metadata, saved views, and note connections.
+Card Workspace has its own navigation next to the card stream. Desktop and wide tablet layouts show two columns; phones use one card column and open navigation in the left sidebar. You do not need Obsidian’s File Explorer to move between structure, metadata, saved views, and note connections.
 
 ## Sections
 
@@ -43,7 +43,7 @@ Select the search icon in the navigation header, next to the paper-plane quick i
 
 Drag the divider to resize the navigation column (default 240, minimum 160, maximum 480). With the divider focused, arrow keys change the width by 8 pixels (Shift: 32); Home and End jump to the limits.
 
-The header action **Collapse navigation** gives the cards the full panel width. The two-column layout stays available while the card column has at least 160 CSS pixels. Below that, the layout becomes a single pane and the same action swaps between navigation and cards. Phones always use a single card column and open navigation in a dialog; see [Phones and tablets](./mobile.md).
+The header action **Collapse navigation** gives the cards the full panel width. The two-column layout stays available while the card column has at least 160 CSS pixels. Below that, the layout becomes a single pane and the same action swaps between navigation and cards. Phones always use a single card column; navigation opens in the sidebar, while compact tablets use the same single-pane behavior when space is limited. See [Phones and tablets](./mobile.md).
 
 ## Folders and tags
 

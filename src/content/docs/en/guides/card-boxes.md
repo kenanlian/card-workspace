@@ -55,7 +55,21 @@ Right-click a box and choose **Configure card box…**. The dialog shows:
 - **Manually added** — notes included directly
 - **Removed notes** — exclusions that can be restored one at a time or all together
 
-Use **Sort & group** on the toolbar to group a box by folder, complete tag set, task status, an enabled property, or card-box rule. See [Property filters](./property-filters.md) for property grouping. Group order can follow the default sequence, name, or card count, in either direction.
+Use **Sort & group** on the toolbar to group a box by folder, complete tag set, task status, an enabled property, created time, edited time, or card-box rule. Time grouping offers Day, Week, Two weeks, Month, Year, and Relative periods; see [Browsing cards](./browsing-cards.md#sort-and-group) for the bucket rules. See [Property filters](./property-filters.md) for property grouping. Group order can follow the default sequence, name, or card count, in either direction.
+
+## Draw cards
+
+Open a box and choose the dice button on the toolbar, or on a phone choose **More actions → Draw cards**. Each box stores its own draw method and group size in **Configure card box → Draw cards**. Groups default to 5 cards and can contain 1–100.
+
+- **Random each time** draws an independent random group. The current group is local to the view and is discarded when you leave draw mode.
+- **Complete a round** draws every visible member once per round. The last group can be smaller; the next draw starts a new round. The current group and progress are saved.
+- **Daily wander** shares round progress with Complete a round but generates one group per local calendar day. Reenter the box to get the next day's group; leaving the view open overnight does not replace it, and missed days do not accumulate.
+
+Draw order ignores pins, sorting, grouping, and browse filters. Searching pauses the current group and searches the full visible box; next-group actions are disabled. Clearing search restores the same group. Bulk actions apply to visible search results while searching, and to the current group otherwise.
+
+If some current members leave the box, they disappear without replacement. If the entire group leaves, a replacement is drawn immediately, including in Daily wander; an empty box waits for members to join. Hiding a file type only hides its card and keeps its draw progress. File and folder renames preserve identity.
+
+Changing group size affects the next group. Duplicating a box copies its draw configuration without progress. Leaving the box or closing the view exits draw mode. Resetting progress takes effect immediately even if you later cancel the configuration dialog. If saving progress fails, the current group stays visible and **Retry saving** does not draw another group.
 
 ## Remove notes and delete boxes
 

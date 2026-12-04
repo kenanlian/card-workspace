@@ -93,10 +93,9 @@ Keep both locales in sync, summarize about five published releases per update
 page, and add each page to the manual sidebar with the newest group first.
 The first reserved range, 1.0.0–1.0.5, contains the three actual 1.0 releases;
 the 1.2.7–1.3.3 group also identifies the unpublished 1.3.1 tag separately.
-The landing page, shared header, guides, settings reference, and update
-summaries describe Card Workspace 1.4.3. Changing `VERSION` does not update
-their content. Review the intervening tagged releases before describing a newer
-plugin release as current. Keep historical update pages as release records.
+The landing page, guides, and reference describe the release identified by
+`VERSION`. Check those descriptions against the new tag and review intervening
+releases before updating the version. Keep historical update pages as release records.
 
 Getting started and Navigation reuse bilingual workspace screenshots that
 follow the site's light or dark theme. See

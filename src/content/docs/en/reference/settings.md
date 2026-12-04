@@ -1,19 +1,20 @@
 ---
 title: Settings
-description: Card Workspace 1.5.3 settings pages for appearance, cards and previews, navigation, opening and dragging, new notes, quick input, and icons.
+description: Card Workspace settings for appearance, cards and previews, navigation, tasks, new notes, quick input, and icons.
 tags: [card-workspace, reference/settings]
 workflow: [organize]
 ---
 
-Open **Settings → Card Workspace** in Obsidian. Starting with 1.5.3, the tab is a list of seven pages; select one to open it, and use **Back** to return:
+Open **Settings → Card Workspace** in Obsidian. The tab is a list of eight pages; select one to open it, and use **Back** to return:
 
 1. [Interface appearance](#interface-appearance) — fonts, spacing, card styles, and colors
 2. [Cards and previews](#cards-and-previews) — file types, excerpts, images, and hover previews
 3. [Navigation](#navigation) — sections, item counts, and hidden entries
 4. [Opening and dragging](#opening-and-dragging) — card opening, link locations, and editor insertion
 5. [New notes and templates](#new-notes-and-templates) — initial content, destinations, and template storage
-6. [Quick input](#quick-input) — saving rules, input fields, window, and shortcut
-7. [Default icons](#default-icons) — icons for navigation entries and file cards
+6. [Task view](#task-view) — task cards, editing, copying, and date colors
+7. [Quick input](#quick-input) — saving rules, input fields, window, and shortcut
+8. [Default icons](#default-icons) — icons for navigation entries and file cards
 
 The interface follows Obsidian’s language: Simplified Chinese when its language begins with `zh`, otherwise English. Obsidian 1.13 or later finds these options through settings search and uses native confirmation dialogs. Obsidian 1.11.4 through 1.12 shows the same pages and uses the plugin’s compatible dialogs. See [Limits and privacy](./limits-and-privacy.md) for the version requirement.
 
@@ -43,8 +44,9 @@ See [Appearance and icons](../guides/appearance.md).
 | --- | --- | --- | --- |
 | Show file types | `fileVisibility` | `supported` | Displayed content |
 | Preview lines | `previewLines` | `5` (min 0, max 8) | Displayed content |
+| Skip leading tags | `skipLeadingTags` | `false` | Displayed content |
 | Default backlink reference snippets | `backlinkSnippetCount` | `3` | References and search |
-| Maximum search hit snippets in each card preview | `searchPreviewSnippetCount` | `2` (min 1, max 5) | References and search |
+| Default search hit snippets in each card preview | `searchPreviewSnippetCount` | `2` (min 1, max 5) | References and search |
 | Card images | `cardImageMode` | `right` | Images |
 | Image fit | `cardImageFit` | `cover` | Images |
 | Card hover preview width | `hoverPreviewWidth` | `600` (min 320, max 1600) | Hover preview |
@@ -60,7 +62,11 @@ Applies to folders, card boxes, and linked-note sources. Refresh Card Workspace 
 
 ### Preview lines
 
-Choose 0–8 normalized excerpt lines per Markdown card. The default is `5`. **0** hides the ordinary excerpt so the card stays compact; search hit snippets still appear. See [Browsing cards](../guides/browsing-cards.md).
+Choose 0–8 normalized excerpt lines per Markdown card. The default is `5`. **0** hides the ordinary excerpt and card images; body search-hit snippets still appear when there are matches. See [Browsing cards](../guides/browsing-cards.md).
+
+### Skip leading tags
+
+Off by default. When enabled, tag-only lines at the start of a note are skipped in card previews, leaving more room for the body. It does not change the note.
 
 ### Default backlink reference snippets
 
@@ -71,9 +77,11 @@ Choose how many backlink contexts a card shows before you expand the rest:
 
 Each card can still expand or collapse the remaining contexts. See [Linked notes](../guides/linked-notes.md).
 
-### Maximum search hit snippets in each card preview
+<a id="maximum-search-hit-snippets-in-each-card-preview"></a>
 
-Choose 1–5 body hit snippets per card during search. The default is `2`. Each snippet uses two display lines and the same lightweight list, task, heading, code, and link cues as an ordinary excerpt. See [Search](../guides/browsing-cards.md#search).
+### Default search hit snippets in each card preview
+
+Choose 1–5 body hit snippets to show by default per card during search. The default is `2`. Each snippet uses two display lines; expand a card to see its remaining snippets. See [Search](../guides/browsing-cards.md#search).
 
 ### Card images
 
@@ -82,6 +90,8 @@ Choose 1–5 body hit snippets per card during search. The default is `2`. Each 
 - **Below title** (`inline`) — an image spanning the card body, 160 CSS pixels high, above the excerpt.
 
 Markdown cards use the first supported local image embedded in the note body; image files use their own thumbnail. Notes without one keep their normal text layout. Canvas and Excalidraw diagrams are not affected by this setting. See [Card images](../guides/browsing-cards.md#card-images) for supported formats and loading behavior.
+
+Diagram previews are separate from **Card images**: diagrams appear below titles while browsing folders and card boxes, regardless of this setting. Search results hide both image and diagram previews. Setting **Preview lines** to **0** also hides card images; body search-hit snippets remain available. See [Diagram previews](../guides/browsing-cards.md#diagram-previews).
 
 **Image fit** chooses **Crop to fill** (`cover`, default) or **Show whole image** (`contain`). It applies to both image layouts and is hidden while **Card images** is **Off**. Changing layout or fit reuses cached thumbnails without regenerating them.
 
@@ -163,14 +173,48 @@ Off by default. Turn it on to choose a heading section when dropping a Markdown 
 
 See [Quick input and templates](../guides/quick-input-and-templates.md).
 
+## Task view
+
+These options are under **Settings → Card Workspace → Task view**. Task sorting and grouping are chosen from the task toolbar’s **Sort & group** menu; folders and linked-note sources share their task arrangement, while each card box remembers its own.
+
+| Setting | Key | Default | Group |
+| --- | --- | --- | --- |
+| Completed task appearance | `taskCompletedStyle` | `none` | Task cards |
+| Show source note on task cards | `taskCardShowFile` | `false` | Task cards |
+| Preserve original task information | `taskCopyPreserveOriginal` | `false` | Task cards |
+| Enhanced task editing | `enhancedTaskEditing` | `true` | Task editing |
+| Add created date to new tasks | `autoCreatedDate` | `true` | Task editing |
+| Add completion date when checking off tasks | `autoDoneDate` | `true` | Task editing |
+| Task date buttons | `taskDateButtons` | `compact` | Task editing |
+| Task date button style | `taskDateButtonStyle` | `chips` | Task editing |
+| Hide task date text | `taskDateHideSource` | `false` | Task editing |
+| Created date color | `taskDateColors.created` | `blue` | Date colors |
+| Completed date color | `taskDateColors.done` | `green` | Date colors |
+| Due date color | `taskDateColors.due` | `yellow` | Date colors |
+| Overdue color | `taskDateColors.overdue` | `red` | Date colors |
+
+- **Completed task appearance** — **No style** (`none`), **Strikethrough**, or **Muted text** on task cards.
+- **Show source note on task cards** — show the task’s note name at the bottom of each card. Subtask progress is shown either way.
+- **Preserve original task information** — controls all three copy formats. Off, the default, copies readable descriptions without inline Markdown or task dates. On, it keeps inline Markdown and dates; trailing block IDs are always removed.
+- **Enhanced task editing** — in Live Preview, adds created, completed, and due date buttons to task lines. This is on by default. **Task date buttons**, **Task date button style**, and **Hide task date text** appear only while this is on. The buttons do not appear in source mode, reading view, frontmatter, fenced code, or display math.
+- **Add created date to new tasks** — the **Insert task or convert lines to tasks** command adds today’s created date when it creates or converts a task. With enhanced editing on, eligible checkboxes created in the editor also receive the date immediately. This setting remains available when enhanced editing is off.
+- **Add completion date when checking off tasks** — adds today’s completion date when checking a task card or an eligible editor task, and removes it when unchecked. In the editor it requires enhanced editing. An existing completion date is kept. This setting remains available when enhanced editing is off because task cards still use it.
+- **Task date buttons** — **Compact** shows unset dates on the hovered or current line; **Full** always shows all three date buttons. Visible buttons remain usable in either mode.
+- **Task date button style** — **Chips** matches the task-card date chips and shows dates when their text is hidden; **Dots** shows one colored dot per date.
+- **Hide task date text** — in Live Preview, hides valid date text except on the line being edited. The note’s Markdown is unchanged.
+- **Date colors** — each date type can use red, orange, yellow, green, cyan, blue, purple, or pink. The theme colors adapt to light and dark themes and also apply to date controls in the editor.
+
+See [Task view](../guides/task-view.md) for how to browse, filter, sort, group, copy, and edit tasks.
+
 ## Quick input
 
 | Setting | Key | Default | Group |
 | --- | --- | --- | --- |
+| Default quick input template | `quickInputTemplateId` | No template | Saving and appending |
 | Quick input folder | `quickInput.folderPath` | vault root | Saving and appending |
 | When the title already exists | `quickInput.duplicateTitle` | `ask` | Saving and appending |
 | Append position | `quickInput.insertPosition` | `end` | Saving and appending |
-| Show title, Show folder selector, Show card box selector, Show add tags, Show add property | `quickInputVisibility` | all on | Input fields |
+| Show title, Show folder selector, Show card box selector, Show add tags, Show add property, Show template selector | `quickInputVisibility` | title, folder, boxes, tags, and properties on; template off | Input fields |
 | Quick input width | `quickInputWidth` | `480` (min 320, max 1200) | Window appearance |
 | Quick input height | `quickInputHeight` | `400` (min 200, max 800) | Window appearance |
 | Quick input frame color | `quickInputColor` | `random` | Window appearance |
@@ -178,9 +222,10 @@ See [Quick input and templates](../guides/quick-input-and-templates.md).
 | Global quick input shortcut | `quickInputGlobalShortcut` | none | Shortcut |
 
 - **Quick input folder** — where new notes are saved unless a draft picks another folder. Without a title, each send creates a separate note such as `quick-note 2026-10-17 14-30-05.md`.
+- **Default quick input template** — choose **No template** (the default) or a saved template. New drafts use its title, content, properties, and save folder. Choosing a template in an open draft replaces those draft fields.
 - **When the title already exists** — **Ask each time** (`ask`, default), **Append to the existing note** (`append`), or **Create a new note with a number** (`number`). Appending adds only the draft body; the note keeps its own properties.
 - **Append position** — **Start of body (after properties)** (`start`) or **End of note** (`end`, default). Hidden when same-title notes are always numbered.
-- **Input fields** — five switches for new drafts. Hiding a control does not disable it; **Ctrl+;** still adds a property.
+- **Input fields** — six switches for new drafts: title, folder selector, card box selector, add tags, add property, and template selector. The first five are shown by default; **Show template selector** is off. Hiding a control only hides its entry point; it does not disable the capability. **Ctrl+;** still adds a property.
 - **Width** and **height** — the size of each new draft in pixels. Resizing a draft only affects that draft.
 - **Frame color** — **Random** (a different theme color for each new draft), **Accent color**, **Theme primary background**, **Theme secondary background**, or one of eight fixed colors.
 - **Corner radius** — **Compact**, **Softer**, or **Rounded**.

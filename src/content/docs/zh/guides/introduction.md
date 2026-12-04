@@ -5,7 +5,7 @@ tags: [card-workspace, guides/getting-started]
 workflow: [capture, gather, organize, reframe]
 ---
 
-Card Workspace 是一款支持输入、汇集、整理和重构笔记的 [Obsidian](https://obsidian.md/) 插件，把笔记显示成一条可读的卡片流：桌面端位于编辑器旁的 **左侧边栏**，手机和平板则在主工作区打开。每张 Markdown 卡片都有标题和带有链接、列表与任务提示的轻量摘要，不必把一组笔记压缩成一串文件名。
+Card Workspace 是一款支持输入、汇集、整理和重构笔记的 [Obsidian](https://obsidian.md/) 插件，把笔记显示成一条可读的卡片流：桌面、手机和平板都从 **左侧边栏** 打开。每张 Markdown 卡片都有标题和带有链接、列表与任务提示的轻量摘要，不必把一组笔记压缩成一串文件名。
 
 卡片流的来源可以是文件夹、卡片盒，也可以是某篇笔记周围的出链或反链。本地搜索适用于每种来源；标签和属性筛选可以收窄文件夹和卡片盒。[导航](./navigation.md)会说明这些入口如何共存在一个紧凑的双栏面板中。
 
@@ -30,4 +30,4 @@ Card Workspace 适合一边写作、一边扫读和收集笔记的人：研究�
 - **Obsidian 1.11.4 或更高版本。** 更早的 Obsidian 会停留在 Card Workspace 1.3.4。Obsidian 1.13 及更高版本还会提供设置搜索和原生确认弹窗。
 - 界面跟随 Obsidian 语言：语言以 `zh` 开头时使用简体中文，否则使用英文。
 
-接下来先[安装插件](./installation.md)，再进入[快速开始](./getting-started.md)。已有使用经验，可以查看 [1.4.4–1.5.3](../updates/1-4-4-to-1-5-3.md)，了解快速输入、模板、移动端支持、外观和拖放整理。
+接下来先[安装插件](./installation.md)，再进入[快速开始](./getting-started.md)。已有使用经验，可以查看 [1.5.4–1.6.3](../updates/1-5-4-to-1-6-3.md)，了解任务视图、卡片盒抽卡和快速输入模板。

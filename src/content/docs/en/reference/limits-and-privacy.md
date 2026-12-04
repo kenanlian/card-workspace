@@ -5,7 +5,7 @@ tags: [card-workspace, reference/limits]
 workflow: [gather]
 ---
 
-Card Workspace runs on desktop, Android, and iOS/iPadOS. On desktop it opens in the left sidebar; on phones and tablets it opens as a page in the main workspace.
+Card Workspace opens in Obsidian’s left sidebar on desktop, Android, and iOS/iPadOS.
 
 ## Requirements and supported files
 
@@ -34,11 +34,15 @@ On desktop the plugin keeps at most **64 thumbnails / 16 MiB** in memory and **2
 
 ## Device-local settings
 
-Display and workspace preferences are stored per device: sort and grouping, card style, corner radius, font size, density, preview lines, image layout, navigation section order and visibility, visible properties, hover preview size, quick input window size, color, and global shortcut, plus the last folder and pane layout. Card boxes, favorites, pins, templates, icons, background colors, hidden folders and tags, manual sort orders, and search history stay in the vault’s plugin data and sync with it. See [Phones and tablets](../guides/mobile.md#settings-on-each-device).
+Each device keeps its display and workspace preferences, including card style, font size, density, preview lines, image layout, navigation sections, hover preview size, quick input window size and color, the global shortcut, the last folder, and pane layout. The switch between note cards and task view, the default sorting and grouping for notes and tasks, and whether task cards show their source note are also device-local. See [Phones and tablets](../guides/mobile.md#settings-on-each-device).
+
+Card boxes and their own sort and group settings, favorites, pins, registered templates, quick input’s default template and input field visibility, icons, per-card background colors, hidden folders and tags, manual sort orders, and search history are saved in the vault’s plugin data. They sync when your sync service includes plugin settings.
+
+Card-box draw settings sync with the box. **Complete a round** and **Daily wander** also save the current group and round progress. If devices draw independently, the final synced copy of the plugin data determines the saved progress. **Random each time** keeps its current group in memory until you exit draw mode. See [Card boxes](../guides/card-boxes.md).
 
 ## Privacy
 
-All processing remains local. The plugin makes no external network requests, and the emoji picker’s catalogue is bundled with the plugin. File operations use Obsidian’s Vault and FileManager APIs; the bundled search engine stores its local index in IndexedDB. Source notes stay in their existing vault folders. Icons and background colors are stored in plugin settings and never written into note frontmatter.
+All processing remains local. The plugin makes no external network requests, and the emoji picker’s catalogue is bundled with the plugin. File operations use Obsidian’s Vault and FileManager APIs; the bundled search engine stores its local index in IndexedDB. Source notes stay in their existing vault folders. Icons and background colors are stored in plugin settings. Task checkboxes and dates are saved in the Markdown task lines, so they travel with the note.
 
 This website self-hosts its fonts, independently of the plugin.
 
