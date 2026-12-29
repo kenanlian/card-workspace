@@ -23,7 +23,7 @@ With several streams, look for three colored dots above the current toolbar or t
 
 **How can I edit a query while comparing cards and tasks?** On desktop, start in Card view and choose **New linked card stream** twice from the stream title menu. Switch one new stream to [Query view](./query-view.md) and the other to Task view. Editing the query updates both result columns.
 
-Linked streams in one pane share the source, subfolder scope, file filters, full-text keywords, and whether the Links reference is fixed or follows the active note. Each keeps its own view, task search and filters, sorting, grouping, and reading position. Duplicate a stream to branch from the same starting point. Choose **Unlink stream** to browse independently. **Copy to a new pane** keeps the original, while **Move to a new pane** transfers it. Neither syncs browsing across panes.
+Linked streams in one pane share the source, subfolder scope, file filters, full-text keywords, and whether the Links reference is fixed or follows the active note. Each keeps its own view, task search and filters, sorting, grouping, and reading position. Duplicate a stream to branch from the same starting point. Choose **Unlink stream** to browse independently. **Copy to a new pane** keeps the original, while **Move to a new pane** transfers it. Neither syncs browsing across panes. Independent streams still share files and box rules. Dragging between streams cannot change membership.
 
 <!-- /knowledge:streams -->
 

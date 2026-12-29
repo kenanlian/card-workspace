@@ -7,7 +7,7 @@ workflow: [gather, organize]
 
 <!-- knowledge:query -->
 
-**Why do I have matching files but no tasks?** On desktop, phones, and tablets, use the rightmost toolbar button to open Query view. Folder, tag, and property conditions select files for both cards and tasks. **Matching files** counts each file once before full-text search and task filters. In [Task view](./task-view.md), clear the task search and check status and date filters. If the matching Markdown notes contain no checkbox tasks, the list stays empty.
+**Why do I have matching files but no tasks?** On desktop, phones, and tablets, use the rightmost toolbar button to open Query view. Folder, tag, and property conditions select files for both cards and tasks. Nest groups to require all, any or none of their conditions. **Matching files** counts each file once before full-text search and task filters. In [Task view](./task-view.md), clear the task search and check status and date filters. If the matching Markdown notes contain no checkbox tasks, the list stays empty.
 
 <!-- /knowledge:query -->
 

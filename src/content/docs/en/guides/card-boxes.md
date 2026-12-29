@@ -9,7 +9,7 @@ workflow: [organize]
 
 **How do I control which notes join a card box automatically?** Edit the rules in [Query view](./query-view.md). Changes save automatically and apply to every stream showing the box. Manual additions override exclusions, and exclusions override rule matches.
 
-To widen the scope, right-click the box from another folder view and choose **Add current view as a rule** (OR, either query can match). To narrow it, preview with temporary filters and choose **Merge into rules** (AND, both must match). Temporary filters can hide manual members, but those notes stay in the box after the merge.
+To widen the scope, right-click the box from another folder view and choose **Add current view as a rule** (OR, either query can match). To narrow it, preview with temporary filters and choose **Merge into rules** (AND, both must match). Temporary filters can hide manual members, but those notes stay in the box after the merge. With no previous rules, merging creates the first rule. Removing a member or deleting a box leaves files intact.
 
 <!-- /knowledge:boxes -->
 

@@ -54,6 +54,8 @@ try {
     }
     const sidebar = page.locator('#starlight__sidebar');
     for (const slug of ['guides/writing-and-organizing', 'guides/introduction']) {
+      const menu = page.locator('button[aria-controls="starlight__sidebar"][aria-expanded="false"]');
+      if (await menu.isVisible()) await menu.click();
       await sidebar.locator(`a[href="${path}${slug}/"]`).click();
       await page.waitForURL(origin + path + slug + '/');
       const content = page.locator('.sl-markdown-content');
