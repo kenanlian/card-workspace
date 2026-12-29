@@ -5,7 +5,11 @@ tags: [card-workspace, guides/navigation, features/properties]
 workflow: [gather, organize]
 ---
 
-在 **属性** 中启用笔记属性后，可以筛选文件夹或卡片盒，也可以按完整的属性值集合分组。属性可以与标签及[查询条件](./query-view.md)组合。双链来源中筛选暂停，但仍可分组。抽卡或搜索卡片正文时，卡片分组暂停。
+<!-- knowledge:properties -->
+
+**怎样按状态缩小范围，又保留原来的查询？** 右键 **属性 → 选择可见属性**，启用 `status`。按住 Ctrl（macOS 上为 Cmd）点击属性值，把条件加到整个[查询](./query-view.md)之外。直接点击新值会替换原筛选。在导航中多选时，同一属性的值满足任一即可，不同属性须同时满足。文件夹和卡片盒支持筛选，双链中可改用属性分组。
+
+<!-- /knowledge:properties -->
 
 ## 选择可见属性
 

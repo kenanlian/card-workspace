@@ -5,6 +5,12 @@ tags: [card-workspace, reference/settings]
 workflow: [organize]
 ---
 
+<!-- knowledge:settings -->
+
+**想改变默认行为？** 在 Card Workspace 设置中调整打开与插入方式，仍可从菜单指定打开位置。桌面快速输入需要 Obsidian 框架或隐藏框架，修改框架后须完全重启 Obsidian。
+
+<!-- /knowledge:settings -->
+
 在 Obsidian 中打开 **设置 → Card Workspace**。设置页是一个包含八个页面的列表；选择其中一项即可打开，点击 **返回** 回到列表：
 
 1. [界面外观](#界面外观) — 字体、间距、卡片样式与颜色

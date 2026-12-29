@@ -5,6 +5,12 @@ tags: [card-workspace, reference/settings]
 workflow: [organize]
 ---
 
+<!-- knowledge:settings -->
+
+**Want different defaults?** Adjust opening and insertion in Card Workspace settings. You can still choose where to open a file from its menu. Desktop quick input requires the Obsidian frame or Hidden window style. Restart Obsidian fully after changing it.
+
+<!-- /knowledge:settings -->
+
 Open **Settings → Card Workspace** in Obsidian. The tab is a list of eight pages; select one to open it, and use **Back** to return:
 
 1. [Interface appearance](#interface-appearance) — fonts, spacing, card styles, and colors

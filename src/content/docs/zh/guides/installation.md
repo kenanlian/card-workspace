@@ -5,7 +5,11 @@ tags: [card-workspace, guides/getting-started]
 workflow: [gather]
 ---
 
-Card Workspace 可以从 Obsidian 第三方插件市场安装，也可以从 GitHub Releases 手动安装某个特定版本。
+<!-- knowledge:install -->
+
+**能在哪些设备上安装？** 桌面、Android 和 iOS/iPadOS 需要 Obsidian 1.11.4 或更高版本。从第三方插件市场安装并启用，需要指定版本时从 GitHub Releases 手动安装。
+
+<!-- /knowledge:install -->
 
 ## 运行要求
 

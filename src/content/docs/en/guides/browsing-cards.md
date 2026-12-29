@@ -74,9 +74,13 @@ Click a card to open its note. Switch notes in the editor and a matching card is
 
 ## Search
 
-The toolbar action **Toggle search** opens **Search notes** for the current folder, card box, outgoing-links source, or backlinks source. Matching text is highlighted on Markdown cards, and each card keeps its hit count.
+<!-- knowledge:browse -->
 
-Body hits appear as separate snippets in source order, using the same lightweight list, task, heading, code, and link cues as an ordinary excerpt. Each snippet occupies two lines. Set **Search hit snippets** under [Settings](../reference/settings.md#search-hit-snippets) to show 1–5 snippets per card (default 2), independently of body preview lines. Expand the remaining hits on an individual card with **N more matching passages**; expanded cards can show 20 more at a time or collapse the matches. Overlapping contexts are merged, and a short hit line continues into the following prose. Click a snippet, or press Enter or Space while it is focused, to open that hit in the note’s current editing or reading mode.
+**How can I find a passage and return to grouped cards?** In Card view, choose **Toggle search** and enter keywords in **Search notes** to search the current source. Click a highlighted excerpt to open the passage. Search covers Markdown titles and body text. Use [property filters](./property-filters.md) for frontmatter. Other files match by title only. Card grouping pauses while a search term is present or a card draw is active. Clear the search and finish the draw to restore grouping.
+
+<!-- /knowledge:browse -->
+
+Each Markdown card shows its hit count. Body hits appear as separate snippets in source order, using the same lightweight list, task, heading, code, and link cues as an ordinary excerpt. Each snippet occupies two lines. Set **Search hit snippets** under [Settings](../reference/settings.md#search-hit-snippets) to show 1–5 snippets per card (default 2), independently of body preview lines. Expand the remaining hits on an individual card with **N more matching passages**; expanded cards can show 20 more at a time or collapse the matches. Overlapping contexts are merged, and a short hit line continues into the following prose. Click a snippet, or press Enter or Space while it is focused, to open that hit in the note’s current editing or reading mode.
 
 A title-only match highlights the title and keeps the opening excerpt. Clearing the query restores the source’s preview; see [Linked notes](./linked-notes.md) for link-context previews.
 

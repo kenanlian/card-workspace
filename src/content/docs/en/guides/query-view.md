@@ -5,7 +5,11 @@ tags: [card-workspace, guides/navigation, features/query-view]
 workflow: [gather, organize]
 ---
 
-Query view edits the file conditions shared by Card view and Task view on desktop, phones, and tablets. **Matching files** counts each file once, before full-text search and task filters. A note with five tasks counts as one file, even if no tasks survive your task filters.
+<!-- knowledge:query -->
+
+**Why do I have matching files but no tasks?** On desktop, phones, and tablets, use the rightmost toolbar button to open Query view. Folder, tag, and property conditions select files for both cards and tasks. **Matching files** counts each file once before full-text search and task filters. In [Task view](./task-view.md), clear the task search and check status and date filters. If the matching Markdown notes contain no checkbox tasks, the list stays empty.
+
+<!-- /knowledge:query -->
 
 ## Find project notes that need follow-up
 

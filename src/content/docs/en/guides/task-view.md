@@ -5,7 +5,13 @@ tags: [card-workspace, guides/tasks, features/task-view]
 workflow: [organize]
 ---
 
-Select the middle button in a stream’s toolbar to open **Task view**. Switch sources to see tasks from another folder, card box, or linked note. The stream stays in Task view and may show **Reading tasks…** while it checks Markdown files. Use the rightmost button for [Query view](./query-view.md) to choose which files supply tasks, or the leftmost for [Card view](./browsing-cards.md).
+<!-- knowledge:tasks -->
+
+**How can I check off tasks directly on cards?** Checkboxes in note previews are read-only. Choose the middle toolbar button for **Task view**. Checking a task writes lowercase `[x]` to the original Markdown line. Unchecking it writes `[ ]`. Only lowercase `[x]` counts as complete. Task text filtering works without the full-text index. Enhanced editing and automatic creation and completion dates default to off. Automatic completion dates require enhanced editing in the editor but work independently on task cards. Upgrades keep saved choices.
+
+<!-- /knowledge:tasks -->
+
+Switch sources to see tasks from another folder, card box, or linked note. The stream stays in Task view and may show **Reading tasks…** while it checks Markdown files. Use the rightmost button for [Query view](./query-view.md) to choose which files supply tasks, or the leftmost for [Card view](./browsing-cards.md).
 
 ## Task cards
 
@@ -13,7 +19,7 @@ Each card represents a root checkbox task. Nested checkbox tasks appear beneath 
 
 Click a task’s text to open that line in its note using the normal card-opening behavior. Enter or Space does the same. Ctrl/Cmd-click and middle-click open a new tab. In the context menu, **Open task** uses the normal card-opening behavior, while **Open task in new tab** always opens another tab. Turn on **Show source note on task cards** to add a clickable note name to each card.
 
-Only lowercase `[x]` counts as complete. `[ ]`, `[X]`, `[-]`, `[/]`, and other custom statuses count as incomplete. Checking a task writes `[x]`; unchecking writes `[ ]`. Parent and child checkboxes are independent. Checking a task can also add today’s completion date when **Add completion date when checking off tasks** is enabled.
+`[ ]`, `[X]`, `[-]`, `[/]`, and other custom statuses count as incomplete. Parent and child checkboxes are independent. Checking a task can also add today’s completion date when **Add completion date when checking off tasks** is enabled.
 
 Under **Settings → Card Workspace → Tasks**, **Completed task appearance** offers **No style** (default), **Strikethrough**, or **Muted text**.
 

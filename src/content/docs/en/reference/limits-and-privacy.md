@@ -5,7 +5,15 @@ tags: [card-workspace, reference/limits]
 workflow: [gather]
 ---
 
-Card Workspace requires Obsidian 1.11.4 or later on desktop, Android, or iOS/iPadOS. It processes files locally and makes no external network requests. Search covers Markdown titles and bodies, and only titles for other files. Mobile devices use smaller image caches. Desktop quick input requires the **Obsidian frame** or **Hidden** window style.
+<!-- knowledge:state -->
+
+**What survives a restart or a device change?** The plugin processes files locally and makes no external network requests.
+
+- Content, properties, task checkboxes and dates travel with the note. Boxes, favorites, pins, icons and search history live in vault plugin data. Cross-device sync requires a service that includes plugin settings.
+- Font, preview and layout preferences stay on each device. Desktop workspace restoration brings back streams, sources, conditions, stream links and reading positions in each pane. Bulk selections and closed-stream history expire with the session.
+- Phones and tablets restore the last folder at startup. Reopen boxes and linked notes manually.
+
+<!-- /knowledge:state -->
 
 ## Requirements and supported files
 

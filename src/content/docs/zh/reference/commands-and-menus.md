@@ -5,7 +5,11 @@ tags: [card-workspace, reference/commands]
 workflow: [capture, gather, organize, reframe]
 ---
 
-可通过 ribbon、工具栏和右键菜单操作卡片。命令面板还可以打开快速输入、将 Markdown 行转换为任务、控制卡片盒抽卡，以及恢复搜索索引。
+<!-- knowledge:commands -->
+
+**找不到操作？** 从当前对象的菜单查找。任务视图中要新建笔记或批量整理文件，先切回卡片视图。命令面板还能将选中行转为任务或重建本地搜索索引。
+
+<!-- /knowledge:commands -->
 
 ## Ribbon 与命令面板
 

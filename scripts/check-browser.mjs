@@ -52,6 +52,14 @@ try {
     for (const slug of ['guides/multi-card-stream', 'guides/query-view', 'updates/1-7-0', 'updates/1-6-4-to-1-6-9']) {
       assert.equal(await page.locator(`#starlight__sidebar a[href="${path}${slug}/"]`).count(), 1, slug);
     }
+    const sidebar = page.locator('#starlight__sidebar');
+    for (const slug of ['guides/writing-and-organizing', 'guides/introduction']) {
+      await sidebar.locator(`a[href="${path}${slug}/"]`).click();
+      await page.waitForURL(origin + path + slug + '/');
+      const content = page.locator('.sl-markdown-content');
+      assert(!(await content.innerText()).includes('knowledge:'));
+      if (slug.endsWith('organizing')) await content.locator('table').first().waitFor();
+    }
     await searchManual(lang);
     await page.locator('.sl-markdown-content a[href$="/guides/getting-started/"]').click();
     await page.waitForURL(origin + path + 'guides/getting-started/');
@@ -65,7 +73,7 @@ try {
     assert.equal(download.suggestedFilename(), `card-workspace-${lang}-full.txt`);
     assert.deepEqual(await readFile(await download.path()), await readFile(`dist/${lang}/llms-full.txt`));
     for (const name of ['llms.txt', 'guides/card-boxes.md', 'workflows/review-related-notes.md',
-      'guides/query-view.md', 'guides/multi-card-stream.md']) {
+      'guides/query-view.md', 'guides/multi-card-stream.md', 'guides/writing-and-organizing.md']) {
       const response = await context.request.get(origin + path + name);
       assert.equal(response.status(), 200);
       assert.deepEqual(await response.body(), await readFile(`dist/${lang}/${name}`));

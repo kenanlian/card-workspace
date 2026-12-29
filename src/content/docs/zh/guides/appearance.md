@@ -5,7 +5,11 @@ tags: [card-workspace, guides/appearance, features/icons]
 workflow: [organize]
 ---
 
-Card Workspace 跟随你的 Obsidian 主题，同时可以调整面板的疏密、每张卡片的外框，以及标记每个文件夹、标签或笔记的图标。
+<!-- knowledge:appearance -->
+
+**怎么让手机多显示几张卡，又能在电脑上认出重点？** 在**设置 → Card Workspace → 界面外观**把紧凑程度设为**紧凑**，只影响本机。用卡片菜单改背景颜色或图标，同步插件设置时可共享标记。选**跟随默认**可清除单张卡片的配色。
+
+<!-- /knowledge:appearance -->
 
 ## 视图切换器
 

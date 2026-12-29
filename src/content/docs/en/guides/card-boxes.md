@@ -5,7 +5,13 @@ tags: [card-workspace, guides/organizing, features/card-boxes]
 workflow: [organize]
 ---
 
-A card box collects notes without moving files. Its saved query adds matching notes automatically. Manual additions and exclusions handle exceptions. Temporary filters narrow the visible members, while drawing cards ignores those filters.
+<!-- knowledge:boxes -->
+
+**How do I control which notes join a card box automatically?** Edit the rules in [Query view](./query-view.md). Changes save automatically and apply to every stream showing the box. Manual additions override exclusions, and exclusions override rule matches.
+
+To widen the scope, right-click the box from another folder view and choose **Add current view as a rule** (OR, either query can match). To narrow it, preview with temporary filters and choose **Merge into rules** (AND, both must match). Temporary filters can hide manual members, but those notes stay in the box after the merge.
+
+<!-- /knowledge:boxes -->
 
 ## Membership
 

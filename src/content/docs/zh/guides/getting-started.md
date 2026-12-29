@@ -5,7 +5,11 @@ tags: [card-workspace, guides/getting-started]
 workflow: [gather, organize, reframe]
 ---
 
-打开面板，先选择卡片从哪里来，再按需要收窄结果。日常操作都在 ribbon、工具栏、右键菜单和拖拽中完成，不必记住一长串命令。
+<!-- knowledge:start -->
+
+**第一次打开看什么？** 从 ribbon 或命令面板打开左侧边栏，选择文件夹，按需包含子文件夹。点击卡片打开原文件，切换编辑器中的笔记可选中对应卡片。
+
+<!-- /knowledge:start -->
 
 ## 打开视图
 

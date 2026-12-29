@@ -5,7 +5,14 @@ tags: [card-workspace, guides/capture, features/quick-input]
 workflow: [capture]
 ---
 
-Card Workspace gives you three ways to start a note: the toolbar **New** button for the view you are in, **quick input** for a thought you want to get down right now, and **templates** for notes you write again and again.
+<!-- knowledge:capture -->
+
+**Should a new note inherit filters or start from a template?**
+
+- Choose **New** in Card view. A query contributes only required tags and unambiguous property values. Optional and excluded conditions are skipped. The note may fall outside the results. Choose a folder if prompted. In a box, only temporary filters supply values, never membership rules. The box saves the note in its configured folder and adds it as a manual member. Linked notes use the last folder you browsed and skip paused filters.
+- Select the paper plane for **Quick input** and use a template to prefill the draft. If the folder already contains a note with that name, choose to append only the draft body and keep the existing properties.
+
+<!-- /knowledge:capture -->
 
 ## New notes
 

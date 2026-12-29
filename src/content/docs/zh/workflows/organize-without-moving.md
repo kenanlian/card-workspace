@@ -5,9 +5,13 @@ tags: [card-workspace, workflows/organize]
 workflow: [gather, organize]
 ---
 
-用[卡片盒](../guides/card-boxes.md)汇集不同文件夹里的项目笔记，文件仍留在原处。把文件夹视图保存为规则，今后符合条件的笔记就会自动加入。希望某篇笔记在标签或属性变化后仍留在盒中，可以手动加入。
+<!-- knowledge:organize -->
 
-要对比草稿和已完成的笔记，可以[按属性分组](../guides/property-filters.md)，例如选择 `status`。分组只改变排列方式，不改变盒中成员。清空卡片搜索并退出抽卡模式后即可看到分组。
+**项目资料散在多个文件夹，怎样不移动文件就能对比进度？** 在库根目录开启 **包含子文件夹**，按项目标签筛选，存为[卡片盒](../guides/card-boxes.md)。新匹配的笔记会自动加入，没打标签的简报可以手动加入。
+
+要同时看到草稿和已完成的笔记，启用 `status` 并[按属性分组](../guides/property-filters.md)。把状态写进规则会限制自动收录范围，分组则只改变排列。看不到分组时，清空卡片搜索并退出抽卡模式。
+
+<!-- /knowledge:organize -->
 
 ## 建立项目阅读清单
 

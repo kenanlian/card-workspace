@@ -121,11 +121,33 @@ available at its own Markdown URL, such as `/card-workspace/zh/guides/card-boxes
 Download `llms-full.txt` from the same locale for an offline copy.
 
 Add current topics in both languages and in `src/product-docs.mjs`, which sets
-the sidebar and export order. The overview reuses the introduction's concepts
-section, workflow openings, selected guide leads and page descriptions. Keep
-these useful on their own. Put release links in a separate paragraph. Updates
-and splash pages are outside the manual. Keep ordinary relative Markdown links
-in the source, including in the workflows directory.
+the sidebar and export order. Each topic owns one visible decision passage.
+Use the same unique `fragment` ID in both languages and place it once in
+`knowledgeGroups` in goal order. Wrap complete paragraphs, lists or tables
+in standalone comments with blank lines around them. For example, the source
+of a passage in the writing guide looks like this.
+
+```md
+<!-- knowledge:write -->
+
+**What should change?** Describe the action, its scope, and any limits here.
+Link to the [related guide](./navigation.md) for the next step.
+
+<!-- /knowledge:write -->
+```
+
+Keep the actual product rules in the visible passage. Include a practical
+goal, viable combinations, conflicts or alternatives, and what persists.
+The overview links each passage to its own topic and reuses its resolved
+Markdown. Keep relative links in the source (including workflows). The
+full download includes all current topics with local anchors. Keep release
+links in their own paragraph. Updates and splash pages stay outside the manual.
+
+Review each language against the tagged plugin. Aim for about 2–4K tokens
+for the overview and 1–4K per topic. Short workflows and longer settings
+references are fine. Trim repetition without dropping steps or truncating files.
+Update the decision scenarios in `scripts/check-knowledge.mjs` when behavior
+or wording changes.
 
 After `npm run build`, run `npm run check:manual` to verify the exports and
 report approximate o200k_base token counts. With Playwright Chromium installed

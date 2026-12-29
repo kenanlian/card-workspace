@@ -5,9 +5,13 @@ tags: [card-workspace, workflows/review]
 workflow: [gather, reframe]
 ---
 
-Use [Outgoing links or Backlinks](../guides/linked-notes.md) for a live view of connections around a note. Pin the source to keep exploring the same note’s links. To keep today’s reading list, choose **Save as a card box…**. Only visible cards become manual members, so search affects the snapshot and later link changes leave its membership alone.
+<!-- knowledge:review -->
 
-For a few cards each day, choose [Daily wander](../guides/card-boxes.md#draw-cards) in that box. Reopen the box and enter draw mode each local calendar day. The group stays put at midnight and missed days do not accumulate. Drawing pauses property grouping and ignores browse filters, so use a separate box if only certain notes belong in the rotation.
+**How can I revisit a few notes about the project budget each day?** Search the brief’s [backlinks](../guides/linked-notes.md) for `budget`, save the visible results as a separate card box, and choose [Daily wander](../guides/card-boxes.md#draw-cards). Draws ignore temporary filters. Add relevant new backlinks to the box by hand.
+
+Daily wander gives you one group per local calendar day. An open view keeps its group at midnight. Reopen the box and draw again the next day. Missed days do not accumulate. Search covers all visible cards in the box and disables the next draw. Clear search to restore your group.
+
+<!-- /knowledge:review -->
 
 ## Collect references to a project
 

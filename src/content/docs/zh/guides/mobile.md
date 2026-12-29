@@ -5,6 +5,12 @@ tags: [card-workspace, guides/mobile]
 workflow: [gather, reframe]
 ---
 
+<!-- knowledge:mobile -->
+
+**手机上怎么把卡片内容插进正在写的笔记？** 手机和平板只有单条卡片流，可切换卡片、任务和查询视图。先在 Markdown 笔记中放好光标，再打开左侧边栏的 Card Workspace，从卡片菜单确认目标笔记并选择插入。若目标已变化，回到笔记重新打开卡片，或选择复制后自行粘贴。
+
+<!-- /knowledge:mobile -->
+
 Card Workspace 支持运行 Obsidian 1.11.4 或更高版本的 Android 和 iOS/iPadOS 设备。手机和平板的左侧边栏中只有一个卡片流。视图切换器从左到右依次为[卡片视图](./browsing-cards.md)、[任务视图](./task-view.md)和[查询视图](./query-view.md)。在查询视图中编辑文件条件，再切回卡片或任务查看结果。[多卡片流](./multi-card-stream.md)仅限桌面端。
 
 ## 打开视图

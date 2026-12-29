@@ -11,7 +11,7 @@ On desktop, one Card Workspace pane can show several card streams beside a share
 
 - Select **New card stream** in navigation, a stream’s title menu, or the command palette to start at the vault root with the global subfolder preference.
 - Middle-click a source or choose **Open in a new card stream** from its menu. Ctrl-click (Cmd-click on macOS) also works on folders, boxes, links, and folder or box favorites. On tags and property values that shortcut adds a filter. Middle-click either to search the whole vault, including subfolders, with just that condition.
-- Choose **Duplicate stream** from the title menu to copy browsing conditions and reading position. An ordinary new stream uses the source defaults and starts with no previous search or filters. New and duplicated [Links streams](./linked-notes.md) start with a fixed reference.
+- Choose **Duplicate stream** from the title menu to copy browsing conditions and reading position. An ordinary new stream uses the source defaults and starts with no previous search or filters. New independent and duplicated [Links streams](./linked-notes.md) start with a fixed reference.
 
 The new column opens to the right of the target at 300 px. The first stream in an empty pane fills the available space. Repeated sources get numbered titles. **Rename stream** changes only the display name.
 
@@ -19,13 +19,21 @@ With several streams, look for three colored dots above the current toolbar or t
 
 ## Edit a query beside its results
 
+<!-- knowledge:streams -->
+
+**How can I edit a query while comparing cards and tasks?** On desktop, start in Card view and choose **New linked card stream** twice from the stream title menu. Switch one new stream to [Query view](./query-view.md) and the other to Task view. Editing the query updates both result columns.
+
+Linked streams in one pane share the source, subfolder scope, file filters, full-text keywords, and whether the Links reference is fixed or follows the active note. Each keeps its own view, task search and filters, sorting, grouping, and reading position. Duplicate a stream to branch from the same starting point. Choose **Unlink stream** to browse independently. **Copy to a new pane** keeps the original, while **Move to a new pane** transfers it. Neither syncs browsing across panes.
+
+<!-- /knowledge:streams -->
+
 1. Open a project folder in Card view. Click the stream title and choose **New linked card stream**. It opens in the same view.
 2. Switch the new stream to [Query view](./query-view.md) and add a tag. The first stream now shows the matching cards. Link another stream and select Task view to compare tasks from those files.
 3. Choose **Unlink stream** from a title menu to explore independently.
 
 | What changes | Where it applies |
 | --- | --- |
-| Source, subfolders, file filters, full-text keywords | All linked streams in this pane. Any member can change them. |
+| Source, subfolders, file filters, full-text keywords, fixed or following Links reference | All linked streams in this pane. Any member can change them. |
 | View mode, task search and filters, sorting, grouping, collapsed groups, layout, reading position | Each stream keeps its own choices, even when linked. |
 | Notes, tags, properties, box rules and members, favorites, icons, appearance | Shared even across independent streams. Folders and Links share global pins. Each box shares its own pins. |
 

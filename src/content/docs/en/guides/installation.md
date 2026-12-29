@@ -5,7 +5,11 @@ tags: [card-workspace, guides/getting-started]
 workflow: [gather]
 ---
 
-Card Workspace can be installed from Obsidian’s Community Plugins directory. You can also install a specific version manually from GitHub Releases.
+<!-- knowledge:install -->
+
+**Can I install it on this device?** Use Obsidian 1.11.4 or later on desktop, Android or iOS/iPadOS. Install and enable it from Community Plugins, or install a specific version from GitHub Releases.
+
+<!-- /knowledge:install -->
 
 ## Requirements
 

@@ -15,14 +15,15 @@ Click a card to open its note; switch notes in the editor and the matching card 
 
 ## How the pieces fit together
 
-- A **source** supplies the files you browse. Choose a folder, a card box, outgoing links, or backlinks. Each **card** previews a file in its original location.
-- A **stream** shows one source at a time. On desktop, compare [multiple card streams](./multi-card-stream.md) in one pane. Phones and tablets use a single stream.
-- The toolbar switches between **Card view** (the default), **Task view** and **[Query view](./query-view.md)**. Edit file conditions in Query view, then switch to cards or tasks to read the results. The query counts matching files before full-text search and task filters.
-- **Browse filters** narrow a folder or box. Click a tag or property value to replace the selection, or choose **Add to filter** to combine conditions. Switching folders or boxes clears temporary filters. Linked notes pause file filters.
-- **Card box rules** determine automatic membership. You can also add or exclude notes by hand. Temporary filters can hide even manually added notes without changing membership.
-- **Linked streams** in one desktop pane share the source, subfolder scope, file conditions and full-text keywords. Each stream keeps its own view, task filters, sorting, grouping and reading position.
-- **Tasks** count only lowercase `[x]` as complete. Enhanced task editing and automatic creation and completion dates default to off. Upgrading preserves saved choices.
-- **Grouping** arranges cards by a shared detail such as status. A **draw** picks a small set from a box and ignores browse filters. Card grouping pauses during a draw or while the card search contains a query.
+<!-- knowledge:model -->
+
+Card Workspace displays Obsidian vault files as cards. A **file card** previews the original file. A **task card** represents a checkbox task in a Markdown note. Editing the same note from two streams changes one shared file.
+
+- **Folders** locate files. Tags and top-level properties describe notes. Links connect them. A **card box** collects files by rules and manual choices. Favorites give quick access. Pins only reorder matching cards.
+- Each **pane** has one navigation area targeting the current **stream**. Each stream shows one source (folder, box, outgoing links or backlinks) and can browse independently or link to other streams.
+- **Query view** shows which conditions select files. Switch to **Card view** to preview and search files or **Task view** to filter tasks in those notes. Sorting and grouping change presentation only.
+
+<!-- /knowledge:model -->
 
 ## A four-part workflow
 

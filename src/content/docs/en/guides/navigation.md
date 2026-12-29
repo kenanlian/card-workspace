@@ -5,7 +5,13 @@ tags: [card-workspace, guides/navigation]
 workflow: [gather, organize]
 ---
 
-Navigation controls the current card stream. On desktop, click inside a stream before choosing a source. [Multiple card streams](./multi-card-stream.md) can share this column and browse independently or stay linked. Tablets keep one stream beside navigation when space allows. Phones open navigation in the left sidebar.
+<!-- knowledge:navigate -->
+
+**How do I switch sources or narrow down the current one?** On desktop, click inside the target stream, then choose a folder, card box, or link direction. Filter folders and card boxes by tag or property value. Changing folders or boxes clears temporary filters. The magnifier in navigation filters navigation entries only. Use card search to find notes.
+
+<!-- /knowledge:navigate -->
+
+[Multiple card streams](./multi-card-stream.md) can share this column and browse independently or stay linked. Tablets keep one stream beside navigation when space allows. Phones open navigation in the left sidebar.
 
 ## Sections
 

@@ -5,7 +5,11 @@ tags: [card-workspace, guides/navigation, features/properties]
 workflow: [gather, organize]
 ---
 
-Enable a frontmatter key in **Properties** to filter a folder or box or group cards by their complete set of values. You can combine properties with tags and [query conditions](./query-view.md). Linked notes support grouping while filters are paused. Drawing cards or searching card text pauses grouping.
+<!-- knowledge:properties -->
+
+**How can I narrow an existing query by status?** Right-click **Properties**, choose **Choose visible properties**, and enable `status`. Ctrl-click a value (Cmd-click on macOS) to require it alongside the entire [query](./query-view.md). A plain click on a new value replaces the filters. When selecting multiple values in navigation, any value within a property can match, and every selected property must match. Filters work in folders and boxes. In Links, use property grouping instead.
+
+<!-- /knowledge:properties -->
 
 ## Choose visible properties
 

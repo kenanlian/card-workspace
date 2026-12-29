@@ -5,9 +5,13 @@ tags: [card-workspace, workflows/organize]
 workflow: [gather, organize]
 ---
 
-Use a [card box](../guides/card-boxes.md) to collect project notes across folders while leaving each file in place. Save a folder view as a rule to include new matches automatically. Add individual cards by hand for exceptions that should stay even when their tags or properties change.
+<!-- knowledge:organize -->
 
-For a project overview, [group by a property](../guides/property-filters.md) such as `status` to see drafts alongside finished notes. Grouping changes the layout without changing membership. Clear the card search and exit draw mode to see the groups.
+**How can I compare project progress across folders without moving files?** Start at the vault root, include subfolders, filter by project tag, and save the view as a [card box](../guides/card-boxes.md). New matches join automatically. Add an untagged brief by hand.
+
+To see drafts alongside finished notes, enable `status` and [group by that property](../guides/property-filters.md). A status rule limits which notes join automatically. Grouping changes only the layout. If the groups disappear, clear card search and exit draw mode.
+
+<!-- /knowledge:organize -->
 
 ## Build a project reading list
 

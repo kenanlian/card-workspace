@@ -5,7 +5,11 @@ tags: [card-workspace, guides/appearance, features/icons]
 workflow: [organize]
 ---
 
-Card Workspace follows your Obsidian theme, and lets you adjust how dense the panel feels, how each card is framed, and which icon marks each folder, tag, or note.
+<!-- knowledge:appearance -->
+
+**How can I fit more cards on my phone and spot important ones on desktop?** Under **Settings → Card Workspace → Interface appearance**, set **Density** to **Compact** on your phone. Density stays local to that device. Use the card menu to change a background color or icon. Sync plugin settings to share both across devices. Choose **Follow default** to clear an individual color.
+
+<!-- /knowledge:appearance -->
 
 ## View switcher
 

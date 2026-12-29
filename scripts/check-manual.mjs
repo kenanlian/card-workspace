@@ -1,3 +1,4 @@
+import { checkKnowledge } from './check-knowledge.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import Slugger from 'github-slugger';
@@ -49,7 +50,7 @@ for (const lang of ['en', 'zh']) {
     const body = read(name);
     console.log(lang, name, encode(body).length, 'tokens (o200k_base)');
     assert.match(body, /^# /);
-    assert.doesNotMatch(body, /cw-doc-shot|\/updates\/|\.webp|^workflow:|^tags:|^description:/m);
+    assert.doesNotMatch(body, /knowledge:|cw-doc-shot|\/updates\/|\.webp|^workflow:|^tags:|^description:/m);
     const tree = parser.parse(body);
     const slugger = new Slugger();
     const ids = new Set();
@@ -84,14 +85,8 @@ for (const lang of ['en', 'zh']) {
   }
   for (const file of ['llms.txt', 'llms-full.txt']) {
     assert.equal(read(file).split('\n')[0], '# Card Workspace 1.7.0 · ' + (lang === 'zh' ? '简体中文' : 'English'));
-    for (const term of lang === 'zh'
-      ? ['手动加入', '反链', '快照', '每日漫游', '属性分组', '午夜', '多卡片流', '单条卡片流', '关联流',
-        '查询视图', '全文搜索和任务筛选之前', '小写', '自动添加完成日期默认关闭']
-      : ['manual', 'backlinks', 'snapshot', 'daily wander', 'property grouping', 'midnight', 'multiple card streams',
-        'single stream', 'linked streams', 'query view', 'before full-text search and task filters', 'lowercase', 'completion dates default to off']) {
-      assert(read(file).toLowerCase().includes(term), file + ' missing ' + term);
-    }
   }
+  checkKnowledge(lang, read, parser, root);
   const settings = read('reference/settings.md');
   for (const key of ['enhancedTaskEditing', 'autoCreatedDate', 'autoDoneDate']) {
     assert(settings.split('\n').some(line => line.includes(key) && line.includes('false')), key);

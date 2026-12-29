@@ -1,40 +1,39 @@
 import { getCollection } from 'astro:content';
 import { VERSION, homeHref, type Locale } from '../content/site';
-import { productDocs } from '../product-docs.mjs';
+import { productDocs, knowledgeGroups } from '../product-docs.mjs';
 import { prepareTopics } from './markdown.mjs';
 
 type Topic = {
   slug: string;
   title: string;
-  description: string;
   markdown: string;
   chapter: string;
   anchor: string;
-  lead: string;
+  fragment: string;
+  excerpt: string;
 };
 
-const slugs = productDocs.flatMap(group => group.items.map(item => item.slug));
-if (new Set(slugs).size !== slugs.length) throw new Error('Duplicate manual topic');
+const items = productDocs.flatMap(group => group.items);
+const order = knowledgeGroups.flatMap(group => group.ids);
+if (new Set(items.map(item => item.slug)).size !== items.length) throw new Error('Duplicate manual topic');
+if (new Set(order).size !== order.length || order.length !== items.length ||
+    new Set(items.map(item => item.fragment)).size !== items.length ||
+    items.some(item => !order.includes(item.fragment))) {
+  throw new Error('Each manual topic must appear exactly once in the overview');
+}
 
 function overview(locale: Locale, root: string, title: string, topics: Topic[]) {
-  const zh = locale === 'zh';
-  const bySlug = new Map(topics.map(topic => [topic.slug, topic]));
-  const intro = bySlug.get('guides/introduction')!;
-  const conceptsTitle = zh ? '核心概念' : 'How the pieces fit together';
-  const concepts = intro.markdown.split(/^## /m).find(section => section.startsWith(conceptsTitle + '\n'));
-  if (!concepts) throw new Error(`Missing introduction section: ${conceptsTitle}`);
-  const summaries = (selected: Topic[]) => selected.map(t => `### ${t.title}\n\n${t.lead}`);
-  const links = topics.map(t => `- [${t.title}](${root}${t.slug}.md) — ${t.description}`);
+  const byId = new Map(topics.map(topic => [topic.fragment, topic]));
   return [
-    `# ${title}`, intro.lead, `## ${concepts.trim()}`,
-    zh ? '## 按目标选择工作流' : '## Choose a workflow',
-    ...summaries(topics.filter(t => t.slug.startsWith('workflows/'))),
-    zh ? '## 功能联动与限制' : '## How features work together and where they differ',
-    ...summaries(['quick-input-and-templates', 'multi-card-stream', 'query-view', 'linked-notes', 'property-filters', 'card-boxes',
-      'browsing-cards', 'task-view', 'writing-and-organizing', 'mobile'].map(id => bySlug.get('guides/' + id)!)),
-    ...summaries([bySlug.get('reference/limits-and-privacy')!]),
-    zh ? '## 按需阅读' : '## Read by topic', links.join('\n'),
-    `[${zh ? '完整文档' : 'Complete manual'}](${root}llms-full.txt)\n`,
+    `# ${title}`,
+    ...knowledgeGroups.flatMap(group => [
+      `## ${group[locale]}`,
+      ...group.ids.map(id => {
+        const t = byId.get(id)!;
+        return `### [${t.title}](${root}${t.slug}.md)\n\n${t.excerpt}`;
+      }),
+    ]),
+    `[${locale === 'zh' ? '完整文档' : 'Complete manual'}](${root}llms-full.txt)\n`,
   ].join('\n\n');
 }
 
@@ -45,11 +44,11 @@ export async function manualPaths(extension: 'md' | 'txt') {
     const title = `Card Workspace ${VERSION} · ${locale === 'zh' ? '简体中文' : 'English'}`;
     const current = docs.filter(d => d.id.startsWith(locale + '/') &&
       /^(guides|workflows|reference)\//.test(d.id.slice(3)));
-    const entries = slugs.map(slug => {
+    const entries = items.map(({ slug, fragment }) => {
       const doc = current.find(d => d.id === locale + '/' + slug);
       if (!doc?.body || !doc.filePath) throw new Error(`Missing manual page: ${locale}/${slug}`);
       return { slug, body: doc.body, filePath: doc.filePath, title: doc.data.title,
-        description: doc.data.description };
+        fragment };
     });
     if (current.length !== entries.length) throw new Error(`Unlisted manual page in ${locale}`);
     const topics: Topic[] = prepareTopics(entries, root, title);

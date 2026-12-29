@@ -5,7 +5,13 @@ tags: [card-workspace, guides/navigation, features/links]
 workflow: [gather, reframe]
 ---
 
-**Outgoing links** lists files a note references. **Backlinks** lists notes that cite it. A fixed reference keeps the same note in focus while its links update. Saving visible cards as a box freezes membership at that moment.
+<!-- knowledge:links -->
+
+**How can I keep a note’s references in view while reading other notes?** Choose **Backlinks** to see which notes cite it or **Outgoing links** to see the files it cites. Select **Pin to this note** to keep the same source while the results update as links change.
+
+[Query view](./query-view.md) is read-only for linked notes, and tag and property filters pause. To keep a subset, search first and choose **Save as a card box…**. Only visible cards become manual members of the [box](./card-boxes.md). Later link changes leave that snapshot intact.
+
+<!-- /knowledge:links -->
 
 ## Open a linked-note source
 

@@ -5,7 +5,11 @@ tags: [card-workspace, guides/getting-started]
 workflow: [gather, organize, reframe]
 ---
 
-Open the panel, choose where the cards come from, and refine the result only when you need to. Everyday actions stay on the ribbon, toolbar, right-click menus, and drag—not in a long command list.
+<!-- knowledge:start -->
+
+**Where do I start?** Open the left sidebar view from the ribbon or command palette. Choose a folder and optionally include subfolders. Click a card to open its file. Switching notes in the editor selects the corresponding card.
+
+<!-- /knowledge:start -->
 
 ## Open the view
 

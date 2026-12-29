@@ -5,7 +5,11 @@ tags: [card-workspace, reference/commands]
 workflow: [capture, gather, organize, reframe]
 ---
 
-Use the ribbon, toolbar, and context menus to work with cards. The command palette also opens quick input, converts Markdown lines to tasks, controls card-box draws, and provides search-index recovery.
+<!-- knowledge:commands -->
+
+**Missing an action?** Check the menu on the object itself. From Task view, return to cards to create notes or work on files in bulk. The command palette can also convert selected lines to tasks or rebuild the local search index.
+
+<!-- /knowledge:commands -->
 
 ## Ribbon and command palette
 

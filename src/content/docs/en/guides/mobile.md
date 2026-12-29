@@ -5,6 +5,12 @@ tags: [card-workspace, guides/mobile]
 workflow: [gather, reframe]
 ---
 
+<!-- knowledge:mobile -->
+
+**How do I insert a card into a note on my phone?** Phones and tablets have a single stream with Card, Task and Query views. Place the cursor in the Markdown note, then open Card Workspace in the left sidebar. Check the target note in the card menu and choose an insertion option. If the target changed, return to the note and reopen the cards, or copy and paste instead.
+
+<!-- /knowledge:mobile -->
+
 Card Workspace runs on Android and iOS/iPadOS with Obsidian 1.11.4 or later. Phones and tablets keep one stream in the left sidebar. Tap the left, middle, or right button in the view switcher for [Card view](./browsing-cards.md), [Task view](./task-view.md), or [Query view](./query-view.md). Edit file conditions in Query view, then switch back to see cards or tasks. [Multiple streams](./multi-card-stream.md) are available on desktop.
 
 ## Open the view
