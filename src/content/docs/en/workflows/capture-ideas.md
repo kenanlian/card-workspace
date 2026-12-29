@@ -32,4 +32,6 @@ For a separate idea, leave the title blank to get a new timestamped note. If you
 1. In [Navigation](../guides/navigation.md), select the vault root, include subfolders, and select `#atlas`. Open your question card. Look for the original question and the suggestion together under one title.
 2. If the card is missing, clear card search and filters and open the folder from the saved path. Check the note’s tags there. If you appended to an untagged note, add `atlas` directly to that note.
 
+If you already keep an ideas box, select it in the draft before sending. The note joins as a manual member and stays in the box even if you remove the tag later.
+
 When you have several questions, [save the Atlas list as a card box](./organize-without-moving.md) to revisit it without repeating the filter.

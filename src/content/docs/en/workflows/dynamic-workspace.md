@@ -33,7 +33,7 @@ If **Next N days** is missing, check that the [property type](../guides/property
 
 ## Change a note to verify membership
 
-Open “Atlas follow-up” in navigation. Open “Delivery” from its original folder, remove `#archived` from the body, and keep `#atlas`. Check the box again. Both notes should appear. Change the `status` of “Delivery” to `done`. Only “Quote” should remain in the box, and “Delivery” should still be in its folder.
+Open “Atlas follow-up” in navigation and switch to Card view. In Obsidian’s file explorer, open “Delivery” from its original folder, remove `#archived` from the body, and keep `#atlas`. Check the box again. Both notes should appear. Change the `status` of “Delivery” to `done`. Only “Quote” should remain in the box, and “Delivery” should still be in its folder.
 
 If “Delivery” stays in the box, check whether someone added it manually. Manual members stay even when they no longer match. Try narrower conditions in **Temporary filters** first. Edits to [card box rules](../guides/card-boxes.md) save automatically and affect every stream showing that box.
 

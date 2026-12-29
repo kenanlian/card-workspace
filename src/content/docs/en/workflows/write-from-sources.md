@@ -18,6 +18,8 @@ Your Atlas article needs to explain why readers miss the map legend. Use two Mar
 - In *Atlas brief*, write *Test a legend beside the route.* This plan may change.
 - In *Atlas interview*, add a heading `## Observation` and write *The reader traced the route twice before spotting the legend.* Add `## Next steps` on a new line with a reminder to schedule another interview.
 
+Put `#atlas` on its own line at the top of each source that lacks the tag. If you reused the notes from [Getting started](../guides/getting-started.md), only the brief needs the tag.
+
 Open a new Markdown note called *Atlas article* in editing mode. Add the headings `## Opening` and `## Sources`, leaving space under each. In [Navigation](../guides/navigation.md), select the vault root, include subfolders, and select `#atlas`. Check that both source cards are visible while the article stays open.
 
 ## Write the opening on desktop
