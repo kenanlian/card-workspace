@@ -17,11 +17,25 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const row = page.locator('cw-doc-actions');
-  await page.goto(origin + base + 'en/');
-  assert.equal(await row.count(), 0);
-  await page.goto(origin + base + 'en/guides/getting-started/');
+  async function searchManual(lang) {
+    await page.locator('site-search [data-open-modal]').click();
+    const input = page.locator('site-search input.pagefind-ui__search-input');
+    await input.fill(lang === 'zh' ? '每日漫游' : 'Daily wander');
+    await page.locator(`.pagefind-ui__result-link[href*="${base}${lang}/guides/card-boxes/"]`).first().waitFor();
+    await input.clear();
+    await page.keyboard.press('Escape');
+    await page.locator('site-search dialog').waitFor({ state: 'hidden' });
+  }
+
   for (const lang of ['en', 'zh']) {
     const path = base + lang + '/';
+    await page.goto(origin + path);
+    assert.equal(await row.count(), 0);
+    await page.locator(`.cw-header__tools a[href="${path}guides/introduction/"]`).click();
+    await page.waitForURL(origin + path + 'guides/introduction/');
+    await searchManual(lang);
+    await page.locator('.sl-markdown-content a[href$="/guides/getting-started/"]').click();
+    await page.waitForURL(origin + path + 'guides/getting-started/');
     const canonical = 'https://kenanlian.github.io' + path + 'llms.txt';
     const button = row.locator('button');
     await button.focus();
@@ -45,23 +59,19 @@ try {
     await row.locator('button').click();
     await row.locator('[role=status]').waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), canonical);
-    await page.locator('site-search [data-open-modal]').click();
-    await page.locator('.pagefind-ui__search-input').fill(lang === 'zh' ? '每日漫游' : 'Daily wander');
-    await page.locator('.pagefind-ui__result-link').first().waitFor();
-    await page.keyboard.press('Escape');
+    await searchManual(lang);
     if (lang === 'en') {
       await page.setViewportSize({ width: 375, height: 810 });
       await page.locator('.cw-lang summary').click();
       await page.locator('.cw-lang a[hreflang="zh-CN"]').click();
       await page.waitForURL('**/zh/guides/card-boxes/');
-      await page.locator('site-search input').waitFor({ state: 'attached' });
+      await searchManual('zh');
       await row.locator('button').click();
       await row.locator('[role=status]').waitFor();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()),
         'https://kenanlian.github.io/card-workspace/zh/llms.txt');
-      await page.goto(origin + base + 'zh/guides/getting-started/');
     }
-    console.log(lang, 'copy, download bytes, endpoints, theme, navigation and search checked');
+    console.log(lang, 'copy, download bytes, endpoints, theme, homepage entry, navigation and localized search checked');
   }
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
   await row.locator('button').click();
