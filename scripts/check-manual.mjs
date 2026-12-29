@@ -26,6 +26,10 @@ for (const lang of ['en', 'zh']) {
     for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       const url = new URL(href, new URL(path, root));
       if (!url.href.startsWith(root) || url.href === root) continue;
+      if (url.href === root + 'llms-full.txt') {
+        assert(read('llms-full.txt').length > 0);
+        continue;
+      }
       const target = pages.get(url.pathname);
       assert(target, path + ' → ' + href);
       if (url.hash) assert(target.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), path + ' → ' + href);
