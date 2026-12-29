@@ -5,7 +5,7 @@ tags: [card-workspace, guides/navigation, features/properties]
 workflow: [gather, organize]
 ---
 
-The **Properties** navigation section turns a small set of frontmatter keys into browsable facets. It is intentionally empty until you choose which properties matter, so a large vault does not become a wall of metadata.
+Enable a frontmatter key under **Properties** to filter a folder or box, or group cards by their complete set of values. Filters match any selected value within a key and require a match for every selected key. Property and tag filters replace each other. Linked notes support grouping while filters are paused. Card grouping pauses during a draw or while the card search contains a query.
 
 ## Choose visible properties
 
@@ -45,11 +45,11 @@ Property facets are calculated from the unfiltered source, so choosing one value
 
 ## Availability by source
 
-Property filters work in folder and [card-box](./card-boxes.md) sources. In a box they only narrow what you see; the box’s rules, members, and member count stay the same. The conditions stay in place when you switch between folders and boxes.
+Property filters work in folder and [card-box](./card-boxes.md) sources. In a box they only narrow what you see; the box’s rules, members, and member count stay the same.
 
-In [linked-note sources](./linked-notes.md), property clauses stay dormant, show a paused-filter hint, and resume when you return to a folder or box.
+Switching to a different folder or card box clears tag and property browse filters. Linked notes pause these filters. Returning from links to a folder or box clears them, even if you revisit the previous source.
 
-A card box’s membership rules can also include property clauses; those rules decide its members rather than acting as a temporary browse filter. When you save or add a folder view to a box, its active property clauses become part of the new rule together with the folder and tags.
+A card box’s membership rules can also include property clauses; those rules decide its members rather than acting as a temporary browse filter. When you save or add a folder view to a box, its active property clauses become part of the new rule along with the folder scope.
 
 Creating a note with **New** writes the active text, number, or boolean property filters into the new note’s frontmatter. If several values of one property are selected, the first value in navigation order is used.
 

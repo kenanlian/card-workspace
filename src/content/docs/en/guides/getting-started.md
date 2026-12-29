@@ -40,6 +40,8 @@ Try one path through each part of the workflow:
 
 The documentation itself includes a few tags, properties, and Markdown links, so it can serve as a small demonstration vault in Obsidian.
 
+Try a project workflow next. [Organize notes without moving files](../workflows/organize-without-moving.md) or [review related notes](../workflows/review-related-notes.md).
+
 ## Reopen after startup
 
 Card Workspace restores the last **folder** you browsed. If it was the vault root, it restores the whole vault. It does not reopen the last card box or linked-note source.

@@ -5,7 +5,7 @@ tags: [card-workspace, reference/limits]
 workflow: [gather]
 ---
 
-Card Workspace opens in Obsidian’s left sidebar on desktop, Android, and iOS/iPadOS.
+Card Workspace requires Obsidian 1.11.4 or later on desktop, Android, or iOS/iPadOS. It processes files locally and makes no external network requests. Search covers Markdown titles and bodies, and only titles for other files. Mobile devices use smaller image caches. Desktop quick input requires the **Obsidian frame** or **Hidden** window style.
 
 ## Requirements and supported files
 

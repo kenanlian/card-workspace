@@ -5,7 +5,7 @@ tags: [card-workspace, guides/browsing]
 workflow: [gather, organize]
 ---
 
-The card stream is for scanning: read excerpts, keep scrolling, and open a promising note without losing the context around it.
+Scan excerpts and previews, pin important cards, and search the current source locally. Search covers Markdown titles and bodies but skips frontmatter. Other files match by title only. Card grouping pauses during a draw or while the card search contains a query.
 
 ## What a card shows
 
@@ -91,6 +91,8 @@ The local index persists across restarts. An unchanged vault reuses it to avoid 
 
 ## Sort and group
 
+Card grouping pauses during a draw or while the card search contains a query.
+
 Open **Sort & group** on the toolbar. Folder cards sort by edited time, created time, or filename, in ascending or descending order. Outgoing links and backlinks add **Reference count** and each remember their own sort; both default to reference count, highest first. See [Linked notes](./linked-notes.md).
 
 Folder and linked-note sources share one global grouping. A [card box](./card-boxes.md) keeps its own sort and grouping. Grouping options are:
@@ -116,4 +118,4 @@ Tag and property browse filters narrow folder and card-box sources. Tags combine
 
 Activating a non-empty tag filter clears the property filters; activating a non-empty property filter clears the tag filters. Ctrl/Cmd-click and Space add conditions within the same filter type. The toolbar shows how many filters are active and offers **Clear filters**, which keeps the search query. To keep reusable tag or property views, save [card-box membership rules](./card-boxes.md).
 
-Conditions stay in place when you switch between folders and boxes. In a card box they only narrow what you see; the box’s rules, members, and member count do not change. Link-based streams do not apply either browse filter: the selections stay dormant, Card Workspace shows a paused-filter hint, and they resume when you return to a folder or box.
+Switching to a different folder or card box clears tag and property browse filters. Linked notes pause these filters. Returning from links to a folder or box clears them, even if you revisit the previous source. Filtering a box leaves its rules, members, and count unchanged.

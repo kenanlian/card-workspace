@@ -112,3 +112,22 @@ at build time. Clip alt text and captions live in `src/content/landing.ts`.
 Edit and render clips in the separate [`videos/`](videos/README.md) project;
 its dependencies and local rendering inputs are independent of the Astro site.
 The site build uses the rendered assets directly.
+
+## Share the manual with an AI assistant
+
+The copy button shares the current language's public overview, for example
+`https://kenanlian.github.io/card-workspace/en/llms.txt`. Each topic is also
+available at its own Markdown URL, such as `/card-workspace/zh/guides/card-boxes.md`.
+Download `llms-full.txt` from the same locale for an offline copy.
+
+Add current topics in both languages and in `src/product-docs.mjs`, which sets
+the sidebar and export order. The overview reuses the introduction's concepts
+section, workflow openings, selected guide leads and page descriptions. Keep
+these useful on their own. Put release links in a separate paragraph. Updates
+and splash pages are outside the manual. Keep ordinary relative Markdown links
+in the source, including in the workflows directory.
+
+After `npm run build`, run `npm run check:manual` to verify the exports and
+report approximate o200k_base token counts. With Playwright Chromium installed
+(`npx playwright install chromium`), run `npm run check:browser` for a local
+preview test of both languages, clipboard, downloads, navigation and search.

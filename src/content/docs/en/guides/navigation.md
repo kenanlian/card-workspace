@@ -90,7 +90,7 @@ If the card you drag is part of a bulk selection, the operation applies to every
 
 ## Properties and links
 
-The **Properties** section is empty until you choose the frontmatter keys worth keeping visible. Expanding a key reveals its known values and lets you filter a folder or card box. In linked-note sources, tag and property rows are dimmed and filtering pauses; the conditions resume when you return to a folder or box. See [Property filters](./property-filters.md).
+The **Properties** section is empty until you choose the frontmatter keys worth keeping visible. Expanding a key reveals its known values and lets you filter a folder or card box. In linked-note sources, tag and property rows are dimmed and filtering pauses; returning to a folder or box clears those filters. See [Property filters](./property-filters.md).
 
 The **Links** section has two fixed entries: **Outgoing links** and **Backlinks**. They follow the active note unless you pin the source. See [Linked notes](./linked-notes.md).
 

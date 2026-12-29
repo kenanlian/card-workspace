@@ -5,7 +5,7 @@ tags: [card-workspace, guides/navigation, features/links]
 workflow: [gather, reframe]
 ---
 
-The **Links** navigation section turns Obsidian’s resolved note graph into two card sources: **Outgoing links** and **Backlinks**. It lets you move through a note’s context without leaving the card stream.
+Choose **Outgoing links** to see what a note references or **Backlinks** to see which notes cite it. Both follow the active note unless you pin the source. Saving visible cards as a box creates a snapshot of membership that stays independent of later link changes.
 
 ## Open a linked-note source
 
@@ -36,7 +36,7 @@ Enable **Jump to link location when opening a link card** in [Settings](../refer
 
 ## Refine and arrange linked cards
 
-Search, sorting, grouping, and pins remain available. Tag and property browse filters, along with the include-subfolders control, do not apply because the source comes from links rather than a folder. Existing filter selections stay paused and resume when you return to a folder or card box. Which file types appear follows **Show file types**; see [File types](./browsing-cards.md#file-types).
+Search, sorting, grouping, and pins remain available. Tag and property browse filters, along with the include-subfolders control, do not apply because the source comes from links rather than a folder. Filters pause here and clear when you return to a folder or box. Card grouping pauses during a draw or while the card search contains a query. Which file types appear follows **Show file types**; see [File types](./browsing-cards.md#file-types).
 
 Outgoing links and backlinks each remember their own sort. Both default to **Reference count**, highest first; edited time, created time, and filename remain available. They still share grouping and pins with folder browsing. A linked-note source is temporary: Card Workspace restores the last folder, not a linked-note source, on startup.
 

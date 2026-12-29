@@ -5,7 +5,7 @@ tags: [card-workspace, reference/limits]
 workflow: [gather]
 ---
 
-Card Workspace 在桌面端、Android 和 iOS/iPadOS 上都从 Obsidian 的左侧边栏打开。
+Card Workspace 需要桌面端、Android 或 iOS/iPadOS 上的 Obsidian 1.11.4 或更高版本。插件在本地处理文件，不向外部发送网络请求。搜索覆盖 Markdown 标题和正文，其他文件只搜索标题。移动端的图片缓存较小。桌面端快速输入要求窗口框架样式为 **Obsidian 框架** 或 **隐藏框架**。
 
 ## 运行要求与受支持文件
 

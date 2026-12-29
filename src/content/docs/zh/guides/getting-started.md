@@ -40,6 +40,8 @@ workflow: [gather, organize, reframe]
 
 这套文档本身包含少量标签、属性和 Markdown 链接，因此也可以作为 Obsidian 中的演示笔记库。
 
+接下来可以试试两种项目工作流：[不移动文件，整理跨文件夹的笔记](../workflows/organize-without-moving.md)，或[回顾关联笔记](../workflows/review-related-notes.md)。
+
 ## 再次启动
 
 Card Workspace 会恢复上次浏览的 **文件夹**；如果是库根目录，则恢复整个仓库。它不会重新打开上次的卡片盒或双链来源。

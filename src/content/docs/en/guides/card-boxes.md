@@ -5,7 +5,7 @@ tags: [card-workspace, guides/organizing, features/card-boxes]
 workflow: [organize]
 ---
 
-A card box is a saved topic collection in the **Boxes** section. Use one when related notes live across folders, or when you want to preserve a useful view without moving files or maintaining an index note.
+A card box collects notes without moving files. Save folder views as rules to include notes matching any rule, or add and exclude notes by hand. Each box remembers its own sort, grouping, and pins. Draw a few cards at a time for review, regardless of those settings or browse filters.
 
 ## Membership
 
@@ -27,7 +27,7 @@ Each box also keeps its own **sort**, **grouping**, collapsed groups, and **pinn
 
 ## Create a box from a view
 
-Right-click in **Boxes** and choose **New card box…**, or choose **Save current view as card box…** while browsing a folder. The saved rule captures the current folder, include-subfolders choice, tags, and property filters; the dialog previews how many notes match.
+Right-click in **Boxes** and choose **New card box…**, or choose **Save current view as card box…** while browsing a folder. The saved rule captures the current folder, include-subfolders choice, and any active tag or property filters; the dialog previews how many notes match.
 
 Tag and property browse filters replace each other, so a new rule captures the currently active filter type. Add the other view to the same box as another rule. Combined tag and property rules saved before upgrading continue to apply their original conditions.
 
@@ -35,7 +35,7 @@ To preserve linked notes instead, use the snapshot action described in [Linked n
 
 ## Add more to a box
 
-- Right-click a box and choose **Add current view to this card box** to append the folder, tag, and property rule you are browsing.
+- Right-click a box and choose **Add current view to this card box** to append a rule for the folder and its active tag or property filters.
 - Right-click a card and choose **Add to card box**, including **New card box…**.
 - Drag cards onto a box in the navigation column. Dragging a selected card adds the whole visible selection. See [Drag cards onto navigation](./navigation.md#drag-cards-onto-navigation).
 - In **Bulk** mode, choose **Add to card box** to add the selection. See [Writing and organizing](./writing-and-organizing.md).
@@ -79,6 +79,6 @@ Deleting a box removes only the box, its rules, and its saved arrangement. Your 
 
 ## Filters and startup behavior
 
-Tag and property browse filters work inside a box the same way they do in a folder: pick tags or property values in navigation to narrow the box. They only change what you see; the box’s rules, members, and member count stay the same. **Clear filters** on the toolbar removes them without clearing the search query. Search also narrows the box before pins and grouping are applied. See [Browse filters](./browsing-cards.md#browse-filters).
+Tag and property browse filters work inside a box the same way they do in a folder: pick tags or property values in navigation to narrow the box. They only change what you see; the box’s rules, members, and member count stay the same. **Clear filters** on the toolbar removes them without clearing the search query. Card grouping pauses during a draw or while the card search contains a query. See [Browse filters](./browsing-cards.md#browse-filters).
 
 On startup, Card Workspace restores the last folder rather than the last card box.
