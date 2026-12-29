@@ -26,6 +26,10 @@ assert(sample.chapter.includes('[read](#renamed)'));
 // Each decision must be explained together under its own deep link. These
 // checks supplement editorial review, not a list of terms anywhere in the file.
 const decisions = [
+  ['ideas', /快速输入.*同名.*追加.*正文.*保留原属性/, /quick input.*same title.*append.*body.*properties stay intact/i],
+  ['draft', /嵌入.*最新.*复制.*章节.*不会随原文更新/, /embed.*updates.*copy.*section.*unchanged/i],
+  ['todo', /来源文件.*任务视图.*未完成.*原笔记.*\[x\]/, /source files.*incomplete.*task view.*\[x\].*original line/i],
+  ['followup', /卡片盒.*规则.*更新成员.*关联流.*文件条件.*独立筛选任务/, /card box.*rules.*membership.*linked.*file conditions.*tasks independently/i],
   ['organize', /不移动文件.*卡片盒.*自动加入.*手动加入/, /without moving files.*card box.*join automatically.*by hand/i],
   ['boxes', /OR.*临时筛选.*AND.*隐藏手动成员/, /OR.*temporary filters.*AND.*hide manual members/],
   ['write', /编辑器只插入起拖.*嵌入.*仅 Markdown.*章节/, /editor inserts only.*embeds.*only markdown.*section/i],

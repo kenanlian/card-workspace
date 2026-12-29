@@ -2,7 +2,7 @@
 title: 快速开始
 description: 打开 Card Workspace，选择来源、收窄范围，并开始使用第一批卡片。
 tags: [card-workspace, guides/getting-started]
-workflow: [gather, organize, reframe]
+workflow: [capture, gather, organize, reframe]
 ---
 
 <!-- knowledge:start -->
@@ -14,10 +14,8 @@ workflow: [gather, organize, reframe]
 ## 打开视图
 
 1. 点击 ribbon 图标 **打开 Card Workspace**，或从命令面板运行 **打开 Card Workspace 视图**。桌面、手机和平板都会在 **左侧边栏** 打开面板。
-2. 记下想法：点击工具栏的 **新建**，从 **模板** 中选择模板，或点击纸飞机按钮（**打开快速输入**）。详见[快速输入与模板](./quick-input-and-templates.md)。
-3. 在[导航栏](./navigation.md)中选择一个文件夹或卡片盒，再用标签或属性值继续收窄。如果想从正在阅读的笔记出发，可以进入它的出链或反链。
-4. 卡片流工具栏左侧按钮切到**卡片视图**，点击卡片打开笔记。中间按钮打开[任务视图](./task-view.md)。用右侧按钮进入[查询视图](./query-view.md)，添加标签条件，再切回卡片查看匹配文件。
-5. 右键导航条目或卡片可使用更多操作。把 Markdown 卡片拖入已打开的编辑器，可以插入链接或内容；把卡片拖到文件夹、标签、属性值或卡片盒上，可以直接整理笔记。在移动端改用菜单按钮，详见[手机与平板](./mobile.md)。
+2. 在[导航栏](./navigation.md)中选一个有笔记的文件夹，必要时开启 **包含子文件夹**。点卡片流工具栏最左侧的按钮进入**卡片视图**，点击一张卡片，在编辑器中核对原文。
+3. 试着在编辑器中切换到同一文件夹的另一篇笔记，看看哪张卡片被选中。空库可以直接做下面的练习。
 
 <figure class="cw-doc-shot" id="screenshot-workspace-overview">
 <div class="cw-doc-shot__light">
@@ -35,16 +33,27 @@ workflow: [gather, organize, reframe]
 
 ## 建议的第一次体验
 
-沿四段工作流各试一次：
+试着把一条观察用进项目简报。只需两篇练习笔记，不需要先设置模板或属性。
 
-- **输入：** 打开快速输入，写一行文字并添加一个标签，按 Ctrl/Cmd+Enter 发送。
-- **汇集：** 打开一个项目文件夹，在[属性筛选](./property-filters.md)中启用 `workflow` 并选择一个值。
-- **整理：** 打开 **排序与分组**，再把当前文件夹视角保存为[卡片盒](./card-boxes.md)。
-- **重构：** 打开一篇笔记，对比它的[出链和反链](./linked-notes.md)。
+1. **输入**。在卡片视图选择库根目录，清空搜索和筛选，点击 **新建**。给笔记取一个未用过的名字，如“Atlas 访谈”，写下“读者想先看到路线图”，另起一行写 `#atlas`。
+2. **汇集**。在同一位置新建“Atlas 简报”，在编辑器中保持它打开。在导航栏点击 `#atlas`，卡片流里应该能找到访谈。简报还没有这个标签，所以不会出现在筛选结果里。
+3. **整理**。右键 **卡片盒** 分区标题，选择 **将当前视图存为卡片盒…**，命名为“Atlas 练习”。打开这个[卡片盒](./card-boxes.md)，核对访谈仍在原来的文件夹。
+4. **重构**。在简报中写下“开篇放一张路线图”，把访谈卡片拖到这句话之后，选择插入链接。手机和平板先放好光标，再从[卡片菜单插入](./mobile.md#插入与复制卡片内容)。打开链接，确认能回到访谈原文。
 
-这套文档本身包含少量标签、属性和 Markdown 链接，因此也可以作为 Obsidian 中的演示笔记库。
+找不到访谈时，先回到根目录清空筛选，检查笔记里标签的拼写。练习结束后可以删除练习盒，两篇笔记都会保留。
 
-接下来可以试试两种项目工作流：[不移动文件，整理跨文件夹的笔记](../workflows/organize-without-moving.md)，或[回顾关联笔记](../workflows/review-related-notes.md)。
+## 选择下一步
+
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 先记下来，稍后再处理 | [随手记录灵感](../workflows/capture-ideas.md) |
+| 比较散落在不同文件夹的项目资料 | [不移动文件整理笔记](../workflows/organize-without-moving.md) |
+| 从引用中选出每天要读的资料 | [每天回顾关联笔记](../workflows/review-related-notes.md) |
+| 把摘录和出处写进初稿 | [把素材写成文章](../workflows/write-from-sources.md) |
+| 找到待办并在原笔记里完成它 | [集中处理分散的待办](../workflows/manage-tasks.md) |
+| 让近期要跟进的笔记自动出现 | [搭建动态跟进工作区](../workflows/dynamic-workspace.md) |
+
+已有明确问题时，可以从[查询视图](./query-view.md)了解文件条件，从[任务视图](./task-view.md)了解复选框，或直接查[命令与菜单](../reference/commands-and-menus.md)。
 
 ## 再次启动
 

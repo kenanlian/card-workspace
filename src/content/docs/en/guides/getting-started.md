@@ -2,7 +2,7 @@
 title: Getting started
 description: Open Card Workspace, choose a source, refine it, and work with your first cards.
 tags: [card-workspace, guides/getting-started]
-workflow: [gather, organize, reframe]
+workflow: [capture, gather, organize, reframe]
 ---
 
 <!-- knowledge:start -->
@@ -14,10 +14,8 @@ workflow: [gather, organize, reframe]
 ## Open the view
 
 1. Select the ribbon icon **Open Card Workspace**, or run **Open Card Workspace view** from the command palette. The panel opens in the **left sidebar** on desktop, phones, and tablets.
-2. Capture an idea: use **New** on the toolbar, choose a template from **Templates**, or select the paper-plane button (**Open quick input**). See [Quick input and templates](./quick-input-and-templates.md).
-3. Pick a folder or card box in the [navigation pane](./navigation.md), then narrow it with tags or property values. You can also start from the note you are reading with its outgoing links or backlinks.
-4. Use the three buttons in the stream toolbar. Start on the left in **Card view** and click a card to open it. Use the middle button for [Task view](./task-view.md). On the right, open [Query view](./query-view.md), add a tag condition, then switch back to cards to see the matching files.
-5. Right-click a navigation item or card for more actions. Drag a Markdown card into an open editor to insert a link or content, or drag cards onto a folder, tag, property value, or card box to organize them. On mobile, use the menu buttons instead; see [Phones and tablets](./mobile.md).
+2. Choose a folder with notes in [navigation](./navigation.md). Include subfolders if needed. Select the leftmost button on the stream toolbar for **Card view**, then open a card and compare its preview with the original in the editor.
+3. Switch to another note from the same folder in the editor and see which card is selected. In an empty vault, start with the exercise below.
 
 <figure class="cw-doc-shot" id="screenshot-workspace-overview">
 <div class="cw-doc-shot__light">
@@ -35,16 +33,27 @@ workflow: [gather, organize, reframe]
 
 ## A useful first pass
 
-Try one path through each part of the workflow:
+Turn one observation into a decision in a project brief. You only need two practice notes. No templates or custom properties are required.
 
-- **Capture:** open quick input, write one line, add a tag, and press Ctrl/Cmd+Enter to send it.
-- **Gather:** open a project folder, enable `workflow` under [Property filters](./property-filters.md), and select a value.
-- **Organize:** choose **Sort & group**, then save a useful folder view as a [card box](./card-boxes.md).
-- **Reframe:** open a note and compare its [outgoing links and backlinks](./linked-notes.md).
+1. **Capture.** In Card view, choose the vault root, clear search and filters, and select **New**. Use an unused name such as *Atlas interview*. Write “Readers want to see the route map first” and put `#atlas` on a separate line.
+2. **Gather.** Create *Atlas brief* in the same place and leave it open in the editor. Select `#atlas` in navigation. Look for the interview in the stream. The brief has no such tag, so it stays out of the results.
+3. **Organize.** Right-click **Boxes** and choose **Save current view as a card box…** and name it *Atlas practice*. Open the [card box](./card-boxes.md) and check that the interview is still in its original folder.
+4. **Reframe.** Write “Open with a route map” in the brief. Drag the interview card after that sentence and choose to insert a link. On a phone or tablet, place the cursor first and [insert from the card menu](./mobile.md#insert-and-copy-card-content). Follow the link back to the interview to verify the source.
 
-The documentation itself includes a few tags, properties, and Markdown links, so it can serve as a small demonstration vault in Obsidian.
+If the interview is missing, return to the root, clear filters and check the spelling of the tag in the note. You can delete the practice box afterwards and keep both notes.
 
-Try a project workflow next. [Organize notes without moving files](../workflows/organize-without-moving.md) or [review related notes](../workflows/review-related-notes.md).
+## Choose your next step
+
+| What do you want to do? | Start here |
+| --- | --- |
+| Jot something down and sort it later | [Capture ideas for later](../workflows/capture-ideas.md) |
+| Compare project notes across folders | [Organize without moving files](../workflows/organize-without-moving.md) |
+| Pick a few references to read each day | [Review related notes daily](../workflows/review-related-notes.md) |
+| Bring excerpts and citations into a draft | [Turn sources into a draft](../workflows/write-from-sources.md) |
+| Find open tasks and finish them in their original notes | [Manage scattered tasks](../workflows/manage-tasks.md) |
+| Keep upcoming follow-ups in view automatically | [Build a live follow-up list](../workflows/dynamic-workspace.md) |
+
+For a specific question, see [Query view](./query-view.md) for file conditions, [Task view](./task-view.md) for checkboxes, or look up [commands and menus](../reference/commands-and-menus.md).
 
 ## Reopen after startup
 

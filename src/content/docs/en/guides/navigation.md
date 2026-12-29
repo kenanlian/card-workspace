@@ -113,3 +113,7 @@ You can favorite a folder, file, tag, or card box. Favorites show the same icon 
 Navigation counts are off by default. Enable **Show item counts in navigation** in [Settings](../reference/settings.md). Hover tooltips still describe folder and tag counts when badges are hidden; active tag and property-filter summaries remain visible.
 
 In the navigation tree, use arrow keys, Home, and End to move focus; Left and Right collapse or expand; Enter activates; Space additively toggles a tag or property value; Shift+F10 or the Menu key opens the context menu.
+
+## Where to narrow the list
+
+To [compare project notes across folders](../workflows/organize-without-moving.md), start with their common parent, include subfolders and select the project tag. Navigation search helps locate the tag. Use card search to find words inside notes. See [Navigation menus](../reference/commands-and-menus.md#navigation-menus) for ways to save the result.

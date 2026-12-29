@@ -13,6 +13,8 @@ Markdown cards show a [local image preview](./browsing-cards.md#card-images) whe
 
 Click a card to open its note; switch notes in the editor and the matching card is selected. Card boxes collect notes without moving them. When you do want to reorganize, drag cards onto a folder, tag, property value, or card box in the navigation column.
 
+Already installed? Pick a goal in [Getting started](./getting-started.md). For example, when meeting notes live in different folders, collect the files to compare project progress or bring their tasks together to decide what to do today.
+
 ## How the pieces fit together
 
 <!-- knowledge:model -->
@@ -42,6 +44,6 @@ Card Workspace is for people who scan and collect notes while writing: research 
 - **Obsidian 1.11.4 or later.** Vaults on an older Obsidian stay on Card Workspace 1.3.4. Obsidian 1.13 or later adds settings search and native confirmation dialogs.
 - The plugin follows Obsidian’s language. It uses Simplified Chinese for language codes starting with `zh`, Russian for `ru` and `ru-*`, and English otherwise.
 
-Continue with [Installation](./installation.md), then [Getting started](./getting-started.md).
+Continue with [Installation](./installation.md), then try the [exercise on capturing and citing a note](./getting-started.md#a-useful-first-pass).
 
 See [1.7.0](../updates/1-7-0.md) for Query view and linked streams, and [1.6.4–1.6.9](../updates/1-6-4-to-1-6-9.md) for desktop streams and changes to task defaults.

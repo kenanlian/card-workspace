@@ -12,7 +12,26 @@ import { productDocs } from '../src/product-docs.mjs';
 
 const parser = unified().use(parse).use(gfm);
 const files = productDocs.flatMap(group => group.items.map(item => item.slug + '.md'));
-assert.equal(files.length, 20);
+const workflows = files.filter(file => file.startsWith('workflows/'));
+const source = (lang, name) => readFileSync(`src/content/docs/${lang}/${name}`, 'utf8');
+for (const lang of ['en', 'zh']) {
+  const actual = readdirSync(`src/content/docs/${lang}`, { recursive: true })
+    .filter(name => /^(guides|workflows|reference)\/.*\.md$/.test(name));
+  assert.deepEqual(actual.sort(), [...files].sort(), lang + ' manual registry');
+  const guides = files.filter(file => file.startsWith('guides/') && file !== 'guides/getting-started.md');
+  for (const file of workflows) {
+    assert(source(lang, 'guides/getting-started.md').includes(`](../${file})`), lang + ' start → ' + file);
+    assert(guides.some(guide => source(lang, guide).includes(`](../${file})`)), lang + ' guide → ' + file);
+    const body = source(lang, file);
+    assert.match(body, /\]\(\.\.\/guides\//);
+    assert.match(body, /\]\(\.\/[^)]+\.md\)/);
+    for (const key of ['tags', 'workflow']) {
+      const field = new RegExp('^' + key + ': .+$', 'm');
+      assert.match(body, field);
+      assert.equal(body.match(field)[0], source('en', file).match(field)[0], file + ' ' + key);
+    }
+  }
+}
 const updates = lang => readdirSync(`src/content/docs/${lang}/updates`).filter(f => f.endsWith('.md')).sort();
 assert.deepEqual(updates('en'), updates('zh'));
 for (const lang of ['en', 'zh']) {

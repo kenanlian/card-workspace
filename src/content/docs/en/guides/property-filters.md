@@ -58,3 +58,7 @@ A card box’s membership rules can also include property clauses; those rules d
 **New** takes the first selected non-missing value in navigation order for each simple property filter. From an edited query it copies positive tags and unambiguous single values (equality or single-item any/all) in AND groups. It skips OR and None groups, ranges, exclusions, and repeated property requirements. If the query does not identify a single current destination folder, choose one when prompted. In a box, the configured destination and temporary filters apply.
 
 Right-click the Properties header to clear navigation property filters. Edit conditions in Query view to remove them from a saved rule. Hiding a navigation key leaves card box rules intact.
+
+## Recover missing stages
+
+If you see only one stage when [comparing project progress](../workflows/organize-without-moving.md), check whether you filtered and grouped by `status` at the same time. Remove the status condition and keep the project scope and grouping. For notes still under **Unassigned**, check that the status is a [top-level property](../reference/limits-and-privacy.md#metadata-and-links).

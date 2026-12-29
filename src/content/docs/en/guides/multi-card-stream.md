@@ -52,3 +52,7 @@ Drag a divider or focus it and use the arrow keys. Hold Shift for larger steps. 
 **Close stream** leaves notes and boxes intact. **Reopen closed stream** recovers up to ten recent closures during this session. Even an empty pane offers this action.
 
 When Obsidian restores the desktop workspace, it restores each pane’s streams, names, order, links, conditions, active target, sizes, collapsed strips, and maximized view. Missing sources show an empty state. A missing reading position falls back to a nearby card. Bulk selections and closed-stream history expire on restart.
+
+## When columns disagree
+
+In a [follow-up workspace](../workflows/dynamic-workspace.md), change a file condition in the query column and watch the cards. If they stay put, check for separate panes or a duplicate stream. Create a linked stream from the intended source to compare again. If only task counts differ, compare task searches and dates in each stream. See [Stream limits](../reference/limits-and-privacy.md#stream-limits).

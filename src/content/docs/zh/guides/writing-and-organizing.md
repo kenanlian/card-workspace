@@ -97,3 +97,7 @@ workflow: [organize, reframe]
 ## 删除行为
 
 删除卡片、批量选择或文件夹时，遵循 Obsidian **文件与链接** 中的删除偏好：系统回收站、仓库 `.trash` 文件夹或永久删除。Card Workspace 不提供独立回收站。
+
+## 动笔前保留出处
+
+在[整理写作素材](../workflows/write-from-sources.md)时，先插入来源链接，再把需要改写的段落复制到链接旁。这样可以改写初稿并随时核对原文。若拖入后直接插入了正文，撤销这次插入，再检查[拖拽插入方式](../reference/settings.md#拖拽插入方式)。

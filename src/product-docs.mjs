@@ -29,6 +29,12 @@ export const productDocs = [
     translations: { 'zh-CN': '使用场景' },
     items: [
       {
+        label: 'Capture ideas for later',
+        translations: { 'zh-CN': '随手记录灵感' },
+        slug: 'workflows/capture-ideas',
+        fragment: 'ideas',
+      },
+      {
         label: 'Organize without moving files',
         translations: { 'zh-CN': '不移动文件整理笔记' },
         slug: 'workflows/organize-without-moving',
@@ -39,6 +45,24 @@ export const productDocs = [
         translations: { 'zh-CN': '每天回顾关联资料' },
         slug: 'workflows/review-related-notes',
         fragment: 'review',
+      },
+      {
+        label: 'Turn sources into a draft',
+        translations: { 'zh-CN': '把素材写成文章' },
+        slug: 'workflows/write-from-sources',
+        fragment: 'draft',
+      },
+      {
+        label: 'Manage scattered tasks',
+        translations: { 'zh-CN': '集中处理分散的待办' },
+        slug: 'workflows/manage-tasks',
+        fragment: 'todo',
+      },
+      {
+        label: 'Build a live follow-up list',
+        translations: { 'zh-CN': '搭建动态跟进工作区' },
+        slug: 'workflows/dynamic-workspace',
+        fragment: 'followup',
       },
     ],
   },
@@ -150,11 +174,11 @@ export const productDocs = [
 // in both languages. Only the visible Markdown between markers supplies facts.
 export const knowledgeGroups = [
   { en: 'How the workspace fits together', zh: '工作区里的对象与关系', ids: ['model'] },
-  { en: 'Start and capture notes', zh: '开始使用与记录笔记', ids: ['install', 'start', 'capture'] },
+  { en: 'Start and capture notes', zh: '开始使用与记录笔记', ids: ['install', 'start', 'ideas', 'capture'] },
   { en: 'Find files and compare results', zh: '查找资料与对照结果',
-    ids: ['navigate', 'properties', 'query', 'streams', 'browse', 'tasks'] },
+    ids: ['navigate', 'properties', 'query', 'streams', 'browse', 'tasks', 'todo', 'followup'] },
   { en: 'Collect and revisit notes', zh: '汇集与回顾笔记', ids: ['organize', 'boxes', 'links', 'review'] },
-  { en: 'Write and reorganize files', zh: '写作与整理文件', ids: ['write', 'mobile'] },
+  { en: 'Write and reorganize files', zh: '写作与整理文件', ids: ['draft', 'write', 'mobile'] },
   { en: 'Customize, troubleshoot and restore', zh: '调整、排查与恢复',
     ids: ['appearance', 'settings', 'commands', 'state'] },
 ];

@@ -97,3 +97,7 @@ Operations edit Markdown frontmatter while preserving the body and other propert
 ## Delete behavior
 
 Deleting a card, selection, or folder follows Obsidian’s **Files & Links** delete preference: system trash, the vault `.trash` folder, or permanent deletion. Card Workspace does not add a separate recycle bin.
+
+## Keep a trail to the source
+
+When [drafting from sources](../workflows/write-from-sources.md), insert a source link first and copy the passage beside it. You can revise the draft and still check the original. If dragging immediately inserts text, undo the insertion and check [Opening and insertion](../reference/settings.md#opening-and-insertion).

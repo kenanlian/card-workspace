@@ -51,3 +51,7 @@ Both directions default to **Reference count**, highest first. Edited time, crea
 Choose **Save as a card box…** in the toolbar to copy the currently visible linked cards into a new [card box](./card-boxes.md). An active search therefore affects what enters the snapshot; dormant browse filters do not affect it.
 
 The saved notes are manually added members. The box is a fixed snapshot, not a live backlinks or outgoing-links rule; later graph changes do not change its membership automatically.
+
+## Check a missing backlink
+
+Before building a [reading list](../workflows/review-related-notes.md), follow the link in a meeting note to check that it opens the right brief. A plain title or unresolved link cannot supply a backlink. If opening the meeting note changes the list, return to the brief and pin the reference. See [Metadata and links](../reference/limits-and-privacy.md#metadata-and-links).

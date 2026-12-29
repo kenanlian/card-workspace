@@ -78,3 +78,7 @@ Navigation filters edit **Temporary filters**. They narrow the box after members
 **Merge into rules** combines temporary conditions with existing rules using AND. With no previous rules, the conditions become the first rule. After a successful save the temporary filters clear and manual members remain, even when they fail the new rule.
 
 Restoring the [desktop workspace](./multi-card-stream.md) can reopen a box with its stream’s browsing conditions.
+
+## Trace a missing member
+
+Exit draw mode and clear search and temporary filters. For a [project box](../workflows/organize-without-moving.md), inspect exclusions and rules. For a [reading list](../workflows/review-related-notes.md) saved from backlinks, return to the live backlinks and add new material manually. If the whole box disappears on another device, check [what syncs](../reference/limits-and-privacy.md).

@@ -78,3 +78,7 @@ workflow: [organize]
 **合并到规则** 会将临时条件与已有规则按 AND 组合。原来没有规则时，临时条件会成为第一条规则。保存成功后临时筛选清空，即使手动成员不符合新规则也会保留。
 
 恢复[桌面工作区](./multi-card-stream.md)时，可一并恢复卡片盒及其所在流的浏览条件。
+
+## 盒子里少了一篇笔记
+
+先退出抽卡，清空搜索和临时筛选。如果是[项目资料盒](../workflows/organize-without-moving.md)，查看已移出的笔记和规则。如果是从反链保存的[阅读清单](../workflows/review-related-notes.md)，回到原来的反链手动加入新资料。只有换设备后才缺少整个盒子时，检查[同步范围](../reference/limits-and-privacy.md)。

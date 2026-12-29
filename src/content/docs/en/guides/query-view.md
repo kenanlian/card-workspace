@@ -48,3 +48,7 @@ In a [card box](./card-boxes.md), **Card box rules** save automatically for all 
 Choose **Merge into rules** to require both the old rules and the temporary filters. With no previous rules, the filters become the first rule. The temporary section clears after a successful save, so manual members can reappear. If saving fails, choose **Retry**.
 
 For [linked notes](./linked-notes.md), Query view shows the reference, direction, and file count. File filters are paused and the editor is read-only. On desktop, [link two streams](./multi-card-stream.md) to keep the editor and its results visible together.
+
+## Test conditions before saving
+
+For a [live follow-up list](../workflows/dynamic-workspace.md), start in a folder with one note that should qualify and one that should stay out. Switch back to cards after each group to check both. If results surprise you, clear full-text search and check whether exclusions ended up inside an “any” group. Existing box rules autosave, so test narrower criteria with temporary filters first. See [what the count covers](../reference/limits-and-privacy.md#metadata-and-links).

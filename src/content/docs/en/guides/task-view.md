@@ -52,3 +52,7 @@ In Live Preview, **Enhanced task editing** adds date buttons at the end of task 
 Run **Insert task or convert lines to tasks** from the command palette, assign a hotkey, or use Obsidian’s core Slash commands plugin. It converts the cursor line or selected lines in one undo step. It leaves headings, code fences, table rows, horizontal rules, and existing tasks unchanged. If **Add created date to new tasks** is on, the command adds today’s created date to tasks it creates or converts. With enhanced editing enabled, newly created editor checkboxes can also receive the date immediately.
 
 **Add completion date when checking off tasks** applies to task cards with enhanced editing either on or off. In the editor, it requires enhanced editing. When enabled, checking preserves an existing completion date and unchecking removes it. Automatic editor date updates do not apply to paste, undo/redo, sync changes, or large edits. The date buttons do not appear in frontmatter, fenced code, or display math. See [Task view settings](../reference/settings.md#tasks) for the defaults and all related options.
+
+## Find an overlooked task
+
+When [gathering tasks](../workflows/manage-tasks.md), group by due date first and check the undated group. Filtering to tasks due this week would hide them. If a task disappears from the open list after you check it, show all statuses and inspect its source. For missing completion dates, check [Tasks settings](../reference/settings.md#tasks).

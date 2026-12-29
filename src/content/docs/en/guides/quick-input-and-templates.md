@@ -123,3 +123,7 @@ Saving a registered template with multiple markers shows a reminder to remove th
 The template’s menu edits the file, renames the template, changes its note folder or date and time formats, and deletes it. **Delete template** uses Obsidian’s normal delete flow; cancelling keeps the template.
 
 All template files live in **Template storage folder** under **Settings → Card Workspace → New notes and templates**, `Card Workspace Templates` by default. Choose another folder and select **Apply** to move every template there, keeping filenames and content. A missing folder is created; if a file is missing or a name conflicts, nothing is overwritten and the move stops. Template files are ordinary Markdown notes, so they also appear in cards, search, and Obsidian’s file explorer.
+
+## Find a missing note
+
+Check the path in the confirmation first. If the file exists, clear card search and temporary filters, then compare the tags with the box rules. To keep an exception, select the box before sending as in [Capture ideas](../workflows/capture-ideas.md). If drafts consistently land in an unexpected folder, check the default template and hidden fields in [Quick input settings](../reference/settings.md#quick-input).

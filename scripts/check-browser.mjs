@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { preview } from 'astro';
+import { productDocs } from '../src/product-docs.mjs';
 import { chromium } from 'playwright';
 
 const server = await preview({ server: { host: '127.0.0.1', port: 4397 } });
@@ -19,6 +20,7 @@ try {
   const row = page.locator('cw-doc-actions');
   async function searchManual(lang, topic = 'card-boxes') {
     const terms = {
+      'manage-tasks': { en: 'scattered tasks', zh: '集中处理待办' },
       'card-boxes': { en: 'Daily wander', zh: '每日漫游' },
       'query-view': { en: 'Query view', zh: '查询视图' },
       'multi-card-stream': { en: 'New linked card stream', zh: '新建卡片流并关联' },
@@ -26,7 +28,8 @@ try {
     await page.locator('site-search [data-open-modal]').click();
     const input = page.locator('site-search input.pagefind-ui__search-input');
     await input.fill(terms[topic][lang]);
-    const path = `${base}${lang}/guides/${topic}/`;
+    const section = topic === 'manage-tasks' ? 'workflows' : 'guides';
+    const path = `${base}${lang}/${section}/${topic}/`;
     const result = page.locator(`.pagefind-ui__result-link[href*="${path}"]`).first();
     await result.waitFor();
     if (topic !== 'card-boxes') {
@@ -65,6 +68,22 @@ try {
     await searchManual(lang);
     await page.locator('.sl-markdown-content a[href$="/guides/getting-started/"]').click();
     await page.waitForURL(origin + path + 'guides/getting-started/');
+    const workflows = productDocs.flatMap(group => group.items)
+      .map(item => item.slug).filter(slug => slug.startsWith('workflows/'));
+    const content = page.locator('.sl-markdown-content');
+    for (const slug of workflows) {
+      assert.equal(await sidebar.locator(`a[href="${path}${slug}/"]`).count(), 1, slug);
+      await content.locator(`a[href="${path}${slug}/"]`).waitFor({ state: 'attached' });
+    }
+    async function follow(slug) {
+      await content.locator(`a[href*="${path}${slug}/"]`).first().click();
+      await page.waitForURL(url => url.pathname === path + slug + '/');
+      await row.waitFor();
+    }
+    await follow('workflows/manage-tasks');
+    await follow('guides/task-view');
+    await follow('reference/settings');
+    await searchManual(lang, 'manage-tasks');
     const canonical = 'https://kenanlian.github.io' + path + 'llms.txt';
     const button = row.locator('button');
     await button.focus();
@@ -74,7 +93,7 @@ try {
     const [download] = await Promise.all([page.waitForEvent('download'), row.locator('a').click()]);
     assert.equal(download.suggestedFilename(), `card-workspace-${lang}-full.txt`);
     assert.deepEqual(await readFile(await download.path()), await readFile(`dist/${lang}/llms-full.txt`));
-    for (const name of ['llms.txt', 'guides/card-boxes.md', 'workflows/review-related-notes.md',
+    for (const name of ['llms.txt', 'guides/card-boxes.md', ...workflows.map(slug => slug + '.md'),
       'guides/query-view.md', 'guides/multi-card-stream.md', 'guides/writing-and-organizing.md']) {
       const response = await context.request.get(origin + path + name);
       assert.equal(response.status(), 200);
@@ -84,7 +103,12 @@ try {
     await page.locator('.cw-theme').click();
     assert.notEqual(await page.locator('html').getAttribute('data-theme'), theme);
     assert(await row.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
-    await page.locator('.sl-markdown-content a[href$="/guides/card-boxes/"]').first().click();
+    await follow('guides/task-view');
+    await follow('workflows/manage-tasks');
+    const opener = page.locator('button[aria-controls="starlight__sidebar"][aria-expanded="false"]');
+    if (await opener.isVisible()) await opener.click();
+    await sidebar.locator(`a[href="${path}guides/getting-started/"]`).click();
+    await follow('guides/card-boxes');
     await page.waitForURL('**/guides/card-boxes/');
     await row.locator('button').click();
     await row.locator('[role=status]').waitFor();
@@ -109,6 +133,7 @@ try {
     }
     await searchManual(lang, 'query-view');
     await page.setViewportSize({ width: 375, height: 810 });
+    await searchManual(lang, 'manage-tasks');
     await searchManual(lang, 'multi-card-stream');
     await row.locator('button').click();
     await row.locator('[role=status]').waitFor();
