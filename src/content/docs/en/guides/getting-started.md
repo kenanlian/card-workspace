@@ -12,7 +12,7 @@ Open the panel, choose where the cards come from, and refine the result only whe
 1. Select the ribbon icon **Open Card Workspace**, or run **Open Card Workspace view** from the command palette. The panel opens in the **left sidebar** on desktop, phones, and tablets.
 2. Capture an idea: use **New** on the toolbar, choose a template from **Templates**, or select the paper-plane button (**Open quick input**). See [Quick input and templates](./quick-input-and-templates.md).
 3. Pick a folder or card box in the [navigation pane](./navigation.md), then narrow it with tags or property values. You can also start from the note you are reading with its outgoing links or backlinks.
-4. Browse the card stream. Use search, sorting, grouping, or pins to shape the view; click a card to open its note. To work through checkboxes across these notes, switch to [Task view](./task-view.md).
+4. Use the three buttons in the stream toolbar. Start on the left in **Card view** and click a card to open it. Use the middle button for [Task view](./task-view.md). On the right, open [Query view](./query-view.md), add a tag condition, then switch back to cards to see the matching files.
 5. Right-click a navigation item or card for more actions. Drag a Markdown card into an open editor to insert a link or content, or drag cards onto a folder, tag, property value, or card box to organize them. On mobile, use the menu buttons instead; see [Phones and tablets](./mobile.md).
 
 <figure class="cw-doc-shot" id="screenshot-workspace-overview">
@@ -44,6 +44,8 @@ Try a project workflow next. [Organize notes without moving files](../workflows/
 
 ## Reopen after startup
 
-Card Workspace restores the last **folder** you browsed. If it was the vault root, it restores the whole vault. It does not reopen the last card box or linked-note source.
+On desktop, when Obsidian restores a pane it brings back its [card streams](./multi-card-stream.md), their sources, conditions, links between streams and layout. Temporary bulk selections and the list of recently closed streams expire at restart.
+
+On phones and tablets, startup restores the last **folder**, including the vault root. Reopen a card box or linked-note source from navigation.
 
 For the details behind the stream, continue with [Browsing cards](./browsing-cards.md) or [Writing and organizing](./writing-and-organizing.md).

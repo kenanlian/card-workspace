@@ -12,15 +12,23 @@ Card Workspace requires Obsidian 1.11.4 or later on desktop, Android, or iOS/iPa
 - Obsidian **1.11.4** or later. Obsidian 1.13 or later uses settings search and native confirmation dialogs; 1.11.4–1.12 uses the same settings with compatible dialogs. Earlier Obsidian versions keep Card Workspace 1.3.4, the last release they can run
 - Opened from the ribbon or command palette
 - Desktop quick input needs **Obsidian frame** or **Hidden** under **Settings → Appearance → Window frame style**, followed by a full restart. On Linux it runs by capability detection, without a guarantee for Wayland pinning or global shortcuts
-- **Show file types** chooses which files become cards: documents only, common formats (default), or all formats
+- **Show file types** chooses which files become cards: **Notes and canvases**, **Supported by Obsidian** (default), or **All files**
 
 Markdown cards receive full previews and full-text search. Canvas and Excalidraw show diagram previews, images show thumbnails, and Base, PDF, audio, video, and other files show a title and file type. Everything except Markdown is searched by title only. See [Browsing cards](../guides/browsing-cards.md#what-a-card-shows).
 
 ## Metadata and links
 
-[Property filters](../guides/property-filters.md) read top-level scalar values from cached Markdown frontmatter. They do not recursively inspect nested objects or treat non-Markdown card formats as property sources.
+[Property filters](../guides/property-filters.md) read top-level scalar values and list items from cached Markdown frontmatter. They do not recursively inspect nested objects or treat non-Markdown card formats as property sources.
 
 [Linked notes](../guides/linked-notes.md) use Obsidian’s resolved link graph and include only destinations whose file type is shown. The source note itself is excluded; unresolved links do not become placeholder cards.
+
+[Query view](../guides/query-view.md) counts matching files before full-text search and task filters. Links pause file filters. Ignoring a folder’s tags affects the navigation list only. Its notes still count and can appear in results.
+
+## Stream limits
+
+[Multiple streams](../guides/multi-card-stream.md) are desktop only. Phones and tablets have one stream with all three views. Linked streams share file conditions and full-text keywords within a single pane. Task text filters stay independent. Move or copy a stream to a new pane in the same window. Existing panes and other windows cannot receive a transfer.
+
+Obsidian restores stream layout, links, browsing conditions, and reading positions with the workspace. Bulk selections and the last ten closed streams are session-only.
 
 ## Diagram limits
 
@@ -34,9 +42,9 @@ On desktop the plugin keeps at most **64 thumbnails / 16 MiB** in memory and **2
 
 ## Device-local settings
 
-Each device keeps its display and workspace preferences, including card style, font size, density, preview lines, image layout, navigation sections, hover preview size, quick input window size and color, the global shortcut, the last folder, and pane layout. The switch between note cards and task view, the default sorting and grouping for notes and tasks, and whether task cards show their source note are also device-local. See [Phones and tablets](../guides/mobile.md#settings-on-each-device).
+Each device keeps its display and workspace preferences, including card style, font size, density, preview lines, image layout, navigation sections, hover preview size, quick input window size and color, the global shortcut, the last folder, and pane layout. The default view (cards, tasks, or query), active file conditions, the default sorting and grouping for notes and tasks, and whether task cards show their source note are also device-local. See [Phones and tablets](../guides/mobile.md#settings-on-each-device).
 
-Card boxes and their own sort and group settings, favorites, pins, registered templates, quick input’s default template and input field visibility, icons, per-card background colors, hidden folders and tags, manual sort orders, and search history are saved in the vault’s plugin data. They sync when your sync service includes plugin settings.
+Card boxes and their saved rules, view switcher colors, task editing and automatic date preferences, folders ignored by the tag list, favorites, pins, registered templates, quick input’s default template and input field visibility, icons, per-card background colors, hidden folders and tags, manual sort orders, and search history are saved in the vault’s plugin data. They sync when your sync service includes plugin settings.
 
 Card-box draw settings sync with the box. **Complete a round** and **Daily wander** also save the current group and round progress. If devices draw independently, the final synced copy of the plugin data determines the saved progress. **Random each time** keeps its current group in memory until you exit draw mode. See [Card boxes](../guides/card-boxes.md).
 

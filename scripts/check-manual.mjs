@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import Slugger from 'github-slugger';
 import { encode } from 'gpt-tokenizer/encoding/o200k_base';
 import { toString } from 'mdast-util-to-string';
@@ -11,9 +11,33 @@ import { productDocs } from '../src/product-docs.mjs';
 
 const parser = unified().use(parse).use(gfm);
 const files = productDocs.flatMap(group => group.items.map(item => item.slug + '.md'));
+assert.equal(files.length, 20);
+const updates = lang => readdirSync(`src/content/docs/${lang}/updates`).filter(f => f.endsWith('.md')).sort();
+assert.deepEqual(updates('en'), updates('zh'));
 for (const lang of ['en', 'zh']) {
   const root = `https://kenanlian.github.io/card-workspace/${lang}/`;
   const read = name => readFileSync(`dist/${lang}/${name}`, 'utf8');
+  const pages = new Map([...files, ...updates(lang).map(name => 'updates/' + name)].map(name => {
+    const route = name.replace(/\.md$/, '/');
+    return [new URL(route, root).pathname, read(route + 'index.html')];
+  }));
+  // Check the website destinations separately from the exported Markdown anchors.
+  for (const [path, html] of pages) {
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const url = new URL(href, new URL(path, root));
+      if (!url.href.startsWith(root) || url.href === root) continue;
+      const target = pages.get(url.pathname);
+      assert(target, path + ' → ' + href);
+      if (url.hash) assert(target.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), path + ' → ' + href);
+    }
+  }
+  const intro = read('guides/introduction/index.html');
+  for (const slug of ['guides/query-view', 'guides/multi-card-stream', 'updates/1-7-0', 'updates/1-6-4-to-1-6-9']) {
+    assert(intro.includes(`href="/card-workspace/${lang}/${slug}/"`), slug);
+  }
+  for (const patch of [4, 5, 6, 7, 8, 9]) {
+    assert(read('updates/1-6-4-to-1-6-9/index.html').includes('1.6.' + patch + ' ·'));
+  }
   const indexes = new Map();
   const links = [];
   const chapters = [];
@@ -55,12 +79,20 @@ for (const lang of ['en', 'zh']) {
     assert(ids && (!hash || ids.has(decodeURIComponent(hash))), url);
   }
   for (const file of ['llms.txt', 'llms-full.txt']) {
+    assert.equal(read(file).split('\n')[0], '# Card Workspace 1.7.0 · ' + (lang === 'zh' ? '简体中文' : 'English'));
     for (const term of lang === 'zh'
-      ? ['手动加入', '反链', '快照', '每日漫游', '属性分组', '午夜']
-      : ['manual', 'backlinks', 'snapshot', 'daily wander', 'property grouping', 'midnight']) {
+      ? ['手动加入', '反链', '快照', '每日漫游', '属性分组', '午夜', '多卡片流', '单条卡片流', '关联流',
+        '查询视图', '全文搜索和任务筛选之前', '小写', '自动添加完成日期默认关闭']
+      : ['manual', 'backlinks', 'snapshot', 'daily wander', 'property grouping', 'midnight', 'multiple card streams',
+        'single stream', 'linked streams', 'query view', 'before full-text search and task filters', 'lowercase', 'completion dates default to off']) {
       assert(read(file).toLowerCase().includes(term), file + ' missing ' + term);
     }
   }
-  assert(read('reference/settings.md').includes('|'));
+  const settings = read('reference/settings.md');
+  for (const key of ['enhancedTaskEditing', 'autoCreatedDate', 'autoDoneDate']) {
+    assert(settings.split('\n').some(line => line.includes(key) && line.includes('false')), key);
+  }
+  assert(read('guides/query-view.md').includes(lang === 'zh' ? '合并到规则' : 'Merge into rules'));
+  assert(read('guides/multi-card-stream.md').includes(lang === 'zh' ? '新建卡片流并关联' : 'New linked card stream'));
   assert(read('guides/browsing-cards.md').includes('![Photo]') || lang === 'zh');
 }

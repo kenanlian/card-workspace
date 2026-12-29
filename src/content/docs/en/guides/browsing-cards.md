@@ -5,7 +5,7 @@ tags: [card-workspace, guides/browsing]
 workflow: [gather, organize]
 ---
 
-Scan excerpts and previews, pin important cards, and search the current source locally. Search covers Markdown titles and bodies but skips frontmatter. Other files match by title only. Card grouping pauses during a draw or while the card search contains a query.
+Choose the left button in a stream’s toolbar for **Card view**. Read previews, pin notes, or search the current source. Use the middle button for [Task view](./task-view.md) and the right button for [Query view](./query-view.md). All three use the same file conditions.
 
 ## What a card shows
 
@@ -22,11 +22,13 @@ Every card shows a title. Markdown notes also get a readable excerpt, full-text 
 
 Everything except Markdown is searched by title only. Which file types appear at all is controlled by **Show file types**; see [File types](#file-types).
 
-Excerpts preserve light cues for headings, code, link text, list markers, and task checkboxes. They are a summary rather than a full Markdown reading view. Wikilink and Markdown link text is styled distinctly; clicking the card still opens that card’s note. Task checkboxes show their state; open the note to edit tasks.
+Excerpts preserve light cues for headings, code, link text, list markers, and task checkboxes. They are a summary rather than a full Markdown reading view. Wikilink and Markdown link text is styled distinctly; clicking the card still opens that card’s note. Only lowercase `[x]` counts as complete. Preview checkboxes are read-only. Switch to Task view or open the note to edit them.
 
 Cards containing tasks show **completed / total** in the footer, such as `2/5`. Notes without tasks have no task footer. Completed and open tasks use aligned checkboxes in the excerpt.
 
-If a Markdown note has no previewable text near the top, the card shows **No previewable text near the top.** Control the excerpt height with **Preview lines** in [Settings](../reference/settings.md): 0–8 lines, default 5. **0** hides the ordinary excerpt and card images; diagram previews still appear while browsing. A search with body hits still shows its snippets, but search results hide both card images and diagrams.
+If a Markdown note has no previewable text near the top, the card shows **No previewable text near the top.** Control the excerpt height with **Body preview lines** in [Settings](../reference/settings.md): 0–8 lines, default 5. **0** hides the ordinary excerpt. Diagrams remain visible and images still follow **Card images**. Choose **Below title** for a gallery or **Off** for text-only titles. A search with body hits still shows its snippets, but search results hide both card images and diagrams.
+
+Enable **Skip leading tags** under **Cards and previews** to leave initial tag-only lines out of the opening excerpt. This starts off and affects neither the note nor search matches.
 
 Scrolling is virtualized, and excerpts load on demand. Content fills in progressively when you switch folders or first open a large source.
 
@@ -36,9 +38,9 @@ Card style, background color, title icons, font size, and spacing are covered in
 
 **Show file types** in **Settings → Card Workspace → Cards and previews** decides which files become cards in folders, card boxes, and linked-note sources:
 
-- **Documents only** — Markdown, Base, Canvas, and Excalidraw
-- **Common formats** — default; documents plus the formats registered by Obsidian and installed plugins, such as images, PDF, audio, and video
-- **All formats** — every file the vault exposes, including unknown extensions and files without an extension
+- **Notes and canvases** — Markdown, Base, Canvas, and Excalidraw
+- **Supported by Obsidian** — default; documents plus the formats registered by Obsidian and installed plugins, such as images, PDF, audio, and video
+- **All files** — every file the vault exposes, including unknown extensions and files without an extension
 
 Refresh Card Workspace after enabling or disabling a plugin that registers file types. Changing the setting hides or reveals cards without removing favorites, pins, or manual card-box members. Files Obsidian can open, open inside Obsidian; other formats open in the system’s default application. The setting does not change Obsidian’s own file list, and hidden folders are never scanned.
 
@@ -68,13 +70,13 @@ Thumbnails are cached locally and reused across restarts. Changing image layout,
 
 Hover a title or excerpt while holding Obsidian’s Page Preview modifier (Ctrl or Cmd by default) to preview the note. Pin, bulk, and more-actions controls do not trigger the preview. With the **Page preview** core plugin enabled, **Card hover preview width** and **Card hover preview height** in [Settings](../reference/settings.md#card-hover-preview-size) default to 600 × 400 pixels and shrink to fit the window.
 
-Click a card to open its note. Switch notes in the editor and a matching card is selected; a [linked-note source](./linked-notes.md) also follows the active note unless pinned.
+Click a card to open its note. Switch notes in the editor and a matching card is selected; a [linked-note source](./linked-notes.md) tracks the active note in follow mode. New and duplicated desktop link streams start with a fixed reference.
 
 ## Search
 
 The toolbar action **Toggle search** opens **Search notes** for the current folder, card box, outgoing-links source, or backlinks source. Matching text is highlighted on Markdown cards, and each card keeps its hit count.
 
-Body hits appear as separate snippets in source order, using the same lightweight list, task, heading, code, and link cues as an ordinary excerpt. Each snippet occupies two lines. [Settings](../reference/settings.md#default-search-hit-snippets-in-each-card-preview) chooses how many snippets each card shows by default: 1–5, default 2. Expand the remaining hits on an individual card with **N more matching passages**; expanded cards can show 20 more at a time or collapse the matches. Overlapping contexts are merged, and a short hit line continues into the following prose. Click a snippet, or press Enter or Space while it is focused, to open that hit in the note’s current editing or reading mode.
+Body hits appear as separate snippets in source order, using the same lightweight list, task, heading, code, and link cues as an ordinary excerpt. Each snippet occupies two lines. Set **Search hit snippets** under [Settings](../reference/settings.md#search-hit-snippets) to show 1–5 snippets per card (default 2), independently of body preview lines. Expand the remaining hits on an individual card with **N more matching passages**; expanded cards can show 20 more at a time or collapse the matches. Overlapping contexts are merged, and a short hit line continues into the following prose. Click a snippet, or press Enter or Space while it is focused, to open that hit in the note’s current editing or reading mode.
 
 A title-only match highlights the title and keeps the opening excerpt. Clearing the query restores the source’s preview; see [Linked notes](./linked-notes.md) for link-context previews.
 
@@ -87,7 +89,7 @@ The search controls also let you choose **Search fields** (**Title and body** or
 - Markdown titles and bodies are indexed; frontmatter is not. Every other file type is matched by title only, and its contents are never read for indexing.
 - Chinese search uses characters and adjacent character pairs, with mixed Chinese and English queries supported. Pinyin is not indexed.
 
-The local index persists across restarts. An unchanged vault reuses it to avoid repeated rebuilds and writes; the first indexing pass still takes time. Recovery tools are documented under [Commands and menus](../reference/commands-and-menus.md).
+The local index persists across restarts. An unchanged vault reuses it to avoid repeated rebuilds and writes; the first indexing pass still takes time. On startup, small sets of changes can update the saved index incrementally. After two consecutive incomplete full builds, automatic rebuilding pauses. Select **Rebuild index** on the card toolbar to retry. You can still browse without a search or filter task text while the index is unavailable. For diagnostics and recovery commands, see [Commands and menus](../reference/commands-and-menus.md).
 
 ## Sort and group
 
@@ -95,7 +97,9 @@ Card grouping pauses during a draw or while the card search contains a query.
 
 Open **Sort & group** on the toolbar. Folder cards sort by edited time, created time, or filename, in ascending or descending order. Outgoing links and backlinks add **Reference count** and each remember their own sort; both default to reference count, highest first. See [Linked notes](./linked-notes.md).
 
-Folder and linked-note sources share one global grouping. A [card box](./card-boxes.md) keeps its own sort and grouping. Grouping options are:
+Each [desktop stream](./multi-card-stream.md) keeps its own sorting, grouping, collapsed groups, and reading position. Linking streams shares the source, subfolder choice, file conditions, and full-text keywords. Changing a stream’s arrangement leaves the [card box](./card-boxes.md) definition intact.
+
+Choose a grouping dimension.
 
 - **Folder** — group by the note’s parent folder.
 - **Tag** — group by the complete tag set, rather than the first tag. `#research` and `#research #draft` form different groups; the order of tags within the same set does not matter.
@@ -114,8 +118,6 @@ Folder and linked-note sources share global pins. Every card box has its own pin
 
 ## Browse filters
 
-Tag and property browse filters narrow folder and card-box sources. Tags combine with AND, and parent tags include descendant tags. Property filters use OR inside one property and AND across properties.
+Choose a tag or property value in navigation to filter a folder or card box. To keep the existing query, Ctrl/Cmd-click another tag or property value or choose **Add to filter**. Files must meet both the original query and the new condition. For example, add `status = review` to `#project` to see project notes awaiting review.
 
-Activating a non-empty tag filter clears the property filters; activating a non-empty property filter clears the tag filters. Ctrl/Cmd-click and Space add conditions within the same filter type. The toolbar shows how many filters are active and offers **Clear filters**, which keeps the search query. To keep reusable tag or property views, save [card-box membership rules](./card-boxes.md).
-
-Switching to a different folder or card box clears tag and property browse filters. Linked notes pause these filters. Returning from links to a folder or box clears them, even if you revisit the previous source. Filtering a box leaves its rules, members, and count unchanged.
+Use [Query view](./query-view.md) for alternatives, exclusions, or nested groups. **Clear filters** keeps your search text. Linked notes pause file filters. In a [card box](./card-boxes.md), navigation changes temporary filters only. Switching sources clears them. Choose **Merge into rules** to make them part of the shared box rules.

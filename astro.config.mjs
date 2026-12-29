@@ -57,6 +57,8 @@ export default defineConfig({
           label: 'Recent updates',
           translations: { 'zh-CN': '最近更新' },
           items: [
+            { label: '1.7.0', slug: 'updates/1-7-0' },
+            { label: '1.6.4–1.6.9', slug: 'updates/1-6-4-to-1-6-9' },
             { label: '1.5.4–1.6.3', slug: 'updates/1-5-4-to-1-6-3' },
             { label: '1.4.4–1.5.3', slug: 'updates/1-4-4-to-1-5-3' },
             { label: '1.3.5–1.4.3', slug: 'updates/1-3-5-to-1-4-3' },

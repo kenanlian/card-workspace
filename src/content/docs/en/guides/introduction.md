@@ -16,8 +16,12 @@ Click a card to open its note; switch notes in the editor and the matching card 
 ## How the pieces fit together
 
 - A **source** supplies the files you browse. Choose a folder, a card box, outgoing links, or backlinks. Each **card** previews a file in its original location.
-- **Browse filters** temporarily narrow a folder or box by tags or properties. Selecting one type clears the other. Switching to a different folder or card box clears tag and property browse filters. Linked notes pause these filters. Returning from links to a folder or box clears them, even if you revisit the previous source.
-- **Membership rules** decide which files belong to a box. Matching any rule is enough. You can also add or exclude individual notes by hand.
+- A **stream** shows one source at a time. On desktop, compare [multiple card streams](./multi-card-stream.md) in one pane. Phones and tablets use a single stream.
+- The toolbar switches between **Card view** (the default), **Task view** and **[Query view](./query-view.md)**. Edit file conditions in Query view, then switch to cards or tasks to read the results. The query counts matching files before full-text search and task filters.
+- **Browse filters** narrow a folder or box. Click a tag or property value to replace the selection, or choose **Add to filter** to combine conditions. Switching folders or boxes clears temporary filters. Linked notes pause file filters.
+- **Card box rules** determine automatic membership. You can also add or exclude notes by hand. Temporary filters can hide even manually added notes without changing membership.
+- **Linked streams** in one desktop pane share the source, subfolder scope, file conditions and full-text keywords. Each stream keeps its own view, task filters, sorting, grouping and reading position.
+- **Tasks** count only lowercase `[x]` as complete. Enhanced task editing and automatic creation and completion dates default to off. Upgrading preserves saved choices.
 - **Grouping** arranges cards by a shared detail such as status. A **draw** picks a small set from a box and ignores browse filters. Card grouping pauses during a draw or while the card search contains a query.
 
 ## A four-part workflow
@@ -35,8 +39,8 @@ Card Workspace is for people who scan and collect notes while writing: research 
 
 - **Desktop, Android, and iOS/iPadOS.** See [Phones and tablets](./mobile.md) for how the mobile layout differs.
 - **Obsidian 1.11.4 or later.** Vaults on an older Obsidian stay on Card Workspace 1.3.4. Obsidian 1.13 or later adds settings search and native confirmation dialogs.
-- The interface follows Obsidian’s language: Simplified Chinese for languages beginning with `zh`, otherwise English.
+- The plugin follows Obsidian’s language. It uses Simplified Chinese for language codes starting with `zh`, Russian for `ru` and `ru-*`, and English otherwise.
 
 Continue with [Installation](./installation.md), then [Getting started](./getting-started.md).
 
-Returning users can read [1.5.4–1.6.3](../updates/1-5-4-to-1-6-3.md) for task view, card box draws, and templates in quick input.
+See [1.7.0](../updates/1-7-0.md) for Query view and linked streams, and [1.6.4–1.6.9](../updates/1-6-4-to-1-6-9.md) for desktop streams and changes to task defaults.

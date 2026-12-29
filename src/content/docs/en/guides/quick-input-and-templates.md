@@ -9,19 +9,20 @@ Card Workspace gives you three ways to start a note: the toolbar **New** button 
 
 ## New notes
 
-**New** on the toolbar creates a note named **Untitled** in the current folder, including the vault root, and opens it.
+In **Card view**, choose **New** to create and open **Untitled** in the current folder, including the vault root. If a [query](./query-view.md) covers two alternative folders, for example, you’ll be asked where to save. This prompt appears whenever the query cannot narrow the destination to the current folder alone.
 
-- Selected tags and active text, number, or boolean property filters are written into the new note’s frontmatter. If several values of one property are selected, the first value in navigation order is used.
-- In a [card box](./card-boxes.md#create-notes-in-a-box), the note is saved in **Folder for new notes in card boxes** (vault root by default), inherits the box’s active filters, and is added to the box.
+- Selected tags and text, number, or checkbox values become frontmatter. For multiple navigation values of the same property, the first actual value in navigation order wins. A missing-only selection writes nothing.
+- In a query, only required tags and unambiguous single property values in **All of the following are true** groups carry over. For example, requiring `#project` and `status = open` adds both. Alternatives, exclusions, ranges, and repeated property requirements are skipped. The new note may fall outside the results.
+- In a [card box](./card-boxes.md#create-notes-in-a-box), the note is saved in **Folder for new notes in card boxes** (vault root by default), inherits eligible temporary filters, and is added as a manual member. Box rules do not supply properties.
 - In a [linked-note source](./linked-notes.md), the note goes to the folder you visited last, without the paused filters.
 
-New notes start blank. To start with an empty `tags` property instead, change **New note content** under **Settings → Card Workspace → New notes and templates**.
+Without inherited values, new notes start blank. To start with an empty `tags` property instead, change **New note content** under **Settings → Card Workspace → New notes and templates**.
 
 ## Quick input
 
 Select the paper-plane button at the right of the navigation header, or run **Open quick input** from the command palette. New drafts start blank unless you set a default template.
 
-On desktop, every draft is its own small window with a colored frame. Several drafts can stay open at once, even while the main Obsidian window is minimized. Drag the three-dot grip at the top to move a draft, and drag its edges or corners to resize it. The pin button at the bottom left keeps that window on top; it starts on for every new draft. Clicking elsewhere keeps the draft; **Cancel** discards it.
+On desktop, every draft is its own small window with a colored frame. Several drafts can stay open at once, even while the main Obsidian window is minimized. Drag the three-dot grip at the top to move a draft, and drag its edges or corners to resize it. The pin button at the bottom left keeps that window on top; it starts on for every new draft. Clicking elsewhere keeps the draft; **Cancel** or Esc discards it.
 
 ### Before you start
 
@@ -29,7 +30,7 @@ Desktop quick input needs **Obsidian frame** or **Hidden** under **Settings → 
 
 ### Write and send
 
-Type the note body; Enter inserts a new line and **Ctrl/Cmd+Enter** sends. Input-method composition never sends by accident. The draft can also have:
+Type the note body; Enter inserts a new line and **Ctrl/Cmd+Enter** sends. Both send and cancel shortcuts are disabled during text composition. The draft can also have:
 
 - **Title** — optional; it only sets the filename. Leave it empty to use a timestamp name such as `quick-note 2026-10-17 14-30-05.md`.
 - **Folder** — where the note is saved. Folder suggestions search every folder in the vault.
@@ -38,7 +39,19 @@ Type the note body; Enter inserts a new line and **Ctrl/Cmd+Enter** sends. Input
 
 These five controls are shown by default. Use **Settings → Card Workspace → Quick input → Input fields** to change which controls appear in new drafts. Keyboard shortcuts also work for hidden controls.
 
-After a successful send, the draft closes and shows where the note was saved, without opening it. If sending fails, the draft is kept exactly as it was so you can try again. Drafts live only in memory: they do not survive closing the window through the operating system, quitting Obsidian, or restarting.
+Sending closes the draft and shows the saved path without opening the note. Keep the window open until you finish. Unsent drafts live only in memory and are lost if you close the window or quit Obsidian.
+
+### Commands and images in desktop drafts
+
+Open the command palette from the draft body to format text, use the six colored highlights, insert a table or task, or find and replace within the draft. Commands that require a saved note are unavailable.
+
+Paste an image to keep it with the draft. Sending writes only referenced images using the destination note’s attachment settings. Cancelling an unsent draft discards its images.
+
+Copy or cut a selection containing an image and paste it into another draft to give that draft its own copy. You can send or cancel either draft independently. Pasting into a regular Markdown note stores the image inline as a data URL, which can make the note larger. If the clipboard contains only an old draft link, copy again from the original draft or paste the original image.
+
+### Retry a failed send
+
+If a write may have succeeded, check the paths in the notice before retrying. The draft keeps the submitted content and destination locked for the same retry. If the note saved but adding it to card boxes failed, retrying finishes only that step.
 
 ### Start a draft from a template
 
@@ -55,6 +68,8 @@ Quick input reads the latest template, including unsaved edits, and expands date
 - **Ask each time** — default; choose on send, or cancel to keep editing
 - **Append to the existing note** — add the draft body to that note; its own properties stay as they are, and the send button reads **Append**
 - **Create a new note with a number** — for example `Title 1.md`
+
+When the send button reads **Append**, draft properties become read-only. Choosing a new target restores your edits.
 
 **Append position** chooses the start of the body (after the properties) or the end of the note, which is the default.
 

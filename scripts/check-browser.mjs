@@ -17,11 +17,25 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const row = page.locator('cw-doc-actions');
-  async function searchManual(lang) {
+  async function searchManual(lang, topic = 'card-boxes') {
+    const terms = {
+      'card-boxes': { en: 'Daily wander', zh: '每日漫游' },
+      'query-view': { en: 'Query view', zh: '查询视图' },
+      'multi-card-stream': { en: 'New linked card stream', zh: '新建卡片流并关联' },
+    };
     await page.locator('site-search [data-open-modal]').click();
     const input = page.locator('site-search input.pagefind-ui__search-input');
-    await input.fill(lang === 'zh' ? '每日漫游' : 'Daily wander');
-    await page.locator(`.pagefind-ui__result-link[href*="${base}${lang}/guides/card-boxes/"]`).first().waitFor();
+    await input.fill(terms[topic][lang]);
+    const path = `${base}${lang}/guides/${topic}/`;
+    const result = page.locator(`.pagefind-ui__result-link[href*="${path}"]`).first();
+    await result.waitFor();
+    if (topic !== 'card-boxes') {
+      await result.click();
+      await page.waitForURL(url => url.pathname === path);
+      await row.waitFor();
+      assert(await row.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      return;
+    }
     await input.clear();
     await page.keyboard.press('Escape');
     await page.locator('site-search dialog').waitFor({ state: 'hidden' });
@@ -30,9 +44,14 @@ try {
   for (const lang of ['en', 'zh']) {
     const path = base + lang + '/';
     await page.goto(origin + path);
+    assert.equal(await page.locator('.cw-version').getAttribute('href'),
+      'https://github.com/kenanlian/obsidian-card-workspace/releases/tag/1.7.0');
     assert.equal(await row.count(), 0);
     await page.locator(`.cw-header__tools a[href="${path}guides/introduction/"]`).click();
     await page.waitForURL(origin + path + 'guides/introduction/');
+    for (const slug of ['guides/multi-card-stream', 'guides/query-view', 'updates/1-7-0', 'updates/1-6-4-to-1-6-9']) {
+      assert.equal(await page.locator(`#starlight__sidebar a[href="${path}${slug}/"]`).count(), 1, slug);
+    }
     await searchManual(lang);
     await page.locator('.sl-markdown-content a[href$="/guides/getting-started/"]').click();
     await page.waitForURL(origin + path + 'guides/getting-started/');
@@ -45,7 +64,8 @@ try {
     const [download] = await Promise.all([page.waitForEvent('download'), row.locator('a').click()]);
     assert.equal(download.suggestedFilename(), `card-workspace-${lang}-full.txt`);
     assert.deepEqual(await readFile(await download.path()), await readFile(`dist/${lang}/llms-full.txt`));
-    for (const name of ['llms.txt', 'guides/card-boxes.md', 'workflows/review-related-notes.md']) {
+    for (const name of ['llms.txt', 'guides/card-boxes.md', 'workflows/review-related-notes.md',
+      'guides/query-view.md', 'guides/multi-card-stream.md']) {
       const response = await context.request.get(origin + path + name);
       assert.equal(response.status(), 200);
       assert.deepEqual(await response.body(), await readFile(`dist/${lang}/${name}`));
@@ -71,7 +91,19 @@ try {
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()),
         'https://kenanlian.github.io/card-workspace/zh/llms.txt');
     }
-    console.log(lang, 'copy, download bytes, endpoints, theme, homepage entry, navigation and localized search checked');
+    await page.setViewportSize({ width: 1280, height: 850 });
+    if (lang === 'en') {
+      await page.locator('.cw-lang summary').click();
+      await page.locator('.cw-lang a[hreflang="en"]').click();
+      await page.waitForURL('**/en/guides/card-boxes/');
+    }
+    await searchManual(lang, 'query-view');
+    await page.setViewportSize({ width: 375, height: 810 });
+    await searchManual(lang, 'multi-card-stream');
+    await row.locator('button').click();
+    await row.locator('[role=status]').waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), canonical);
+    console.log(lang, 'copy, download bytes, endpoints, theme, homepage entry, navigation and localized search including queries and streams checked');
   }
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
   await row.locator('button').click();

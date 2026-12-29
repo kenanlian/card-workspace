@@ -2,7 +2,7 @@
 
 export type Locale = 'en' | 'zh';
 
-export const VERSION = '1.6.3';
+export const VERSION = '1.7.0';
 
 /* Must match `base` in astro.config.mjs. */
 export const BASE = '/card-workspace';

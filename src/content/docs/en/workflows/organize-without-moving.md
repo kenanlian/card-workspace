@@ -12,10 +12,10 @@ For a project overview, [group by a property](../guides/property-filters.md) suc
 ## Build a project reading list
 
 1. Open the vault root in [Navigation](../guides/navigation.md), include subfolders, and select a project tag such as `#atlas`.
-2. In **Boxes**, choose **Save current view as card box…**. Check the match count and name the box *Atlas*.
-3. For an untagged brief, right-click its card and choose **Add to card box** → *Atlas*. To include another folder view automatically, right-click *Atlas* and choose **Add current view to this card box**.
+2. In **Boxes**, choose **Save current view as a card box…**. Check the match count and name the box *Atlas*.
+3. For an untagged brief, right-click its card and choose **Add to card box** → *Atlas*. To include another folder view automatically, right-click *Atlas* and choose **Add current view as a rule**.
 
-Tag and property filters replace each other. Save each view separately to include notes matching **either** rule. Older rules containing both kinds of condition still require **both**.
+To require both a tag and a property, select the tag and Ctrl/Cmd-click the property value before saving. Adding a separate view as a rule includes notes matching **either** query.
 
 ## Compare progress
 

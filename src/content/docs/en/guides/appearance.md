@@ -7,6 +7,12 @@ workflow: [organize]
 
 Card Workspace follows your Obsidian theme, and lets you adjust how dense the panel feels, how each card is framed, and which icon marks each folder, tag, or note.
 
+## View switcher
+
+The three buttons on each stream’s toolbar are [Card view](./browsing-cards.md) (orange), [Task view](./task-view.md) (green), and [Query view](./query-view.md) (purple), from left to right. The active view shows an icon. Select a dot to switch views.
+
+Under **Settings → Card Workspace → Interface appearance → View switcher**, choose a theme color for each view. Changes appear in all open streams immediately. Select dots in the settings preview to compare colors while keeping your current view.
+
 ## Card style
 
 Open **Settings → Card Workspace → Interface appearance** and choose **Card style**:
@@ -30,7 +36,7 @@ To color individual cards, right-click a card and choose **Background color**, o
 - **Font size** scales the text in cards, the toolbar, and navigation relative to Obsidian’s interface font size: **Small**, **Default**, **Large**, or **Extra large**.
 - **Density** adjusts the spacing between and inside cards, and the height of navigation rows and the search box: **Compact**, **Default**, or **Comfortable**.
 
-**Preview lines**, card images, and hover preview size are under **Cards and previews**; see [Browsing cards](./browsing-cards.md).
+**Body preview lines**, card images, and hover preview size are under **Cards and previews**; see [Browsing cards](./browsing-cards.md).
 
 ## Custom icons
 

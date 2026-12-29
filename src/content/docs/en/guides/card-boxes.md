@@ -5,37 +5,25 @@ tags: [card-workspace, guides/organizing, features/card-boxes]
 workflow: [organize]
 ---
 
-A card box collects notes without moving files. Save folder views as rules to include notes matching any rule, or add and exclude notes by hand. Each box remembers its own sort, grouping, and pins. Draw a few cards at a time for review, regardless of those settings or browse filters.
+A card box collects notes without moving files. Its saved query adds matching notes automatically. Manual additions and exclusions handle exceptions. Temporary filters narrow the visible members, while drawing cards ignores those filters.
 
 ## Membership
 
-A note belongs to a box when it matches at least one rule, unless you removed it by hand. A manually added note is included whether or not it matches a rule, and **manual inclusion wins over exclusion**.
+Right-click a box and choose **Edit query** to open [Query view](./query-view.md). **Card box rules** combine folder, tag, and property conditions in nested All, Any, and None groups. As notes change, matches enter and leave automatically. Empty rules leave only manually added notes.
 
-Each rule contains:
+Manual exclusions override rule matches. Manual additions take precedence even over exclusions. Edits to the rules save automatically and affect all streams showing this box. Choose **Retry** if saving fails.
 
-- a folder path (`""` means the vault root)
-- whether to include subfolders
-- tags that all must match
-- property clauses that all must match
-- an optional rule name
-
-A box can keep tag rules and property rules; existing rules may also contain both kinds of condition. Values inside one property clause use OR; separate property clauses, tags, and the folder scope combine with AND. If a box has several rules, matching **any** rule is enough. The [Property filters](./property-filters.md) guide explains the value model.
-
-As your vault changes, notes enter or leave a rule-driven box automatically. Manually added and removed notes stay explicit until you change them.
-
-Each box also keeps its own **sort**, **grouping**, collapsed groups, and **pinned notes**, separate from folder browsing. Saving the current folder view copies the grouping in effect at that moment.
+Each box stores its own default sort and grouping and shares pins across its streams. Desktop toolbar changes to sorting or grouping affect the current stream. Saving a folder view copies its current grouping.
 
 ## Create a box from a view
 
-Right-click in **Boxes** and choose **New card box…**, or choose **Save current view as card box…** while browsing a folder. The saved rule captures the current folder, include-subfolders choice, and any active tag or property filters; the dialog previews how many notes match.
+Right-click **Boxes** and choose **New card box…** to start empty. To collect matches automatically, browse a folder and choose **Save current view as a card box…** or **Save as card box** in Query view. Check the match count and name the box. The saved query includes folder scope, subfolders, and the combined file conditions.
 
-Tag and property browse filters replace each other, so a new rule captures the currently active filter type. Add the other view to the same box as another rule. Combined tag and property rules saved before upgrading continue to apply their original conditions.
-
-To preserve linked notes instead, use the snapshot action described in [Linked notes](./linked-notes.md). That creates a box with manually added members rather than a live link rule.
+For example, select `#atlas` and Ctrl/Cmd-click `status = active` in [Properties](./property-filters.md) before saving to require both. To save visible [linked notes](./linked-notes.md) instead, use the snapshot action. It creates manual members.
 
 ## Add more to a box
 
-- Right-click a box and choose **Add current view to this card box** to append a rule for the folder and its active tag or property filters.
+- Open another folder query, right-click the box and choose **Add current view as a rule**. This adds an alternative (OR). Either query can admit a note.
 - Right-click a card and choose **Add to card box**, including **New card box…**.
 - Drag cards onto a box in the navigation column. Dragging a selected card adds the whole visible selection. See [Drag cards onto navigation](./navigation.md#drag-cards-onto-navigation).
 - In **Bulk** mode, choose **Add to card box** to add the selection. See [Writing and organizing](./writing-and-organizing.md).
@@ -43,13 +31,13 @@ To preserve linked notes instead, use the snapshot action described in [Linked n
 
 ## Create notes in a box
 
-With a box open, **New** on the toolbar creates a note and adds it to the box as a manually added member. The note is saved in **Folder for new notes in card boxes** (**Settings → Card Workspace → New notes and templates**), which defaults to the vault root. Active tag and property filters in the box are written into the new note, as they are in a folder.
+With a box open, **New** on the toolbar creates a note and adds it to the box as a manually added member. The note is saved in **Folder for new notes in card boxes** (**Settings → Card Workspace → New notes and templates**), which defaults to the vault root. Only [unambiguous values](./property-filters.md) from temporary browse filters carry over. Saved membership rules do not supply note metadata.
 
 ## Configure and arrange a box
 
 Right-click a box and choose **Configure card box…**. The dialog shows:
 
-- **Rules** — inspect folders, subfolder choices, tags, and property conditions; rename or remove a rule
+- **Draw cards** — select the method and group size or reset progress
 - **Sort** — the box’s card sort, independent of folder browsing
 - **Grouping** — the dimension, property, group order, and direction saved with this box
 - **Manually added** — notes included directly
@@ -79,6 +67,8 @@ Deleting a box removes only the box, its rules, and its saved arrangement. Your 
 
 ## Filters and startup behavior
 
-Tag and property browse filters work inside a box the same way they do in a folder: pick tags or property values in navigation to narrow the box. They only change what you see; the box’s rules, members, and member count stay the same. **Clear filters** on the toolbar removes them without clearing the search query. Card grouping pauses during a draw or while the card search contains a query. See [Browse filters](./browsing-cards.md#browse-filters).
+Navigation filters edit **Temporary filters**. They narrow the box after membership is resolved and can hide manual members. **Clear filters** keeps the search text. Changing sources clears temporary filters. Card grouping pauses during draws and card searches. See [Browse filters](./browsing-cards.md#browse-filters).
 
-On startup, Card Workspace restores the last folder rather than the last card box.
+**Merge into rules** combines temporary conditions with existing rules using AND. With no previous rules, the conditions become the first rule. After a successful save the temporary filters clear and manual members remain, even when they fail the new rule.
+
+Restoring the [desktop workspace](./multi-card-stream.md) can reopen a box with its stream’s browsing conditions.

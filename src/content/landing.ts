@@ -217,7 +217,7 @@ export const landing: Record<Locale, LandingCopy> = {
       kicker: 'Gather',
       title: 'Start with the structure your vault already has.',
       body:
-        'Choose a folder, include its subfolders when useful, then narrow the card stream with tags or frontmatter properties. Switching filter types replaces the previous selection, keeping the active view easy to follow. Drag folders to move or reorder them, and arrange tags and properties in the order you think in.',
+        'Choose a folder, include its subfolders when useful, then narrow the card stream with tags or frontmatter properties. Click a value to replace the selection or use Add to filter to combine conditions. Drag folders to move or reorder them, and arrange tags and properties in the order you think in.',
       labels: ['Folder scope', 'Include subfolders', 'Tags or properties', 'Drag to reorder'],
       mediaAlt:
         'Demo: selecting the Reading folder fills the card stream; the neuroscience tag narrows it, the status value done replaces the tag filter, and the Research folder is dragged to the top of the folder list.',
@@ -366,7 +366,7 @@ export const landing: Record<Locale, LandingCopy> = {
       kicker: '汇集',
       title: '从仓库已有的结构出发，汇集需要的内容。',
       body:
-        '选择一个文件夹，按需包含子文件夹，再用标签或 frontmatter 属性收窄卡片流。切换筛选类型会替换上一种条件，让当前视角更容易理解。文件夹可以拖动移动或调整顺序，标签和属性也能按你的思路排列。',
+        '选择一个文件夹，按需包含子文件夹，再用标签或 frontmatter 属性收窄卡片流。直接点击可替换筛选，选择「添加到筛选」可组合条件。文件夹可以拖动移动或调整顺序，标签和属性也能按你的思路排列。',
       labels: ['文件夹范围', '包含子文件夹', '标签或属性', '拖动排序'],
       mediaAlt: '演示：选择“读书笔记”文件夹，卡片流随之更新；“神经科学”标签进一步收窄，属性值“状态：已完成”替换标签筛选，最后把“研究”文件夹拖到文件夹列表顶部。',
       caption: '先选文件夹，再选标签或属性值；每一步的数量都清楚可见。',

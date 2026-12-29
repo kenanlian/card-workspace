@@ -5,7 +5,7 @@ tags: [card-workspace, guides/navigation]
 workflow: [gather, organize]
 ---
 
-Card Workspace has its own navigation next to the card stream. Desktop and wide tablet layouts show two columns; phones use one card column and open navigation in the left sidebar. You do not need Obsidian’s File Explorer to move between structure, metadata, saved views, and note connections.
+Navigation controls the current card stream. On desktop, click inside a stream before choosing a source. [Multiple card streams](./multi-card-stream.md) can share this column and browse independently or stay linked. Tablets keep one stream beside navigation when space allows. Phones open navigation in the left sidebar.
 
 ## Sections
 
@@ -49,9 +49,11 @@ The header action **Collapse navigation** gives the cards the full panel width. 
 
 Click a folder to browse its cards. Folder scope includes subfolders by default; change that from the **Folders** header or its right-click menu. Right-click **Search in folder** to select the folder and focus the in-panel search described in [Browsing cards](./browsing-cards.md).
 
-The Tags section lists every tag known in the vault, not only those in the current source. Tags with no cards in the current folder are dimmed but can still be selected.
+**Tags** lists tags across the vault. Tags without matches in the current folder are dimmed but selectable. To omit tags found only in a folder and its descendants, right-click the folder and choose **Ignore tags from this folder**. Its notes still contribute to counts and filter results.
 
-Click a tag to filter the current folder or card box. Ctrl-click on Windows/Linux or Cmd-click on macOS adds or removes a tag; several tags use AND matching. Parent tags include their descendants. Tag menus can also create a note with that tag, rename it across references, or delete it after confirmation. Activating a tag filter clears property filters, and activating a property filter clears tag filters.
+Click a new tag or property value to replace the current browse filters in a folder or box. Click the sole selected tag again to clear it. Ctrl-click (Cmd-click on macOS), press Space, or choose **Add to filter** to keep existing conditions and require another tag or property. Multiple tags must all match. Parent tags include descendants. Use [Query view](./query-view.md) for alternatives or exclusions. Tag menus also let you create a tagged note, rename a tag across references, or delete it after confirmation.
+
+On desktop, middle-click a tag or property value to open just that condition across the whole vault in a new stream. Ctrl/Cmd-click a folder, box, or Links entry to open it in a new stream.
 
 From the **Folders** header, choose **Reveal active note's folder** to expand and select the folder that contains the note open in the editor. If navigation visibility is hiding that folder, restore it in settings first.
 
@@ -92,7 +94,7 @@ If the card you drag is part of a bulk selection, the operation applies to every
 
 The **Properties** section is empty until you choose the frontmatter keys worth keeping visible. Expanding a key reveals its known values and lets you filter a folder or card box. In linked-note sources, tag and property rows are dimmed and filtering pauses; returning to a folder or box clears those filters. See [Property filters](./property-filters.md).
 
-The **Links** section has two fixed entries: **Outgoing links** and **Backlinks**. They follow the active note unless you pin the source. See [Linked notes](./linked-notes.md).
+**Outgoing links** and **Backlinks** follow the active note when you enter Links in the current stream. New and duplicated Links streams start with a fixed reference. See [Linked notes](./linked-notes.md).
 
 ## Favorites and boxes
 

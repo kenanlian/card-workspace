@@ -52,6 +52,16 @@ export const productDocs = [
         slug: 'guides/navigation',
       },
       {
+        label: 'Multiple card streams',
+        translations: { 'zh-CN': '多卡片流' },
+        slug: 'guides/multi-card-stream',
+      },
+      {
+        label: 'Query view',
+        translations: { 'zh-CN': '查询视图' },
+        slug: 'guides/query-view',
+      },
+      {
         label: 'Property filters',
         translations: { 'zh-CN': '属性筛选' },
         slug: 'guides/property-filters',

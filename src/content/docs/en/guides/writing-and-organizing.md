@@ -11,7 +11,7 @@ Clicks, right-click menus, bulk mode, and drag cover most everyday work. Setting
 
 Direct click uses **Default card open behavior**. The default reuses an unpinned root editor tab when possible and otherwise opens a new tab. Other choices are a new tab, right split, or new window; see [Settings](../reference/settings.md).
 
-Opening cards from [Linked notes](./linked-notes.md) is a useful way to inspect context while keeping the source note pinned in Card Workspace. With **Jump to link location when opening a link card** enabled, opening the card also jumps to its reference or search-match location; see [Settings](../reference/settings.md).
+Opening cards from [Linked notes](./linked-notes.md) is a useful way to inspect context while keeping the source note pinned in Card Workspace. With **Jump to link location when opening a link card** enabled, opening the card also jumps to its previewed reference; see [Settings](../reference/settings.md).
 
 ## Drag into a Markdown editor
 
@@ -37,7 +37,7 @@ Section content includes nested headings and stops at the next heading of the sa
 
 ## Create notes and files
 
-The toolbar **New** button creates a note in the current folder, including the vault root. Selected tags and active property filters are written into its frontmatter. In a card box the note is saved in the box’s new-note folder and added to the box; in a linked-note source it goes to the folder you visited last. The note starts blank by default; **New note content** can add an empty `tags` property instead. See [Quick input and templates](./quick-input-and-templates.md#new-notes) for the details, templates, and quick input.
+Choose **New** in Card view to write in the current folder. A [query](./query-view.md) spanning multiple folders can prompt you to choose a destination. Required tags and unambiguous property values can carry over. A card box saves to the configured new-note folder and adds the note manually. Linked notes use the last folder without paused filters. See [New notes](./quick-input-and-templates.md#new-notes) for inheritance rules.
 
 From a folder menu you can create a note, folder, canvas, Excalidraw file, or base inside that folder. **New Excalidraw file** needs the Excalidraw plugin; it creates an `.excalidraw.md` drawing and opens it directly in Excalidraw. A tag menu can create a note in the current folder with the tag already applied. Creating from a folder while a card box is open switches back to that folder source.
 
@@ -50,6 +50,8 @@ Card menus can open in several destinations; duplicate, move, rename, or delete 
 Copying Markdown content omits the leading frontmatter and gives you the body. Duplicating the file preserves its original contents.
 
 ## Bulk mode
+
+In [desktop streams](./multi-card-stream.md), edits to files and box membership appear in every affected stream. Each stream keeps its own sorting and reading position.
 
 Turn on **Bulk**, then click cards to toggle them. Shift-click selects a range from the last selected card.
 

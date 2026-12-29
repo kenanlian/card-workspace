@@ -11,7 +11,7 @@ Card Workspace 可以从 Obsidian 第三方插件市场安装，也可以从 Git
 
 - 桌面端、Android 或 iOS/iPadOS 上的 Obsidian。桌面端快速输入还需要在 **设置 → 外观 → 窗口框架样式** 中选择 **Obsidian 框架** 或 **隐藏框架**，详见[快速输入与模板](./quick-input-and-templates.md#使用前准备)
 - Obsidian **1.11.4** 或更高版本。Obsidian 1.13 及更高版本使用设置搜索和原生确认弹窗；1.11.4–1.12 使用相同设置和兼容弹窗。更早的 Obsidian 会停留在 Card Workspace 1.3.4
-- 界面跟随 Obsidian 语言（`zh*` → 简体中文，否则为英文）
+- 插件跟随 Obsidian 的语言设置。语言代码以 `zh` 开头时显示简体中文，`ru` 及以 `ru-` 开头时显示俄语，其余显示英语。
 
 ## 从插件市场安装
 

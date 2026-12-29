@@ -5,7 +5,7 @@ tags: [card-workspace, guides/mobile]
 workflow: [gather, reframe]
 ---
 
-Card Workspace runs on Android and iOS/iPadOS with Obsidian 1.11.4 or later. It opens in Obsidian’s left sidebar and uses a compact toolbar and touch-friendly navigation. Folders, card boxes, linked notes, search, quick input, and templates work as on desktop.
+Card Workspace runs on Android and iOS/iPadOS with Obsidian 1.11.4 or later. Phones and tablets keep one stream in the left sidebar. Tap the left, middle, or right button in the view switcher for [Card view](./browsing-cards.md), [Task view](./task-view.md), or [Query view](./query-view.md). Edit file conditions in Query view, then switch back to see cards or tasks. [Multiple streams](./multi-card-stream.md) are available on desktop.
 
 ## Open the view
 
@@ -13,7 +13,9 @@ Tap the ribbon icon or run **Open Card Workspace view** from the command palette
 
 ## Phone layout
 
-Phones show one card column and a single-row toolbar with navigation, the current source, **New**, search, and **More actions**. Navigation opens in the sidebar itself; choose a folder, box, link direction, or filter, then return to the cards. **More actions** contains sorting and grouping, bulk selection, and actions for the current source. On compact tablets, this toolbar appears when the card pane is narrower than 640 pixels. The toolbar stays visible even when Obsidian’s **Auto full screen** setting is on.
+Phones show one card column. The toolbar stays on one line even with **Auto full screen** enabled. Open navigation inside the sidebar and select a source or filter to return to your current view.
+
+On phones and in tablet panes narrower than 640 pixels, open **More actions** for sorting, grouping, bulk selection, and source commands. As space shrinks, **New**, task filters, and search can move there too. Card view keeps search visible longest, Task view favors the status filter, and bulk mode favors the exit button. On the narrowest panes, find these actions in **More actions**.
 
 After a card opens successfully in the main workspace, the mobile sidebar collapses to reveal the note. Failed or superseded opens leave it available.
 
@@ -23,7 +25,7 @@ Tablets show the source in the toolbar. They use two panes when the view is at l
 
 ## Menus and long press
 
-Each card and navigation row has a menu button for the actions you would right-click on desktop. A 500 ms long press on a card also starts a drag; moving more than 8 pixels or scrolling before activation keeps ordinary scrolling in control. Pins, bulk selection, and manual ordering use the same actions as on desktop. In bulk mode, **New** becomes an exit button; the selection count and bulk actions remain below the toolbar.
+Each card and navigation row has a menu button for the actions you would right-click on desktop. A 500 ms long press on a card also starts a drag; moving more than 8 pixels or scrolling before activation keeps ordinary scrolling in control. Pins, bulk selection, and manual ordering use the same actions as on desktop. The selection count and bulk actions stay below the toolbar.
 
 ## Insert and copy card content
 
@@ -41,7 +43,7 @@ Long-press a card or a sortable navigation row for 500 ms to start dragging. Mov
 
 ## Quick input
 
-Quick input opens as a full-screen dialog on phones and a centered dialog on tablets, with one draft at a time. It supports title, folder, card boxes, tags, and properties like the desktop windows. Closing a changed draft asks for confirmation, and a draft that is still sending cannot be closed. See [Quick input and templates](./quick-input-and-templates.md#on-phones-and-tablets).
+Quick input opens as a full-screen dialog on phones and a centered dialog on tablets, with one draft at a time. It supports title, folder, card boxes, tags, and properties like the desktop windows. If the native editor is unavailable, edit the entire Markdown source instead. Closing a changed, nonempty draft asks for confirmation. Keep the draft open while sending. Retrying a failed card box update leaves the saved note intact. See [Quick input and templates](./quick-input-and-templates.md#on-phones-and-tablets).
 
 ## Back and forward
 

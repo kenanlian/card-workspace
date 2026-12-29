@@ -11,7 +11,7 @@ Card Workspace can be installed from Obsidian’s Community Plugins directory. Y
 
 - Obsidian on desktop, Android, or iOS/iPadOS. Desktop quick input also needs **Obsidian frame** or **Hidden** under **Settings → Appearance → Window frame style**; see [Quick input and templates](./quick-input-and-templates.md#before-you-start)
 - Obsidian **1.11.4** or later. Obsidian 1.13 or later uses settings search and native confirmation dialogs; 1.11.4–1.12 uses the same settings with compatible dialogs. Earlier Obsidian versions stay on Card Workspace 1.3.4
-- The interface follows Obsidian’s language (`zh*` → Simplified Chinese, otherwise English)
+- The plugin follows Obsidian’s language. It uses Simplified Chinese for language codes starting with `zh`, Russian for `ru` and `ru-*`, and English otherwise.
 
 ## Install from Community Plugins
 

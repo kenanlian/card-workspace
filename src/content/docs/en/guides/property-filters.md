@@ -5,7 +5,7 @@ tags: [card-workspace, guides/navigation, features/properties]
 workflow: [gather, organize]
 ---
 
-Enable a frontmatter key under **Properties** to filter a folder or box, or group cards by their complete set of values. Filters match any selected value within a key and require a match for every selected key. Property and tag filters replace each other. Linked notes support grouping while filters are paused. Card grouping pauses during a draw or while the card search contains a query.
+Enable a frontmatter key in **Properties** to filter a folder or box or group cards by their complete set of values. You can combine properties with tags and [query conditions](./query-view.md). Linked notes support grouping while filters are paused. Drawing cards or searching card text pauses grouping.
 
 ## Choose visible properties
 
@@ -15,13 +15,13 @@ The documentation vault includes a small `workflow` property with the values `ca
 
 ## Filter by values
 
-Click a value to make it the only active property filter. Click it again when it is the sole active value to clear the filter. Ctrl-click on Windows/Linux, Cmd-click on macOS, or press Space to add or remove values without replacing the rest.
+Click a new value to replace the browse filters, including tags and edited query conditions. Click the sole selected value again to clear it. Ctrl-click (Cmd-click on macOS) or press Space to toggle a value while keeping the other filters. The context menu also offers **Add to filter**.
 
 - Values inside one property use **OR**: `workflow = gather OR organize`.
 - Different properties use **AND**: `workflow = gather AND status = active`.
 - **Unassigned** matches notes without a supported value for that key.
 
-Activating a non-empty property filter clears the current tag filters, and activating a tag filter clears property filters. Ctrl/Cmd-click or Space still adds values and other property conditions within property filtering. Use [card-box rules](./card-boxes.md) to preserve tag and property views.
+These OR choices apply to values selected together in navigation. If you already edited a query, new navigation filters apply with AND to the whole query. For example, adding `status = active` to `#atlas OR #orion` requires active status for either project.
 
 Text, finite numbers, booleans, and arrays containing those scalar values are supported. Keys come only from top-level Markdown frontmatter; nested objects are not expanded into dotted properties. Non-Markdown cards have no property values and therefore match only an active **Unassigned** choice.
 
@@ -51,6 +51,6 @@ Switching to a different folder or card box clears tag and property browse filte
 
 A card box’s membership rules can also include property clauses; those rules decide its members rather than acting as a temporary browse filter. When you save or add a folder view to a box, its active property clauses become part of the new rule along with the folder scope.
 
-Creating a note with **New** writes the active text, number, or boolean property filters into the new note’s frontmatter. If several values of one property are selected, the first value in navigation order is used.
+**New** takes the first selected non-missing value in navigation order for each simple property filter. From an edited query it copies positive tags and unambiguous single values (equality or single-item any/all) in AND groups. It skips OR and None groups, ranges, exclusions, and repeated property requirements. If the query does not identify a single current destination folder, choose one when prompted. In a box, the configured destination and temporary filters apply.
 
-Right-click the Properties header to clear all property filters. Hiding a property also removes its expansion state and active browse clauses, and clears grouping by that key. Property conditions in card-box membership rules remain intact.
+Right-click the Properties header to clear navigation property filters. Edit conditions in Query view to remove them from a saved rule. Hiding a navigation key leaves card box rules intact.
