@@ -339,7 +339,7 @@ const clips = {
         <p>{c.footer.tagline}</p>
       </div>
       <nav aria-label={locale === 'zh' ? '页脚导航' : 'Footer'}>
-        {c.footer.links.map((link) => <a href={link.href}>{link.label}</a>)}
+        {c.footer.links.map((link) => <a href={link.href} data-astro-reload>{link.label}</a>)}
       </nav>
       <p class="cw-footer__legal">{c.footer.legal}</p>
     </div>

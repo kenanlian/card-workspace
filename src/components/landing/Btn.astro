@@ -7,6 +7,6 @@ interface Props {
 const { href, primary = false } = Astro.props;
 ---
 
-<a class:list={['cw-btn', primary && 'cw-btn--primary']} href={href}>
+<a class:list={['cw-btn', primary && 'cw-btn--primary']} href={href} data-astro-reload>
   <span><slot /></span>
 </a>
