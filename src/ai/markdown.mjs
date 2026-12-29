@@ -39,7 +39,7 @@ function parseTopic(entry) {
     if (node.type === 'heading' && node.depth === 2) break;
     if (node.type === 'paragraph') paragraphs.push(toString(node));
   }
-  const lead = paragraphs.join(' ').replace(/\s+/g, ' ').trim();
+  const lead = paragraphs.map(p => p.replace(/\s+/g, ' ').trim()).join('\n\n');
   tree.children.unshift({ type: 'heading', depth: 1, children: [{ type: 'text', value: entry.title }] });
   return { tree, lead };
 }

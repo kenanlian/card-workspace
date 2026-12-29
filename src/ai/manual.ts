@@ -31,8 +31,8 @@ function overview(locale: Locale, root: string, title: string, topics: Topic[]) 
     ...summaries(topics.filter(t => t.slug.startsWith('workflows/'))),
     zh ? '## 功能联动与限制' : '## How features work together and where they differ',
     ...summaries(['quick-input-and-templates', 'linked-notes', 'property-filters', 'card-boxes',
-      'task-view', 'writing-and-organizing', 'mobile'].map(id => bySlug.get('guides/' + id)!)),
-    bySlug.get('reference/limits-and-privacy')!.lead,
+      'browsing-cards', 'task-view', 'writing-and-organizing', 'mobile'].map(id => bySlug.get('guides/' + id)!)),
+    ...summaries([bySlug.get('reference/limits-and-privacy')!]),
     zh ? '## 按需阅读' : '## Read by topic', links.join('\n'),
     `[${zh ? '完整文档' : 'Complete manual'}](${root}llms-full.txt)\n`,
   ].join('\n\n');

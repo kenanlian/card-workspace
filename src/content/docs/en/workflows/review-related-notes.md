@@ -17,7 +17,7 @@ For a few cards each day, choose [Daily wander](../guides/card-boxes.md#draw-car
 
 ## Update the reading list
 
-1. Revisit the brief’s live backlinks to find new material. Choose **Add to card box** on a new reference and **Remove from card box** on an outdated one. Opening a card lets you edit the original note.
+1. Revisit the brief’s live backlinks to find new material. Choose **Add to card box** on a new reference and open *Project review* to **Remove from card box** any outdated entries. Opening a card lets you edit the original note.
 2. Right-click **Properties** and enable `status` under **Choose visible properties**. Open *Project review*, exit draw mode, and clear card search.
 3. Choose **Sort & group → Group by → Property** → `status` to [compare review stages](../guides/property-filters.md). Notes with no supported value appear under **Unassigned**.
 

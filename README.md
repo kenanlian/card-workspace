@@ -78,7 +78,7 @@ Splash landing components live in `src/components/landing/`. Graphite Index
 tokens and Starlight chrome live in `src/styles/`. `designs/` contains independent
 design prototypes and icon handoff assets; it is not deployed.
 
-Navigation labels and translations live in the `sidebar` config in `astro.config.mjs`.
+Current manual labels and translations live in `src/product-docs.mjs`. The sidebar in `astro.config.mjs` appends historical updates.
 
 Documentation pages use relative Markdown links to their `.md` source files so
 the same tree can be opened as an Obsidian vault. `src/remark-obsidian-links.mjs`

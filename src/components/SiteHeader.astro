@@ -69,7 +69,7 @@ const languages = [
                     <span>{language.label}</span>
                   </span>
                 ) : (
-                  <a class="cw-lang__option" href={languageHref} lang={language.hreflang} hreflang={language.hreflang}>
+                  <a class="cw-lang__option" href={languageHref} data-astro-reload={inDocs} lang={language.hreflang} hreflang={language.hreflang}>
                     <img class="cw-lang__flag" src={language.flagSrc} alt="" width="20" height="15" aria-hidden="true" />
                     <span>{language.label}</span>
                   </a>

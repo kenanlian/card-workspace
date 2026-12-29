@@ -54,6 +54,11 @@ try {
       await page.locator('.cw-lang summary').click();
       await page.locator('.cw-lang a[hreflang="zh-CN"]').click();
       await page.waitForURL('**/zh/guides/card-boxes/');
+      await page.locator('site-search input').waitFor({ state: 'attached' });
+      await row.locator('button').click();
+      await row.locator('[role=status]').waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()),
+        'https://kenanlian.github.io/card-workspace/zh/llms.txt');
       await page.goto(origin + base + 'zh/guides/getting-started/');
     }
     console.log(lang, 'copy, download bytes, endpoints, theme, navigation and search checked');

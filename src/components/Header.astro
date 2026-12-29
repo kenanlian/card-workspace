@@ -26,7 +26,12 @@ const shouldRenderSearch =
       languageHref={otherLocaleHref(Astro.url.pathname, locale)}
       inDocs
     >
-      {shouldRenderSearch && <Search slot="search" />}
+      {/* Pagefind initializes on DOMContentLoaded. Keep its mounted input across doc transitions. */}
+      {shouldRenderSearch && (
+        <div slot="search" style="display: contents" transition:persist={`docs-search-${locale}`}>
+          <Search />
+        </div>
+      )}
     </SiteHeader>
   )
 }
