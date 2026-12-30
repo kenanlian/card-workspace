@@ -6,12 +6,14 @@ const home = homeHref(locale);
 const url = new URL(home + 'llms.txt', Astro.site).href;
 const labels = locale === 'zh' ? {
   hint: '将文档链接发给 AI，就可以询问 Card Workspace 的使用方法。',
+  guidance: 'AI 的回答可能存在偏差。对于复杂需求，使用推理能力更强的模型，可能会获得更准确、更有启发性的建议。',
   copy: '复制文档链接',
   download: '下载完整文档',
   copied: '已复制链接',
   manual: '请手动复制以下链接',
 } : {
   hint: 'Share the documentation link with your AI assistant to ask about Card Workspace.',
+  guidance: 'AI responses may contain inaccuracies. For complex needs, models with stronger reasoning capabilities may offer more accurate and insightful suggestions.',
   copy: 'Copy documentation link',
   download: 'Download full documentation',
   copied: 'Link copied',
@@ -21,6 +23,7 @@ const labels = locale === 'zh' ? {
 
 <cw-doc-actions data-pagefind-ignore>
   <p>{labels.hint}</p>
+  <p class="guidance">{labels.guidance}</p>
   <button type="button" data-copied={labels.copied}>{labels.copy}</button>
   <a href={home + 'llms-full.txt'} download={`card-workspace-${locale}-full.txt`}>{labels.download}</a>
   <span role="status"></span>
@@ -73,6 +76,11 @@ const labels = locale === 'zh' ? {
     margin: 0;
     flex-basis: 100%;
     min-width: 0;
+  }
+
+  .guidance {
+    color: color-mix(in oklch, var(--cw-ink-soft), var(--cw-ink-faint));
+    font-size: 0.8125rem;
   }
 
   button, a, input {
