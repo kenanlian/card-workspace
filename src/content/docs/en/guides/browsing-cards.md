@@ -76,7 +76,9 @@ Click a card to open its note. Switch notes in the editor and a matching card is
 
 <!-- knowledge:browse -->
 
-Markdown cards show excerpts from your notes. The plugin doesn’t generate AI summaries. To compare accounts across notes, choose **Toggle search → Search notes** in Card view and click a highlighted passage to open the original. Search covers Markdown titles and bodies in the current source. Use [property filters](./property-filters.md) for frontmatter. Other files match by title only. Search results hide image and diagram previews. Clear search and exit draw mode to restore grouping.
+Markdown cards show excerpts from your notes. The plugin doesn’t generate AI summaries. To compare accounts across notes, choose **Toggle search → Search notes** in Card view and click a highlighted passage to open the original. Search covers Markdown titles and bodies in the current source. Use [property filters](./property-filters.md) for frontmatter. Other files match by title only. Search results hide image and diagram previews.
+
+**Looking for recent notes?** Clear card search and exit draw mode. In **Sort & group**, group the current results by **Created time** for new files or **Edited time** for the latest modification of each file. Choose **Relative periods** to see groups such as Today and Yesterday. These groups use file timestamps and require no date property.
 
 <!-- /knowledge:browse -->
 

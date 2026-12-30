@@ -25,7 +25,9 @@ workflow: [gather, organize]
 6. **双链**
 7. **模板**
 
-右键分区标题，选择 **分区上移** 或 **分区下移** 即可调整顺序。每个分区会单独记住折叠状态。导航标题栏中的 **全部展开** / **全部折叠** 按钮会一次展开或折叠所有可见分区，以及其中的文件夹、标签和属性。**模板** 分区的用法见[快速输入与模板](./quick-input-and-templates.md#模板)。
+右键分区标题，选择 **分区上移** 或 **分区下移** 即可调整顺序。每个分区会单独记住折叠状态。导航标题栏中的 **全部展开** / **全部折叠** 按钮会一次展开或折叠所有可见分区，以及其中的文件夹、标签和属性。
+
+点击导航栏中的[模板](./quick-input-and-templates.md#模板)会直接新建笔记，或向指定文件夹中的同名笔记插入正文。想先编辑草稿，可在[快速输入中选择模板](./quick-input-and-templates.md#使用模板预填草稿)。
 
 <figure class="cw-doc-shot" id="screenshot-navigation-overview">
 <div class="cw-doc-shot__light">

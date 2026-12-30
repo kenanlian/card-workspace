@@ -7,10 +7,11 @@ workflow: [capture]
 
 <!-- knowledge:capture -->
 
-**Should a new note inherit filters or start from a template?**
+**What happens when I choose New, Quick input, or a template in navigation?**
 
 - Choose **New** in Card view. A query contributes only required tags and unambiguous property values. Optional and excluded conditions are skipped. The note may fall outside the results. Choose a folder if prompted. In a box, only temporary filters supply values, never membership rules. The box saves the note in its configured folder and adds it as a manual member. Linked notes use the last folder you browsed and skip paused filters.
-- Select the paper plane for **Quick input** and use a template to prefill the draft. If the folder already contains a note with that name, choose to append only the draft body and keep the existing properties.
+- In **Quick input** (the paper plane), a template prefills an editable draft. Sending writes the note. If a note with the same title exists in the chosen folder, **Append to the existing note** adds only the draft body and preserves the note’s properties.
+- Click a template under **Templates** in navigation to create a note immediately. If the template’s folder already contains a note with the same title, the click inserts only the template body and preserves the existing properties.
 
 <!-- /knowledge:capture -->
 

@@ -7,7 +7,7 @@ workflow: [gather, organize]
 
 <!-- knowledge:organize -->
 
-**How can I compare project progress across folders without moving files?** Start at the vault root, include subfolders, filter by project tag, and save the view as a [card box](../guides/card-boxes.md). New matches join automatically. Add an untagged brief by hand.
+**How can I compare project progress across folders without moving files?** Start at the vault root, include subfolders, filter by an existing project tag, and save the view as a [card box](../guides/card-boxes.md) if you use it often. Reopen it under **Boxes** in navigation. New matches join automatically. Add an untagged brief by hand.
 
 To see drafts alongside finished notes, enable `status` and [group by that property](../guides/property-filters.md). A status rule limits which notes join automatically. Grouping changes only the layout. If the groups disappear, clear card search and exit draw mode.
 

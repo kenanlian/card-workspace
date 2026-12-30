@@ -7,7 +7,7 @@ workflow: [capture, gather, organize, reframe]
 
 <!-- knowledge:start -->
 
-**Where do I start?** Open the left sidebar view from the ribbon or command palette. Choose a folder and optionally include subfolders. Click a card to open its file. Switching notes in the editor selects the corresponding card.
+**Where do I start?** Open the left sidebar view from the ribbon or command palette. Choose a folder and optionally include subfolders. To revisit a saved list, open its [card box](./card-boxes.md) under **Boxes** in navigation. Click a card to open its file. Switching notes in the editor selects the corresponding card.
 
 <!-- /knowledge:start -->
 
@@ -47,6 +47,7 @@ If the interview is missing, return to the root, clear filters and check the spe
 | What do you want to do? | Start here |
 | --- | --- |
 | Jot something down and sort it later | [Capture ideas for later](../workflows/capture-ideas.md) |
+| Find recently created or edited notes | [Group by file time](./browsing-cards.md#sort-and-group) and choose **Relative periods** |
 | Compare project notes across folders | [Organize without moving files](../workflows/organize-without-moving.md) |
 | Pick a few references to read each day | [Review related notes daily](../workflows/review-related-notes.md) |
 | Bring excerpts and citations into a draft | [Turn sources into a draft](../workflows/write-from-sources.md) |

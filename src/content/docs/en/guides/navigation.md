@@ -25,7 +25,9 @@ The default order is:
 6. **Links**
 7. **Templates**
 
-Right-click a section header and choose **Move section up** or **Move section down** to change the order. Each section remembers its collapsed state separately. The **Expand all** / **Collapse all** button in the navigation header opens or closes every visible section, together with its folders, tags, and properties, in one step. **Templates** is described in [Quick input and templates](./quick-input-and-templates.md#templates).
+Right-click a section header and choose **Move section up** or **Move section down** to change the order. Each section remembers its collapsed state separately. The **Expand all** / **Collapse all** button in the navigation header opens or closes every visible section, together with its folders, tags, and properties, in one step.
+
+Clicking a [template](./quick-input-and-templates.md#templates) here creates a note or inserts text into a note with the same title in the template’s destination folder. To edit a draft first, [use the template in Quick input](./quick-input-and-templates.md#start-a-draft-from-a-template).
 
 <figure class="cw-doc-shot" id="screenshot-navigation-overview">
 <div class="cw-doc-shot__light">

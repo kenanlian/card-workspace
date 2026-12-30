@@ -7,7 +7,7 @@ workflow: [capture, gather, organize, reframe]
 
 <!-- knowledge:start -->
 
-**第一次打开看什么？** 从 ribbon 或命令面板打开左侧边栏，选择文件夹，按需包含子文件夹。点击卡片打开原文件，切换编辑器中的笔记可选中对应卡片。
+**第一次打开看什么？** 从 ribbon 或命令面板打开左侧边栏，选择文件夹，按需包含子文件夹。想再看保存过的清单，在导航栏的[卡片盒](./card-boxes.md)分区点击盒子名称。点击卡片打开原文件，切换编辑器中的笔记可选中对应卡片。
 
 <!-- /knowledge:start -->
 
@@ -47,6 +47,7 @@ workflow: [capture, gather, organize, reframe]
 | 你想做什么 | 从这里开始 |
 | --- | --- |
 | 先记下来，稍后再处理 | [随手记录灵感](../workflows/capture-ideas.md) |
+| 找最近新增或修改的笔记 | [按文件时间分组](./browsing-cards.md#排序与分组)，选择**相对时间段** |
 | 比较散落在不同文件夹的项目资料 | [不移动文件整理笔记](../workflows/organize-without-moving.md) |
 | 从引用中选出每天要读的资料 | [每天回顾关联笔记](../workflows/review-related-notes.md) |
 | 把摘录和出处写进初稿 | [把素材写成文章](../workflows/write-from-sources.md) |

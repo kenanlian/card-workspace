@@ -43,7 +43,7 @@ For any property, check whether it exists, is absent, is empty, or is populated.
 
 | Date you need | Where to look |
 | --- | --- |
-| When a file was created | Sort or group by file creation time in [Card view](./browsing-cards.md#sort-and-group). A note property with the same name has its own value. |
+| When a file was created or last edited | Sort or group by file time in [Card view](./browsing-cards.md#sort-and-group). **Relative periods** groups the results without changing which files match. Date properties have their own values. |
 | When to revisit a note | Query a top-level date property such as `followup`. Use **Is empty** to find missing dates. To find outstanding follow-ups before a cutoff, combine **Before** a specific date with a status that indicates pending work. |
 | Which tasks are overdue | In [Task view](./task-view.md), filter for incomplete tasks and group by due date. Dates come from task lines, and only tasks in matching files appear. |
 
