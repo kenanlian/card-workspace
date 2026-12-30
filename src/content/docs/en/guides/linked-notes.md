@@ -7,9 +7,9 @@ workflow: [gather, reframe]
 
 <!-- knowledge:links -->
 
-**How can I keep a note’s references in view while reading other notes?** Choose **Backlinks** to see which notes cite it or **Outgoing links** to see the files it cites. Select **Pin to this note** to keep the same source while the results update as links change.
+**Backlinks** show which notes cite the active note. **Outgoing links** show the files it cites. Choose **Pin to this note** to hold the reference steady while results update as links change.
 
-[Query view](./query-view.md) is read-only for linked notes, and tag and property filters pause. To keep a subset, search first and choose **Save as a card box…**. Only visible cards become manual members of the [box](./card-boxes.md). Later link changes leave that snapshot intact.
+[Query view](./query-view.md) is read-only in Links, and tag and property filters pause. Search and choose **Save as a card box…** to make the visible cards manual members of the [box](./card-boxes.md). The snapshot captures membership only. Links can change without changing the list, and edits to the original files still show up.
 
 <!-- /knowledge:links -->
 
@@ -42,15 +42,15 @@ Enable **Jump to link location when opening a link card** in [Settings](../refer
 
 ## Refine and arrange linked cards
 
-Search, sorting, grouping, and pins remain available. Tag and property browse filters, along with the include-subfolders control, do not apply because the source comes from links rather than a folder. Filters pause here and clear when you return to a folder or box. Card grouping pauses during a draw or while the card search contains a query. Which file types appear follows **Show file types**; see [File types](./browsing-cards.md#file-types).
+Search, sorting, grouping, and pins remain available. Tag and property browse filters, along with the include-subfolders control, do not apply because the source comes from links rather than a folder. Filters pause here and clear when you return to a folder or box. Card search pauses grouping. To draw cards, save the results as a box first. Which file types appear follows **Show file types**; see [File types](./browsing-cards.md#file-types).
 
 Both directions default to **Reference count**, highest first. Edited time, created time, and filename are also available. Desktop streams keep separate sorting and grouping but share pins with folder browsing. [Query view](./query-view.md) shows a read-only reference, direction, and file count. Restoring the [desktop pane](./multi-card-stream.md) restores Links streams and their follow or fixed mode.
 
 ## Save a snapshot as a card box
 
-Choose **Save as a card box…** in the toolbar to copy the currently visible linked cards into a new [card box](./card-boxes.md). An active search therefore affects what enters the snapshot; dormant browse filters do not affect it.
+Choose **Save as a card box…** on the toolbar to add the currently visible linked cards to a new [box](./card-boxes.md) as manual members. Active search affects the selection. Paused browse filters have no effect.
 
-The saved notes are manually added members. The box is a fixed snapshot, not a live backlinks or outgoing-links rule; later graph changes do not change its membership automatically.
+Remove a reference and the note stays in the box. New references appear in live backlinks, where you can add them by hand. You could also add a rule to collect notes tagged `#atlas` automatically. That rule follows the tag. A box rule cannot track link relationships directly.
 
 ## Check a missing backlink
 

@@ -7,11 +7,11 @@ workflow: [gather]
 
 <!-- knowledge:state -->
 
-**What survives a restart or a device change?** The plugin processes files locally and makes no external network requests.
+The plugin processes files locally and makes no external network requests.
 
-- Content, properties, task checkboxes and dates travel with the note. Boxes, favorites, pins, icons and search history live in vault plugin data. Cross-device sync requires a service that includes plugin settings.
-- Font, preview and layout preferences stay on each device. Desktop workspace restoration brings back streams, sources, conditions, stream links and reading positions in each pane. Bulk selections and closed-stream history expire with the session.
-- Phones and tablets restore the last folder at startup. Reopen boxes and linked notes manually.
+- **Notes** carry their text, properties, task checkboxes, and dates. If notes arrive without their boxes, check whether your sync service includes plugin settings. Box rules, manual members, exclusions, favorites, pins, icons, and search history live in the vault’s plugin data.
+- **Each device** keeps its font, preview, and layout preferences. Desktop workspace restoration brings back streams, sources, conditions, stream links, and reading positions in each pane. Bulk selections and closed-stream history expire with the session.
+- **Phones and tablets** restore the last folder at startup. Reopen boxes and linked notes manually, even after sync.
 
 <!-- /knowledge:state -->
 
@@ -54,7 +54,7 @@ Each device keeps its display and workspace preferences, including card style, f
 
 Card boxes and their saved rules, view switcher colors, task editing and automatic date preferences, folders ignored by the tag list, favorites, pins, registered templates, quick input’s default template and input field visibility, icons, per-card background colors, hidden folders and tags, manual sort orders, and search history are saved in the vault’s plugin data. They sync when your sync service includes plugin settings.
 
-Card-box draw settings sync with the box. **Complete a round** and **Daily wander** also save the current group and round progress. If devices draw independently, the final synced copy of the plugin data determines the saved progress. **Random each time** keeps its current group in memory until you exit draw mode. See [Card boxes](../guides/card-boxes.md).
+Card-box draw settings sync with the box. **Complete a round** and **Daily wander** also save the current group and round progress. To pick up on another device, let notes and plugin settings finish syncing, open the same box, and enter draw mode. If devices draw independently, the final synced copy of the plugin data determines the saved progress. **Random each time** keeps its current group in memory until you exit draw mode. See [Draw cards](../guides/card-boxes.md#draw-cards).
 
 ## Privacy
 

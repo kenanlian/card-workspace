@@ -33,7 +33,7 @@ Open **Settings → Card Workspace → Interface appearance** and choose **Card 
 
 **Default card background color** sets the color of every card without its own color. **Follow theme** is the default; the eight presets — red, orange, yellow, green, cyan, blue, purple, and pink — adapt to light and dark themes.
 
-To color individual cards, right-click a card and choose **Background color**, or select cards in bulk mode and use **Background color** on the toolbar. **Follow default** removes the card’s own color. Card colors are stored in the plugin’s settings and sync with the vault; they are never written into notes.
+To color individual cards, right-click a card and choose **Background color**, or select cards in bulk mode and use **Background color** on the toolbar. **Follow default** removes the card’s own color. Card colors live in plugin settings and travel to other devices only when your sync service includes those settings. The notes themselves stay unchanged.
 
 ## Font size and density
 

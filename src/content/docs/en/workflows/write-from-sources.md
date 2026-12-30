@@ -7,7 +7,7 @@ workflow: [gather, reframe]
 
 <!-- knowledge:draft -->
 
-**Will the source change?** Embed it to show updates in your draft. For wording you can revise independently, copy a Markdown section. Copied text stays unchanged when the source changes.
+Embed a changing brief so your draft shows updates. To rework an interview quote, copy the Markdown section and keep a section link beside it for reference. Copied text stays unchanged when the source changes.
 
 <!-- /knowledge:draft -->
 
@@ -37,6 +37,6 @@ Place the cursor in the article first. Open the [card menu](../guides/mobile.md#
 
 ## When to merge instead
 
-If the sources are already complete article sections, use [Bulk mode](../guides/writing-and-organizing.md#bulk-mode) to merge at least two Markdown notes into a new file. Check the order in the preview. Only the first note’s properties carry over. Leave **Trash source notes after merge** off to keep the originals.
+If the sources are already complete article sections, use [Bulk mode](../guides/writing-and-organizing.md#bulk-mode) to merge at least two Markdown notes into a new file. The merge copies the current text. Later edits to the originals won’t update the draft. Check the order in the preview. Only the first note’s properties carry over. Leave **Trash source notes after merge** off to keep the originals.
 
 For another round of reporting, [review related notes](./review-related-notes.md) to find other accounts that link to the brief.

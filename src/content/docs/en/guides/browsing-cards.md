@@ -76,7 +76,7 @@ Click a card to open its note. Switch notes in the editor and a matching card is
 
 <!-- knowledge:browse -->
 
-**How can I find a passage and return to grouped cards?** In Card view, choose **Toggle search** and enter keywords in **Search notes** to search the current source. Click a highlighted excerpt to open the passage. Search covers Markdown titles and body text. Use [property filters](./property-filters.md) for frontmatter. Other files match by title only. Search results hide image and diagram previews. Card grouping pauses while a search term is present or a card draw is active. Clear the search and finish the draw to restore grouping.
+Markdown cards show excerpts from your notes. The plugin doesn’t generate AI summaries. To compare accounts across notes, choose **Toggle search → Search notes** in Card view and click a highlighted passage to open the original. Search covers Markdown titles and bodies in the current source. Use [property filters](./property-filters.md) for frontmatter. Other files match by title only. Search results hide image and diagram previews. Clear search and exit draw mode to restore grouping.
 
 <!-- /knowledge:browse -->
 

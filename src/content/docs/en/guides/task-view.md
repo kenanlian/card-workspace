@@ -7,7 +7,9 @@ workflow: [organize]
 
 <!-- knowledge:tasks -->
 
-**How can I check off tasks directly on cards?** Checkboxes in note previews are read-only. Choose the middle toolbar button for **Task view**. Checking a task writes lowercase `[x]` to the original Markdown line. Unchecking it writes `[ ]`. Only lowercase `[x]` counts as complete. Task text filtering works without the full-text index. Enhanced editing and automatic creation and completion dates default to off. Automatic completion dates require enhanced editing in the editor but work independently on task cards. Upgrades keep saved choices.
+Checkboxes in note previews are read-only. Choose the middle toolbar button for **Task view**. Checking a task writes lowercase `[x]` to the original Markdown line. Unchecking it writes `[ ]`. Only lowercase `[x]` counts as complete. Task text filtering works without the full-text index. Dates stay on the task line. The plugin doesn’t sync them to the system calendar or send scheduled reminders.
+
+Enhanced editing and automatic creation and completion dates default to off. Automatic completion dates require enhanced editing in the editor but work independently on task cards. Upgrades keep saved choices.
 
 <!-- /knowledge:tasks -->
 
@@ -40,6 +42,8 @@ Pins do not affect task mode, and task cards have no pin control; saved pins app
 ## Dates on task cards
 
 Each task line has **Created date** (➕), **Completed date** (✅), and **Due date** (📅) chips. Click a chip to set or clear the date. The calendar offers **Today**, **Tomorrow**, **Next Monday**, and **Clear**. On phones it opens as a bottom sheet; on other devices it opens beside the chip. A failed save leaves the picker open so you can retry.
+
+The calendar is a date picker. For a timed notification, set a separate reminder in your system calendar with the note title so you can find it again. If you change the task date, update the reminder separately.
 
 Dates are stored in the Markdown task line using Obsidian Tasks emoji syntax. A due date written with 📆 or 🗓 is read as a due date; editing it rewrites the marker as 📅. The first valid date of each kind is used. The default colors are blue for created, green for completed, yellow for due, and red for overdue open tasks. You can change each color in [Task view settings](../reference/settings.md#tasks).
 

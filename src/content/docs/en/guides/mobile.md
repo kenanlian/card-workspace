@@ -57,10 +57,10 @@ Switching between folders, boxes, and link directions is recorded in Obsidian’
 
 ## Settings on each device
 
-Display and workspace preferences, such as card style, font size, density, image layout, navigation sections, and sorting, are stored on each device, so a phone can use a denser layout than a desktop. Card boxes, favorites, pins, templates, icons, background colors, manual sort orders, and search history sync with the vault. See [Device-local settings](../reference/limits-and-privacy.md#device-local-settings).
+Display and workspace preferences, such as card style, font size, density, image layout, navigation sections, and sorting, are stored on each device, so a phone can use a denser layout than a desktop. Card boxes, favorites, pins, template registrations, icons, background colors, manual sort orders, and search history sync only if your sync service includes plugin settings. See [Device-local settings](../reference/limits-and-privacy.md#device-local-settings).
 
 Phones and tablets use smaller memory and cache budgets for previews, search, and thumbnails than desktop, and lower size limits for original images.
 
 ## Continue in one stream
 
-To resume a [follow-up list](../workflows/dynamic-workspace.md) on a phone, reopen the saved box and switch between Query, Card and Task views. To [draft from sources](../workflows/write-from-sources.md), return to the target note and place the cursor first. For differences from your desktop layout, see [Device-local settings](../reference/limits-and-privacy.md#device-local-settings).
+Your phone starts in the last folder. To resume a [follow-up list](../workflows/dynamic-workspace.md), open the synced box in navigation and switch between Query, Card, and Task views in one stream. To [draft from sources](../workflows/write-from-sources.md), return to the target note and place the cursor first. For differences from your desktop layout, see [Device-local settings](../reference/limits-and-privacy.md#device-local-settings).

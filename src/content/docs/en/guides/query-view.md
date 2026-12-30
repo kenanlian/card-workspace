@@ -7,7 +7,7 @@ workflow: [gather, organize]
 
 <!-- knowledge:query -->
 
-**Why do I have matching files but no tasks?** On desktop, phones, and tablets, use the rightmost toolbar button to open Query view. Folder, tag, and property conditions select files for both cards and tasks. Nest groups to require all, any or none of their conditions. **Matching files** counts each file once before full-text search and task filters. In [Task view](./task-view.md), clear the task search and check status and date filters. If the matching Markdown notes contain no checkbox tasks, the list stays empty.
+The rightmost toolbar button opens Query view. Combine folder, tag, and property conditions in nested All, Any, and None groups. **Matching files** counts each file once before full-text search and task filters, even a note with three tasks. Card search terms don’t carry over to task search. If [Task view](./task-view.md) is empty, clear task search, check status and date filters, and inspect the originals. Even notes with no checkbox tasks count toward the file total.
 
 <!-- /knowledge:query -->
 
@@ -37,9 +37,15 @@ Use **In** or **Outside** for a folder, with subfolders optional. **Tag** checks
 | Date & time | Compare dates and times down to the second |
 | `tags` property | Match whole list items in frontmatter only |
 
-Both date types accept yesterday, today, tomorrow, the last N days, and the next N days. Both ranges include today and use local calendar days.
+Both date types accept yesterday, today, tomorrow, the last N days, and the next N days. Both ranges include today and use local calendar days. **Before** compares against a specific date you choose. That cutoff stays fixed after you save it.
 
 For any property, check whether it exists, is absent, is empty, or is populated. **Is empty** includes missing properties. Zero and unchecked boxes are populated. Older **Exists but is empty** conditions require the key to be present. If the property type changes, a previously saved operator stays visible until you replace it.
+
+| Date you need | Where to look |
+| --- | --- |
+| When a file was created | Sort or group by file creation time in [Card view](./browsing-cards.md#sort-and-group). A note property with the same name has its own value. |
+| When to revisit a note | Query a top-level date property such as `followup`. Use **Is empty** to find missing dates. To find outstanding follow-ups before a cutoff, combine **Before** a specific date with a status that indicates pending work. |
+| Which tasks are overdue | In [Task view](./task-view.md), filter for incomplete tasks and group by due date. Dates come from task lines, and only tasks in matching files appear. |
 
 ## Edit a card box or inspect links
 
@@ -47,7 +53,7 @@ In a [card box](./card-boxes.md), **Card box rules** save automatically for all 
 
 Choose **Merge into rules** to require both the old rules and the temporary filters. With no previous rules, the filters become the first rule. The temporary section clears after a successful save, so manual members can reappear. If saving fails, choose **Retry**.
 
-For [linked notes](./linked-notes.md), Query view shows the reference, direction, and file count. File filters are paused and the editor is read-only. On desktop, [link two streams](./multi-card-stream.md) to keep the editor and its results visible together.
+For [linked notes](./linked-notes.md), Query view shows the reference, direction, and file count. File filters pause and the editor is read-only. On desktop, start with a folder or card box and [link two streams](./multi-card-stream.md) to edit a query beside its results.
 
 ## Test conditions before saving
 

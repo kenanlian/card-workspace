@@ -7,9 +7,9 @@ workflow: [gather, reframe]
 
 <!-- knowledge:review -->
 
-**How can I revisit a few notes about the project budget each day?** Search the brief’s [backlinks](../guides/linked-notes.md) for `budget`, save the visible results as a separate card box, and choose [Daily wander](../guides/card-boxes.md#draw-cards). Draws ignore temporary filters. Add relevant new backlinks to the box by hand.
+Search the brief’s [backlinks](../guides/linked-notes.md) for `budget`, save the visible results as a card box, and choose [Daily wander](../guides/card-boxes.md#draw-cards). Add new references by hand. Draws ignore temporary filters.
 
-Daily wander gives you one group per local calendar day. An open view keeps its group at midnight. Reopen the box and draw again the next day. Missed days do not accumulate. Search covers all visible cards in the box and disables the next draw. Clear search to restore your group.
+Daily wander gives you one group per local day without sending scheduled notifications. An open view keeps its group at midnight. Reopen the box and draw the next day. Missed days don’t accumulate. Search covers all visible cards in the box and disables the next draw. Clear search to restore your group.
 
 <!-- /knowledge:review -->
 
@@ -31,9 +31,9 @@ You need to check which Atlas costs the team agreed to. Create or open a brief n
 
 **Check what the snapshot keeps.** Add `[[Atlas]] The travel budget is approved.` to a third note, *Travel*. Clear search in the pinned backlinks. You should now see three references. Open *Project review* under **Boxes**. If you saved the single search result, it still contains only *Estimates*. Opening that card edits the original file, so later corrections to the text are visible in the box.
 
-1. To include *Travel*, open *Atlas* in the editor again and choose **Links → Backlinks**. Right-click *Travel* and choose **Add to card box → Project review**. Open the box and check for both budget notes. To retire an outdated entry, right-click its card in the box and choose **Remove from card box**. The original reference stays in the brief’s backlinks.
+1. To include *Travel*, open *Atlas* in the editor again and choose **Links → Backlinks**. Right-click *Travel* and choose **Add to card box → Project review**. Open the box and check for both budget notes.
 2. To track your reading, give *Estimates* a text property `status` with the value `read`. Leave *Travel* unset. Right-click **Properties → Choose visible properties**, enable `status`, and click **Done**.
-3. With search clear and draw mode off, choose **Sort & group → Group by → Property → status**. Look for *Travel* under **Unassigned**. After checking the approval, set its property to `read` and watch it join *Estimates*. This [grouping](../guides/property-filters.md) helps you check coverage. It won’t keep read notes out of a draw.
+3. With search clear and draw mode off, choose **Sort & group → Group by → Property → status**. Look for *Travel* under **Unassigned**. After checking the approval, set its property to `read` and watch it join *Estimates*. [Grouping by property](../guides/property-filters.md) helps you spot gaps. Even a temporary filter hiding read notes leaves them eligible for draws.
 
 ## Read five cards a day
 
@@ -41,4 +41,8 @@ You need to check which Atlas costs the team agreed to. Create or open a brief n
 2. Open the box in Card view and click the dice button. On a phone, choose **More actions → Draw cards**. With only the two sample notes, you get two cards. A larger list gives you up to five from the remaining notes each day until the round ends.
 3. Search for `travel` to check the approval. Search temporarily covers the full visible box. Clear the query to return to today’s cards. To read more today, exit draw mode and browse the list. For a fresh daily group, leave and reopen the box tomorrow and draw again.
 
-When you have enough evidence, [write from the original sources](./write-from-sources.md). To keep new references in sight as you write, [put the live backlinks beside your reading list](../guides/multi-card-stream.md).
+For a regular reading time, set a reminder in your system calendar to open *Project review*. To draw only unread notes, you can right-click finished notes and choose **Remove from card box**. The files and backlinks stay intact. For the next example, keep both notes in the box.
+
+As you [write](./write-from-sources.md) on desktop, keep the two sources in **independent streams**. Open *Atlas*, choose **Links → Backlinks**, pin the reference, and clear search. Middle-click *Project review* in navigation to keep live backlinks beside your curated box. Use **Add to card box** for new references worth keeping. Linking these two columns would switch both to the same source.
+
+To keep notes and tasks together as you switch projects, choose **New linked card stream** from the title menu of the stream showing the box. Switch the new stream to Task view. [Linked streams in one pane](../guides/multi-card-stream.md) share the source, subfolder scope, file filters, and full-text keywords. View mode, task search, task status and date filters, sorting, and grouping stay independent. Try adding `- [ ] Check receipts` to *Travel* and showing only incomplete tasks. *Estimates* still appears in the notes column even without a task, and you can leave the original backlinks open alongside both.

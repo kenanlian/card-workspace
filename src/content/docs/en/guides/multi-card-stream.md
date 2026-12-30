@@ -21,20 +21,20 @@ With several streams, look for three colored dots above the current toolbar or t
 
 <!-- knowledge:streams -->
 
-**How can I edit a query while comparing cards and tasks?** On desktop, start in Card view and choose **New linked card stream** twice from the stream title menu. Switch one new stream to [Query view](./query-view.md) and the other to Task view. Editing the query updates both result columns.
+**Compare different sources** on desktop by middle-clicking the second source to open an independent stream. Keep live backlinks pinned to a brief beside a curated box, for example. Choose **Duplicate stream** to branch from the same conditions or **Unlink stream** to separate a linked column.
 
-Linked streams in one pane share the source, subfolder scope, file filters, full-text keywords, and whether the Links reference is fixed or follows the active note. Each keeps its own view, task search and filters, sorting, grouping, and reading position. Duplicate a stream to branch from the same starting point. Choose **Unlink stream** to browse independently. **Copy to a new pane** keeps the original, while **Move to a new pane** transfers it. Neither syncs browsing across panes. Independent streams still share files and box rules. Dragging between streams cannot change membership.
+**Follow the same files** in [Query view](./query-view.md), Card view, and Task view with **New linked card stream** in the title menu. Linked streams in one pane share the source, subfolder scope, file filters, full-text keywords, and whether the Links reference is fixed. Each keeps its own view, search fields, task search and filters, sorting, grouping, and reading position. Linking stops at the pane boundary. Independent streams still share files, box rules, and members. Dragging between streams cannot change membership.
 
 <!-- /knowledge:streams -->
 
 1. Open a project folder in Card view. Click the stream title and choose **New linked card stream**. It opens in the same view.
 2. Switch the new stream to [Query view](./query-view.md) and add a tag. The first stream now shows the matching cards. Link another stream and select Task view to compare tasks from those files.
-3. Choose **Unlink stream** from a title menu to explore independently.
+3. Show only incomplete tasks in the task column. The card column still shows all matching files. Switching folders in any column changes the whole group. To keep the other columns on the original folder, choose **Unlink stream** before changing folders.
 
 | What changes | Where it applies |
 | --- | --- |
 | Source, subfolders, file filters, full-text keywords, fixed or following Links reference | All linked streams in this pane. Any member can change them. |
-| View mode, task search and filters, sorting, grouping, collapsed groups, layout, reading position | Each stream keeps its own choices, even when linked. |
+| View mode, card search fields and result order, task search and filters, sorting, grouping, collapsed groups, layout, reading position | Each stream keeps its own choices. With the same keywords, a title-only search can return fewer cards than a title and body search. |
 | Notes, tags, properties, box rules and members, favorites, icons, appearance | Shared even across independent streams. Folders and Links share global pins. Each box shares its own pins. |
 
 ## Arrange and resize

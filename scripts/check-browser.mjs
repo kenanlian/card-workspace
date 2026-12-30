@@ -80,6 +80,18 @@ try {
       await page.waitForURL(url => url.pathname === path + slug + '/');
       await row.waitFor();
     }
+    await follow('workflows/review-related-notes');
+    const comparison = content.locator('p').filter({ has: page.locator('a[href$="/guides/multi-card-stream/"]') });
+    assert.match(await comparison.innerText(), lang === 'zh'
+      ? /新建卡片流并关联.*同一窗格.*共享来源.*任务搜索.*独立/
+      : /New linked card stream.*one pane.*share the source.*task search.*independent/i);
+    assert.match(await content.locator('p').filter({ hasText: lang === 'zh' ? '独立流' : 'independent streams' }).innerText(),
+      lang === 'zh' ? /独立流.*实时反链.*精选盒/ : /independent streams.*live backlinks.*curated box/);
+    await follow('guides/multi-card-stream');
+    await follow('workflows/dynamic-workspace');
+    await follow('guides/query-view');
+    await content.locator('table').filter({ hasText: 'followup' }).waitFor();
+    await follow('guides/task-view');
     await follow('workflows/manage-tasks');
     await follow('guides/task-view');
     await follow('reference/settings');

@@ -22,12 +22,14 @@ Already installed? Pick a goal in [Getting started](./getting-started.md). For e
 Card Workspace displays Obsidian vault files as cards. A **file card** previews the original file. A **task card** represents a checkbox task in a Markdown note. Editing the same note from two streams changes one shared file.
 
 - **Folders** locate files. Tags and top-level properties describe notes. Links connect them. A **card box** collects files by rules and manual choices. Favorites give quick access. Pins only reorder matching cards.
-- Each **pane** has one navigation area targeting the current **stream**. Each stream shows one source (folder, box, outgoing links or backlinks) and can browse independently or link to other streams.
+- Each **pane** has one navigation area targeting the current **stream**. Each stream shows one source (folder, box, outgoing links or backlinks). On desktop, browse sources independently or link streams in the same pane.
 - **Query view** shows which conditions select files. Switch to **Card view** to preview and search files or **Task view** to filter tasks in those notes. Sorting and grouping change presentation only.
 
 <!-- /knowledge:model -->
 
 ## A four-part workflow
+
+Combine these actions as needed. For scattered meeting notes, a project tag may be enough to start. If you keep repeating the same filters, you can save them as a card box.
 
 - **Capture** — jot an idea into [quick input](./quick-input-and-templates.md), create a note that inherits the active tags or properties, or start from a template.
 - **Gather** — browse folders and card boxes with tags and frontmatter properties, or follow linked notes.

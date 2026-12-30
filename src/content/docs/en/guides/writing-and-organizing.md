@@ -7,14 +7,12 @@ workflow: [organize, reframe]
 
 <!-- knowledge:write -->
 
-**Do you want to quote one card or organize several files?**
-
 | Goal | Action and effect |
 | --- | --- |
 | Reference or excerpt | Dragging into a Markdown editor inserts only the card you drag. Links point to the file, embeds display it, and copied text stays unchanged when the source changes. Every file supports links. Markdown, Base, Canvas, images, PDFs, audio, and video also support embeds. Only Markdown supports copying the body. Enable heading drag insertion to link to or copy one section. |
 | Move or collect | Drop on a folder to move files or on a card box to add members without moving files. Drag a selected card onto navigation to act on all visible selected cards. |
 | Update Markdown metadata | Other file types are skipped. Drop on a tag to add it. Dropping on a property value replaces a single value or appends a list item. Setting a list in bulk replaces the entire list. |
-| Merge or delete | Merge two or more Markdown notes to keep the first note’s properties and, by default, all source files. Deletion follows Obsidian’s preferences and can be permanent. |
+| Merge or delete | Merging two or more Markdown notes copies their bodies into a new file with only the first note’s properties. Originals stay by default. Deletion follows Obsidian’s preferences and can be permanent. |
 
 <!-- /knowledge:write -->
 

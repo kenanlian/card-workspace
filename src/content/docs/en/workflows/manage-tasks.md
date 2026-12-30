@@ -7,7 +7,7 @@ workflow: [gather, organize]
 
 <!-- knowledge:todo -->
 
-**How do I work through scattered tasks?** Use Query view to select source files, then filter for incomplete tasks in Task view. Checking a task writes `[x]` to the original line in its note.
+Use Query view to select source files, then filter for incomplete tasks in Task view. Clear the task date filter and group by due date to see both **Overdue** and **No due date**. The 📅 on the task line supplies the due date independently of note properties and file creation time. Checking a task writes `[x]` to the original line.
 
 <!-- /knowledge:todo -->
 
@@ -28,7 +28,7 @@ Choose two Markdown notes in different folders. Put `#atlas` on its own line in 
 
 1. On “Send the quote,” select the 📅 **Due date** chip and choose **Today**. This adds 📅 and today’s date to the task line. Leave “Confirm the delivery time” undated.
 2. Choose **Sort & group → Group by → Due date**. On narrow screens, open **More actions** first.
-3. Look for “Send the quote” under **Today** and “Confirm the delivery time” under **No due date**. Filtering for tasks due today would hide the second task. Grouping keeps it visible so you can schedule it later.
+3. Look for “Send the quote” under **Today** and “Confirm the delivery time” under **No due date**. Give the latter a due date of yesterday to move it to **Overdue**. Clear that date to move it back to **No due date**. Filtering for tasks due today would hide it in both cases.
 
 ## Finish one task and verify the edit
 
@@ -36,4 +36,4 @@ Once you’ve sent the quote, check the box on its task card. The task disappear
 
 If you checked it by mistake, uncheck it in the completed list and switch back to **Incomplete**. Only lowercase `[x]` counts as complete. Uppercase `[X]` stays in the incomplete list. See [Task view](../guides/task-view.md) for more date options.
 
-For a weekly review, [save a query as a dynamic card box](./dynamic-workspace.md) and check the tasks from project notes due for follow-up soon.
+For notes due for review soon, [save a follow-up query as a card box](./dynamic-workspace.md). To check overdue tasks across the project, keep the vault-wide tag scope above. Even a task due today can sit in a note outside the follow-up box.
