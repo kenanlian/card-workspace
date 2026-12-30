@@ -71,46 +71,10 @@ export const productDocs = [
     translations: { 'zh-CN': '功能指南' },
     items: [
       {
-        label: 'Quick input and templates',
-        translations: { 'zh-CN': '快速输入与模板' },
-        slug: 'guides/quick-input-and-templates',
-        fragment: 'capture',
-      },
-      {
         label: 'Navigation',
         translations: { 'zh-CN': '导航' },
         slug: 'guides/navigation',
         fragment: 'navigate',
-      },
-      {
-        label: 'Multiple card streams',
-        translations: { 'zh-CN': '多卡片流' },
-        slug: 'guides/multi-card-stream',
-        fragment: 'streams',
-      },
-      {
-        label: 'Query view',
-        translations: { 'zh-CN': '查询视图' },
-        slug: 'guides/query-view',
-        fragment: 'query',
-      },
-      {
-        label: 'Property filters',
-        translations: { 'zh-CN': '属性筛选' },
-        slug: 'guides/property-filters',
-        fragment: 'properties',
-      },
-      {
-        label: 'Linked notes',
-        translations: { 'zh-CN': '双链导航' },
-        slug: 'guides/linked-notes',
-        fragment: 'links',
-      },
-      {
-        label: 'Card boxes',
-        translations: { 'zh-CN': '卡片盒' },
-        slug: 'guides/card-boxes',
-        fragment: 'boxes',
       },
       {
         label: 'Browsing cards',
@@ -119,16 +83,52 @@ export const productDocs = [
         fragment: 'browse',
       },
       {
-        label: 'Task view',
-        translations: { 'zh-CN': '任务视图' },
-        slug: 'guides/task-view',
-        fragment: 'tasks',
+        label: 'Quick input and templates',
+        translations: { 'zh-CN': '快速输入与模板' },
+        slug: 'guides/quick-input-and-templates',
+        fragment: 'capture',
       },
       {
         label: 'Writing and organizing',
         translations: { 'zh-CN': '写作与整理' },
         slug: 'guides/writing-and-organizing',
         fragment: 'write',
+      },
+      {
+        label: 'Property filters',
+        translations: { 'zh-CN': '属性筛选' },
+        slug: 'guides/property-filters',
+        fragment: 'properties',
+      },
+      {
+        label: 'Query view',
+        translations: { 'zh-CN': '查询视图' },
+        slug: 'guides/query-view',
+        fragment: 'query',
+      },
+      {
+        label: 'Card boxes',
+        translations: { 'zh-CN': '卡片盒' },
+        slug: 'guides/card-boxes',
+        fragment: 'boxes',
+      },
+      {
+        label: 'Linked notes',
+        translations: { 'zh-CN': '双链导航' },
+        slug: 'guides/linked-notes',
+        fragment: 'links',
+      },
+      {
+        label: 'Task view',
+        translations: { 'zh-CN': '任务视图' },
+        slug: 'guides/task-view',
+        fragment: 'tasks',
+      },
+      {
+        label: 'Multiple card streams',
+        translations: { 'zh-CN': '多卡片流' },
+        slug: 'guides/multi-card-stream',
+        fragment: 'streams',
       },
       {
         label: 'Appearance and icons',
