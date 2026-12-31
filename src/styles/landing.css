@@ -275,6 +275,13 @@ html[lang=en] .cw-page .shelf h2 { letter-spacing: -.055em; }
   transition: transform .2s;
 }
 .zoom:hover > span { transform: scale(1.1); }
+.cw-preview { position: relative; }
+.cw-page .cw-preview .zoom[inert] {
+  position: absolute;
+  inset: 0;
+  background: var(--cloud);
+  pointer-events: none;
+}
 .cw-scenes { background: var(--cloud); padding: 72px 5% 58px; text-align: center; }
 .cw-scenes .tabline { background: color-mix(in srgb, var(--gray) 9%, var(--cloud)); margin-top: 27px; }
 .cw-page .cw-scenes [data-panel] p { font-size: 16px; margin: 13px auto 28px; max-width: 46em; text-wrap: balance; }

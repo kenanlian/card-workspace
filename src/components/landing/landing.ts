@@ -1,18 +1,88 @@
 function initGallery(gallery: HTMLElement, signal: AbortSignal) {
   const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-show]');
   const panel = gallery.querySelector<HTMLElement>('div[data-panel]')!;
-  buttons.forEach(button => button.addEventListener('click', () => {
+  const previews = new Map<string, DocumentFragment>();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let revision = 0;
+  let clearFade: (() => void) | undefined;
+
+  // Keep the actual responsive image in the page's document, even while
+  // detached. The browser picks the candidate from the authored sizes/srcset.
+  function prepare(key: string) {
+    let content = previews.get(key);
+    if (!content) {
+      const slot = gallery.querySelector<HTMLTemplateElement>(`template[data-panel="${key}"]`)!;
+      content = document.importNode(slot.content, true);
+      previews.set(key, content);
+    }
+    const img = content.querySelector('img')!;
+    img.loading = 'eager';
+    return img;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    for (const button of buttons) {
+      const key = button.dataset.show!;
+      if (key !== panel.dataset.panel) prepare(key);
+    }
+  }, { rootMargin: '400px 0px' });
+  observer.observe(gallery);
+  signal.addEventListener('abort', () => {
+    observer.disconnect();
+    clearFade?.();
+  }, { once: true });
+
+  function select(key: string) {
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.show === key)));
+  }
+
+  buttons.forEach(button => button.addEventListener('click', async () => {
     const next = button.dataset.show!;
-    if (panel.dataset.panel === next) return;
-    // Store the outgoing panel in the vacated template, keeping just one active.
-    const slot = gallery.querySelector<HTMLTemplateElement>(`template[data-panel="${next}"]`)!;
+    const current = panel.dataset.panel!;
+    const request = ++revision;
+    select(next);
+    panel.setAttribute('aria-busy', String(next !== current));
+    if (next === current) return;
+
+    clearFade?.();
+    const img = prepare(next);
+    // Retry a failed speculative load on demand.
+    if (img.complete && !img.naturalWidth) img.srcset = img.srcset;
+    try {
+      await img.decode();
+    } catch {
+      if (signal.aborted || request !== revision) return;
+      select(current);
+      panel.setAttribute('aria-busy', 'false');
+      return;
+    }
+    if (signal.aborted || request !== revision) return;
+
     const outgoing = document.createDocumentFragment();
     outgoing.append(...panel.childNodes);
-    panel.replaceChildren(slot.content);
-    slot.content.append(outgoing);
-    slot.dataset.panel = panel.dataset.panel!;
+    previews.set(current, outgoing);
+    panel.replaceChildren(previews.get(next)!);
     panel.dataset.panel = next;
-    buttons.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
+    panel.setAttribute('aria-busy', 'false');
+
+    // Fade one inert layer over the fully opaque new preview. Restore the
+    // outgoing button to its fragment synchronously before another switch.
+    if (reduced.matches) return;
+    const frame = outgoing.querySelector<HTMLElement>('.cw-preview')!;
+    const old = frame.querySelector('button')!;
+    old.inert = true;
+    panel.querySelector('.cw-preview')!.append(old);
+    const fade = old.animate({ opacity: [1, 0] }, { duration: 150, easing: 'ease-in-out', fill: 'forwards' });
+    clearFade = () => {
+      fade.onfinish = null;
+      fade.cancel();
+      frame.append(old);
+      old.inert = false;
+      clearFade = undefined;
+    };
+    fade.onfinish = clearFade;
   }, { signal }));
 }
 

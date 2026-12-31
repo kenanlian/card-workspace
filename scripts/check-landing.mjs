@@ -55,6 +55,97 @@ async function layout(page, label) {
   return result;
 }
 
+// Hold the first selection in each group so a fast local server cannot hide
+// an empty frame. Also exercise late responses and a failed selection/retry.
+async function checkSwitches(lang, mobile) {
+  const page = await browser.newPage({
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 960 },
+    deviceScaleFactor: mobile ? 3 : 1, isMobile: mobile, hasTouch: mobile,
+    reducedMotion: mobile ? 'reduce' : 'no-preference',
+  });
+  page.setDefaultTimeout(5000);
+  const requests = [];
+  const gates = new Map(['filter', 'search', 'box', 'bulk'].map(key => [key, Promise.withResolvers()]));
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    requests.push(url.pathname);
+    const key = url.pathname.split('/').pop().split('.')[0];
+    const gate = gates.get(key);
+    if (gate) {
+      gates.delete(key);
+      if (await gate.promise === 'fail') return route.abort();
+    }
+    await route.continue();
+  });
+  const controls = new Map(gates);
+  try {
+    await page.goto(origin + base + lang + '/');
+    const originals = Object.values(JSON.parse(await page.locator('#cw-zoom').getAttribute('data-originals')));
+    const requested = key => requests.some(path => path.includes('/' + key + '.'));
+    for (const [group, keys, initial, slow, fast, failed] of [
+      ['scene', scenes, 'multi', 'filter', 'links', 'box'],
+      ['detail', details, 'capture', 'search', 'tasks', 'bulk'],
+    ]) {
+      const panel = page.locator('#cw-' + group);
+      const select = async key => {
+        const button = page.locator(`[data-show="${key}"]`);
+        if (mobile) await button.tap();
+        else await button.click();
+        assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      };
+      const ready = async key => {
+        await panel.locator(`[data-zoom="${key}"] img`).evaluate(img => img.decode());
+        assert.equal(await panel.getAttribute('data-panel'), key);
+        assert.equal(await page.locator(`[data-gallery="${group}"] [aria-pressed=true]`).getAttribute('data-show'), key);
+      };
+      const upcoming = keys.filter(key => !requested(key)).map(key =>
+        page.waitForRequest(request => request.url().includes('/' + key + '.')));
+      await panel.scrollIntoViewIfNeeded();
+      await Promise.all(upcoming);
+      await ready(initial);
+      if (group === 'scene') assert(!details.slice(1).some(requested), 'premature detail preload');
+      await panel.evaluate(el => {
+        window.fades = [];
+        new MutationObserver(() => {
+          const animations = el.getAnimations({ subtree: true }).filter(a =>
+            a.effect.target.matches('.zoom') && a.effect.getKeyframes().some(frame => 'opacity' in frame));
+          window.fades.push(animations.map(a => a.effect.getTiming().duration));
+        }).observe(el, { attributes: true, attributeFilter: ['data-panel'] });
+      });
+      const copy = await panel.innerText();
+      await select(slow);
+      assert.equal(await panel.getAttribute('data-panel'), initial, 'keep current panel until decoded');
+      assert.equal(await panel.innerText(), copy);
+      assert.equal(await panel.locator('[data-zoom]').getAttribute('data-zoom'), initial);
+      await select(fast);
+      await ready(fast);
+      const late = page.waitForResponse(response => response.url().includes('/' + slow + '.'));
+      controls.get(slow).resolve();
+      await (await late).finished();
+      await panel.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
+      await ready(fast);
+      await select(failed);
+      controls.get(failed).resolve('fail');
+      await page.locator(`[data-show="${fast}"][aria-pressed=true]`).waitFor();
+      await ready(fast);
+      await select(failed);
+      await ready(failed);
+      for (const key of keys) {
+        await select(key);
+        await ready(key);
+      }
+      const fades = await page.evaluate(() => window.fades);
+      assert(fades.length >= keys.length);
+      for (const durations of fades) assert.deepEqual(durations, mobile ? [] : [150]);
+    }
+    assert(!originals.some(item => requests.includes(item.src)), 'eager zoom master');
+  } finally {
+    for (const gate of controls.values()) gate.resolve();
+    await page.close();
+  }
+}
+
 async function check(lang, width, height, dpr = 1) {
   const touch = width < 600;
   const desktop = width === 1440 && dpr === 1;
@@ -90,6 +181,10 @@ async function check(lang, width, height, dpr = 1) {
   const choose = async (name, value) => {
     const selector = `button[data-${name}="${value}"]`;
     await act(selector);
+    if (name === 'scene' || name === 'detail') {
+      const key = await find(selector).getAttribute('data-show');
+      await find(`#cw-${name}[data-panel="${key}"]`).waitFor();
+    }
     assert.equal(await find(selector).getAttribute('aria-pressed'), 'true', selector);
   };
   const escape = async (opener, dialog) => {
@@ -234,7 +329,7 @@ async function check(lang, width, height, dpr = 1) {
         }
         const preview = group === 'look' ? '.looks' : `[data-gallery="${group}"]`;
         if (group !== 'look') {
-          const img = find(preview + ' img');
+          const img = find(preview + ' [data-zoom="' + key + '"] img');
           await img.scrollIntoViewIfNeeded();
           await img.evaluate(el => el.decode());
         }
@@ -412,6 +507,8 @@ async function check(lang, width, height, dpr = 1) {
 try {
   browser = await chromium.launch();
   await Promise.all(['zh', 'en'].map(async lang => {
+    await checkSwitches(lang, false);
+    await checkSwitches(lang, true);
     await check(lang, 1440, 960);
     await check(lang, 1280, 800);
     await check(lang, 768, 1024);
