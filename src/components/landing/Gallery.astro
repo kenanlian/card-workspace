@@ -1,0 +1,51 @@
+---
+import { getLanding, type Locale } from '../../content/landing';
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+
+interface Props { locale: Locale; group: 'scene' | 'detail' }
+const { locale, group } = Astro.props;
+const c = getLanding(locale);
+const scenes = group === 'scene';
+const title = scenes ? c.scenesTitle : c.detailsTitle;
+const items = scenes ? c.scenes : c.details;
+const active = scenes ? 'multi' : 'capture';
+const sizes = scenes ? '(max-width: 800px) 92vw, min(90vw, 936px)'
+  : '(max-width: 800px) min(85vw, 540px), min(39vw, 446px)';
+---
+<section class={scenes ? 'cw-scenes' : 'shelf cw-details'} data-gallery={group}>
+  <div>
+    <h2>{title}</h2>
+    <div class={scenes ? 'tabline' : 'cw-detail-tabs'} role="group" aria-label={title}>
+      {items.map((item, index) => (
+        <button type="button" data-show={item.id} data-scene={scenes ? index : undefined} data-detail={scenes ? undefined : index}
+          aria-pressed={item.id === active} aria-controls={'cw-' + group} class:list={{line: !scenes}}>
+          {'icon' in item && <Icon name={item.icon} size={18} />}
+          {item.label}
+          {!scenes && <><span class="spacer"></span><Icon name="chev" size={15} /></>}
+        </button>
+      ))}
+    </div>
+  </div>
+  {/* Inactive panels stay inert so their previews do not download before selection. */}
+  {items.map(item => {
+    const Panel = item.id === active ? 'div' : 'template';
+    return (
+      <Panel id={item.id === active ? 'cw-' + group : undefined}
+        data-panel={item.id} aria-live={item.id === active ? 'polite' : undefined}>
+        {scenes && <p>{item.copy}</p>}
+        <Shot locale={locale} id={item.id} sizes={item.id === 'mobile' ? '160px' : sizes} />
+        {'href' in item && (
+          <>
+            <p>{item.copy}</p>
+            <a data-astro-reload href={item.href}>{c.guideLabel} ↗</a>
+          </>
+        )}
+        <div class="caption">
+          {item.id === 'mobile' ? c.emulated : c.actual}
+          {scenes && ' · ' + c.zoom.enlarge}
+        </div>
+      </Panel>
+    );
+  })}
+</section>

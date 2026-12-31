@@ -1,0 +1,34 @@
+---
+import type { Locale } from '../../content/site';
+import { demo } from '../../content/demo';
+import DemoNote from './DemoNote.astro';
+import Icon from './Icon.astro';
+
+interface Props { locale: Locale }
+const t = demo(Astro.props.locale);
+---
+<section class="assembly" id="compose">
+  <div class="story">
+    <h2>{t.reuse}</h2>
+    <p>{t.reuseCopy[0]}<br />{t.reuseCopy[1]}</p>
+    <button class="startnote line"><Icon name="plus" size={15} /> {t.capture}</button>
+  </div>
+  <div class="spread">
+    <div class="loose">
+      {t.sources.map(id =>
+        <button class="slip" draggable="true" data-slip={id}><DemoNote note={t.notes[id]} slip /></button>
+      )}
+    </div>
+    <div class="page">
+      <div class="meta">
+        <Icon name="pen" size={14} /> {t.draftTab}<span class="spacer"></span>
+        <button class="line reverse" disabled><Icon name="reset" size={14} /> {t.undo}</button>
+      </div>
+      <h3>{t.draft}</h3>
+      <p>{t.intro}</p>
+      <div class="used" aria-live="polite"></div>
+      <button class="line drop2"><Icon name="plus" size={16} /> {t.pick}</button>
+    </div>
+  </div>
+  <div class="caption">{t.shared}</div>
+</section>

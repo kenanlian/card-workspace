@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../../content/site';
+import { demo, shades, styles } from '../../content/demo';
+import DemoNote from './DemoNote.astro';
+import Icon from './Icon.astro';
+
+interface Props { locale: Locale }
+const t = demo(Astro.props.locale);
+const settings = ['look', 'image', 'shade', 'density'] as const;
+---
+<section class="shelf looks">
+  <div class="lookframe">
+    <div class="lookstack" data-shade="0" data-density="1" data-image="0" data-look="0">
+      {t.notes.slice(0, 3).map(note => <div class="note" data-preview={note.id}><DemoNote note={note} /></div>)}
+    </div>
+  </div>
+  <div>
+    <h2>{t.looks}</h2>
+    <p>{t.lookCopy[0]}<br />{t.lookCopy[1]}</p>
+    <div class="group">
+      {settings.map((key, idx) =>
+        <div role="group" aria-label={t.controls[idx]} class={key === 'shade' ? 'swatches' : 'tabline'}>
+          {t[key].map((label, i) =>
+            <button {...{ ['data-' + key]: i }} aria-pressed={i === (key === 'density' ? 1 : 0)}
+              data-shot={key === 'look' ? 'style-' + styles[i] : undefined}
+              style={key === 'shade' ? { background: shades[i] } : undefined}
+              aria-label={key === 'shade' ? label : undefined}>
+              {key !== 'shade' && label}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+    <div class="looklinks">
+      <button class="line" id="returnTop">{t.returnTop} <Icon name="up" size={15} /></button>
+      <button class="line" id="lookReal" data-zoom="style-default">{t.lookReal} <Icon name="plus" size={14} /></button>
+    </div>
+  </div>
+</section>

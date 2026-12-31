@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import library from '../../assets/quiet/lib.jpg';
+import type { Note } from '../../content/demo';
+
+interface Props { note: Note; slip?: boolean }
+const { note, slip } = Astro.props;
+---
+{note.pic && <Image src={library} width={640} alt="" draggable="false" loading="eager" />}
+<b>{note.title}</b>
+<span class="excerpt">{note.body}</span>
+{slip ? <span class="tag">#{note.tag}</span> : (
+  <span class="meta"><time>{note.date}</time><span>#{note.tag}</span></span>
+)}

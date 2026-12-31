@@ -1,0 +1,154 @@
+{
+  "en": {
+    "draft": "Where do we think best?",
+    "intro": "I can read for hours in the library. But when I want to write, I find myself heading for the café on the corner.",
+    "outro": "Maybe the question is simpler. Am I here to understand something, or to write the first sentence?",
+    "cards": [
+      [
+        "Library quiet",
+        "Just enough space by the window for an open book. For two hours, all I heard was turning pages and pencils on paper.",
+        "I read three chapters but could not write the first line.",
+        "Observations",
+        "lib",
+        "06.21"
+      ],
+      [
+        "Attention residue",
+        "When I leave a task, some part of me is still working on it.",
+        "A thought after reading Deep Work: giving a task a clear ending makes room for the next one.",
+        "Reading",
+        "",
+        "06.20"
+      ],
+      [
+        "Café sounds",
+        "Cups clinked. The grinder whirred. By the time the coffee arrived, I had my first paragraph.",
+        "Familiar sounds soften the edges of conversations drifting in from nearby tables.",
+        "Observations",
+        "",
+        "06.19"
+      ],
+      [
+        "Room to think",
+        "After closing a book, pause before opening another. Give those last few pages time to settle.",
+        "Leave ten minutes between two meetings this week.",
+        "Ideas",
+        "",
+        "06.18"
+      ],
+      [
+        "Waiting for tea",
+        "Nobody rushed me at the teahouse. As the leaves unfurled, the question on my mind began to unravel.",
+        "Not every pause needs filling.",
+        "Observations",
+        "",
+        "06.17"
+      ],
+      [
+        "A walk without headphones",
+        "Two blocks into the walk, I knew how to end the paragraph I had left unfinished.",
+        "A bicycle bell, then wind, then the sound of my own steps.",
+        "Ideas",
+        "",
+        "06.16"
+      ],
+      [
+        "Flow and focus",
+        "In the same seat, half an hour can fly by in five minutes or stretch on forever.",
+        "Before finding the perfect place, it might help to know what I need to do today.",
+        "Reading",
+        "",
+        "06.15"
+      ],
+      [
+        "A week of focus",
+        "Try three places. Count how many pages I read and how many words I write.",
+        "Start at the same time each day. Leave the phone alone.",
+        "Ideas",
+        "",
+        "06.14"
+      ]
+    ],
+    "sources": [
+      0,
+      1,
+      3
+    ]
+  },
+  "zh": {
+    "draft": "我们在哪里思考得更好？",
+    "intro": "在图书馆，我可以连续读上两个小时。可真要写点什么，我反而会去街角那家咖啡馆。",
+    "outro": "也许我该先问问自己：今天，是想读懂一个问题，还是想写出第一句话？",
+    "cards": [
+      [
+        "图书馆的安静",
+        "窗边的位置正好够摊开一本书。两个小时里，只听见翻页和铅笔落在纸上的声音。",
+        "我读完了三章，却迟迟没有写下第一句。",
+        "观察",
+        "lib",
+        "06.21"
+      ],
+      [
+        "注意力残留",
+        "离开一件事的时候，心里往往还留着上一件事的回声。",
+        "读《深度工作》时想到，给一件事留一个明确的结尾，也是在给下一件事腾出地方。",
+        "阅读",
+        "",
+        "06.20"
+      ],
+      [
+        "咖啡馆里的背景声",
+        "杯子轻轻碰在一起，磨豆机响了一会儿。等咖啡端上来，我已经写完了开头。",
+        "熟悉的声音像一层薄幕，挡住了偶尔飘进耳朵的谈话。",
+        "观察",
+        "",
+        "06.19"
+      ],
+      [
+        "留白也是一种安排",
+        "合上书，先别急着打开下一本。给刚读过的那几页留一点时间。",
+        "这周试着在两场会议之间空出十分钟。",
+        "灵感",
+        "",
+        "06.18"
+      ],
+      [
+        "等一壶茶的时间",
+        "茶馆里没有人催我。茶叶在水里慢慢舒展开，脑子里那个问题也跟着松动了。",
+        "等待的时间，可以不必填满。",
+        "观察",
+        "",
+        "06.17"
+      ],
+      [
+        "散步时，不戴耳机",
+        "走过两个街角，忽然想起昨天那段话应该怎么收尾了。",
+        "路上先是车铃，接着是风，再后来是自己的脚步声。",
+        "灵感",
+        "",
+        "06.16"
+      ],
+      [
+        "心流与专注",
+        "坐在同一个地方，有时半小时像五分钟，有时半小时又格外漫长。",
+        "比起寻找完美的环境，也许更该先弄清今天要做的事。",
+        "阅读",
+        "",
+        "06.15"
+      ],
+      [
+        "一周的专注实验",
+        "换三个地方，记录自己读了多少页，又写下多少字。",
+        "每天都在相同的时段开始，不看手机。",
+        "灵感",
+        "",
+        "06.14"
+      ]
+    ],
+    "sources": [
+      0,
+      1,
+      3
+    ]
+  }
+}

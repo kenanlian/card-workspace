@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { getLanding, type Locale, type ShotId } from '../../content/landing';
+import { screenshot } from './shots';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  id: ShotId;
+  sizes: string;
+}
+
+const { locale, id, sizes } = Astro.props;
+const c = getLanding(locale);
+const source = screenshot(locale, id);
+// Cap the responsive preview at 3× its largest display width. The viewer
+// references the untransformed capture directly, even for smaller crops.
+const scene = ['filter', 'links', 'box', 'multi'].includes(id);
+const maxWidth = id === 'real' ? 1088 : scene ? 936 : 512;
+const width = Math.min(source.width, maxWidth);
+const widths = [...new Set([384, 512, 768, width, 1152, 1536, 2 * width, 3 * width]
+  .map(w => Math.min(w, source.width, width * 3)))];
+const comparison = id === 'explorer' || id === 'cards';
+const Wrapper = comparison ? 'div' : 'button';
+---
+
+<Wrapper class={comparison ? 'cw-compare-layer' : 'zoom'}
+  type={comparison ? undefined : 'button'}
+  data-zoom={comparison ? undefined : id}
+  aria-label={comparison ? undefined : c.zoom.enlarge + ' · ' + c.alt[id]}
+  aria-haspopup={comparison ? undefined : 'dialog'}>
+  <Image src={source} alt={c.alt[id]} widths={widths} sizes={sizes} width={width}
+    format="webp" quality={100} draggable="false" loading="lazy" decoding="async" />
+  {!comparison && <span><Icon name="plus" size={16} /></span>}
+</Wrapper>

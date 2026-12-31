@@ -104,14 +104,16 @@ captures.
 
 ## Homepage media
 
-Every landing section uses a localized clip: `hero`, `gather`, `images`, `links`,
-`search`, `drag`, `boxes`, and `bulk`. Each has an English and Chinese H.264 MP4
-and a WebP poster in `src/assets/media/clips/`. `Landing.astro` requires all pairs
-at build time. Clip alt text and captions live in `src/content/landing.ts`.
+The interactive desk and writing section share a temporary draft in memory.
+Their bilingual example notes live in `src/content/reading.json`. Real Obsidian
+captures are separate from the simulation. See [capture notes and photo credits](src/assets/quiet/README.md)
+for the source versions, framing and licensing. Each locale needs every screenshot
+listed in `src/content/landing.ts`. The earlier [video project](videos/README.md)
+remains independent of the build.
 
-Edit and render clips in the separate [`videos/`](videos/README.md) project;
-its dependencies and local rendering inputs are independent of the Astro site.
-The site build uses the rendered assets directly.
+After building, run `npm run check:landing` with Playwright Chromium installed.
+Set `CW_EVIDENCE` to a directory outside the site to save screenshots and a JSON
+report, including additional high-density and narrow-screen checks.
 
 ## Share the manual with an AI assistant
 

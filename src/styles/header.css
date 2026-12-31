@@ -1,24 +1,8 @@
-/* Site header.
-   One component and one set of rules, rendered identically by the landing page
-   and by every docs page. The two surfaces only differ in what the tool row
-   holds: docs add Pagefind's opener and mark `Docs` as where you already are. */
-
-/* One surface, whether the row sits in the landing page's own header or in the
-   one Starlight builds. Down to the tint and the blur radius: the two are the
-   same object, and the view transition between them has to read that way. */
-.cw-header,
+/* Shared brand and controls. The splash layout is scoped to .cw-header below. */
 header.header {
   background: color-mix(in oklab, var(--cw-canvas) 90%, transparent);
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
-}
-
-.cw-header {
-  position: sticky;
-  z-index: 100;
-  inset-block-start: 0;
-  height: var(--cw-header-height);
-  padding-inline: var(--sl-nav-pad-x);
 }
 
 .cw-header__inner {
@@ -323,4 +307,80 @@ a.cw-lang__option:hover {
   .cw-header__inner .cw-brand__name {
     display: none;
   }
+}
+
+.cw-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 73px;
+  padding-inline: max(5%, (100% - 1250px) / 2);
+  background: var(--paper);
+  transition: box-shadow .3s;
+}
+
+.cw-header.cw-scrolled {
+  background: color-mix(in srgb, var(--paper) 91%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 #8193a31c;
+}
+
+.cw-header .cw-brand { gap: 10px; color: var(--ink); }
+.cw-header .cw-brand__mark { width: 32px; height: 32px; }
+.cw-header .cw-brand__name { display: block; line-height: 1.2; font-family: inherit; font-size: 20px; font-weight: 690; letter-spacing: -.04em; }
+.cw-header .cw-header__tools { gap: 22px; font-weight: 520; font-size: 14px; }
+.cw-header .cw-tool {
+  padding-inline: 0;
+  height: 36px;
+  min-width: 27px;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+.cw-header .cw-switch { font-size: 13px; }
+.cw-header .cw-tool:hover { color: var(--blue); background: transparent; }
+.cw-header .cw-header-install {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding-inline: 17px;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 100px;
+  font-weight: 550;
+  white-space: nowrap;
+  box-shadow: 0 2px 3px #0001;
+}
+.cw-header .cw-header-install:hover { background: color-mix(in srgb, var(--ink) 88%, var(--paper)); }
+
+@media (max-width: 800px) {
+  .cw-header { height: 62px; padding-inline: 4%; }
+  .cw-header .cw-brand { gap: 7px; }
+  .cw-header .cw-brand__mark { width: 27px; height: 27px; }
+  .cw-header .cw-brand__name { font-size: 17px; }
+  .cw-header .cw-header__tools { gap: 13px; font-size: 13px; }
+  .cw-header .cw-header-install { padding-inline: 13px; height: 32px; }
+}
+@media (max-width: 680px) {
+  .cw-header { height: 60px; }
+  .cw-header .cw-header__tools { gap: 10px; font-size: 12px; }
+  .cw-header .cw-brand__name { font-size: 16px; }
+  .cw-header .cw-github { display: none; }
+  .cw-header .cw-header-install { padding-inline: 12px; }
+}
+@media (max-width: 460px) {
+  .cw-header .cw-brand__name { font-size: 15px; }
+  .cw-header .cw-brand__mark { width: 26px; height: 26px; }
+}
+@media (max-width: 379px) {
+  .cw-header .cw-docs { display: none; }
+}
+@media (max-width: 370px) {
+  .cw-header .cw-header__tools { gap: 4px; }
+  .cw-header .cw-brand__mark { width: 23px; height: 23px; }
+  .cw-header .cw-header-install { padding-inline: 9px; }
+}
+@media (max-width: 328px) {
+  .cw-header .cw-brand__name { font-size: 13px; }
 }

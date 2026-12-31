@@ -22,6 +22,8 @@ interface Props {
 const { locale, brandHref, languageHref, inDocs = false } = Astro.props;
 const c = getLanding(locale);
 
+const Tools = inDocs ? 'div' : 'nav';
+const other = locale === 'zh' ? 'en' : 'zh-CN';
 const languages = [
   { locale: 'en', label: 'English', flagSrc: usFlag, hreflang: 'en' },
   { locale: 'zh', label: '简体中文', flagSrc: cnFlag, hreflang: 'zh-CN' },
@@ -34,12 +36,12 @@ const languages = [
     <span class="cw-brand__name">Card Workspace</span>
   </a>
 
-  <a class="cw-version" href={c.versionHref} title={c.versionTitle}>
+  {inDocs && <a class="cw-version" href={c.versionHref} title={c.versionTitle}>
     <span class="cw-version__dot" aria-hidden="true"></span>
     <span>{c.version}</span>
-  </a>
+  </a>}
 
-  <div class="cw-header__tools">
+  <Tools class="cw-header__tools" aria-label={inDocs ? undefined : locale === 'zh' ? '主导航' : 'Main navigation'}>
     <slot name="search" />
 
     {
@@ -48,13 +50,18 @@ const languages = [
           {c.docsLabel}
         </span>
       ) : (
-        <a class="cw-tool" href={c.docsHref} data-astro-reload>
-          {c.docsLabel}
-        </a>
+        <>
+          <a class="cw-tool cw-docs" href={c.docsHref} data-astro-reload>{c.docsLabel}</a>
+          <a class="cw-tool cw-github" href={c.repoHref} target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="cw-tool cw-switch" href={languageHref} lang={other} hreflang={other}
+            aria-label={locale === 'zh' ? 'English' : '简体中文'}>
+            {locale === 'zh' ? 'EN' : '中文'}
+          </a>
+        </>
       )
     }
 
-    <details class="cw-lang">
+    {inDocs && <details class="cw-lang">
       <summary class="cw-tool cw-lang__trigger" aria-label={c.languageMenuLabel} title={c.languageMenuLabel}>
         <GlobeMark />
       </summary>
@@ -79,25 +86,30 @@ const languages = [
           }
         </ul>
       </nav>
-    </details>
+    </details>}
 
     <button class="cw-tool cw-theme" type="button" aria-label={c.themeLabel} title={c.themeLabel}>
-      <span class="cw-theme__light"><SunMark /></span>
-      <span class="cw-theme__dark"><MoonMark /></span>
+      <span class="cw-theme__light">{inDocs ? <SunMark /> : <MoonMark />}</span>
+      <span class="cw-theme__dark">{inDocs ? <MoonMark /> : <SunMark />}</span>
     </button>
 
-    <a class="cw-tool" href={c.repoHref} aria-label={c.repoLabel} title={c.repoLabel}>
+    {inDocs ? <a class="cw-tool" href={c.repoHref} aria-label={c.repoLabel} title={c.repoLabel}>
       <GithubMark />
-    </a>
-  </div>
+    </a> : <a class="cw-header-install" href={c.installHref} target="_blank" rel="noopener">{c.install}</a>}
+  </Tools>
 </div>
 
 <script>
   let headerDocumentListeners: AbortController | undefined;
 
+  document.addEventListener('astro:before-swap', () => headerDocumentListeners?.abort());
+
   // The client router replaces the body on navigation, so bind on every page
   // load rather than once at module evaluation.
   document.addEventListener('astro:page-load', () => {
+    headerDocumentListeners?.abort();
+    headerDocumentListeners = new AbortController();
+    const { signal } = headerDocumentListeners;
     const buttons = document.querySelectorAll<HTMLButtonElement>('.cw-theme');
 
     const syncPressedState = () => {
@@ -111,13 +123,10 @@ const languages = [
         document.documentElement.dataset.theme = nextTheme;
         localStorage.setItem('starlight-theme', nextTheme);
         syncPressedState();
-      });
+      }, { signal });
     });
 
     syncPressedState();
-
-    headerDocumentListeners?.abort();
-    headerDocumentListeners = new AbortController();
 
     document.addEventListener(
       'click',
@@ -126,7 +135,7 @@ const languages = [
           if (!menu.contains(event.target as Node)) menu.open = false;
         });
       },
-      { signal: headerDocumentListeners.signal }
+      { signal }
     );
 
     document.querySelectorAll<HTMLDetailsElement>('.cw-lang').forEach((menu) => {
@@ -134,7 +143,7 @@ const languages = [
         if (event.key !== 'Escape' || !menu.open) return;
         menu.open = false;
         menu.querySelector<HTMLElement>('.cw-lang__trigger')?.focus();
-      });
+      }, { signal });
     });
   });
 </script>

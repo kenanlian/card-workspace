@@ -47,7 +47,7 @@ try {
   for (const lang of ['en', 'zh']) {
     const path = base + lang + '/';
     await page.goto(origin + path);
-    assert.equal(await page.locator('.cw-version').getAttribute('href'),
+    assert.equal(await page.locator('.cw-footer a[title]').getAttribute('href'),
       'https://github.com/kenanlian/obsidian-card-workspace/releases/tag/1.7.0');
     assert.equal(await row.count(), 0);
     await page.locator(`.cw-header__tools a[href="${path}guides/introduction/"]`).click();

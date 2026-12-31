@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import cafe from '../../assets/quiet/cafe.jpg';
+import type { Locale } from '../../content/site';
+import { demo } from '../../content/demo';
+import DemoNote from './DemoNote.astro';
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+import './demo.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = demo(locale);
+const { ui, notes, sources } = t;
+const counts = ui.filters.map((tag, i) => i === 0 ? notes.length : i === 4
+  ? sources.length : notes.filter(n => n.tag === tag).length);
+const optionIcons = ['clip', 'card', 'copy', 'list'] as const;
+---
+<section class="desk" id="demo" aria-label={t.live} data-library={t.library} data-state={JSON.stringify({ ui, notes, sources })}>
+  <div class="deskTop">
+    <div class="toggle">
+      <button data-mode="play" aria-pressed="true"><Icon name="cursor" size={15} /> {t.live}</button>
+      <button data-mode="real" aria-pressed="false"><Icon name="card" size={15} /> {t.real}</button>
+    </div>
+  </div>
+  <div class="photoReal" hidden>
+    <Shot locale={locale} id="real" sizes="(max-width: 680px) 90vw, min(84vw, 1080px)" />
+  </div>
+  <div class="window">
+    <div class="bar">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="modes">
+        <button class="line" data-view="read" aria-pressed="false"><Icon name="book" size={15} /> {t.read}</button>
+        <button class="line" data-view="draft" aria-pressed="true"><Icon name="pen" size={15} /> {t.draftTab}</button>
+      </div>
+      <span class="spacer"></span>
+      <button class="line new" id="new"><Icon name="plus" size={15} /> {ui.quick}</button>
+    </div>
+    <div class="panes">
+      <div class="folders">
+        <div class="vault line"><Icon name="stack" /> {t.vault}</div>
+        <div class="filters" role="group" aria-label={t.vault}>
+          {ui.filters.map((label, i) => <>
+            {i === 1 && <small>{t.tags}</small>}
+            {i === 4 && <small>{t.box}</small>}
+            <button class="line" data-tag={i} aria-pressed={i === 0}>
+              {i === 0 ? <Icon name="folder" /> : i === 4 ? <Icon name="box" /> : <i></i>}
+              {label}<span>{counts[i]}</span>
+            </button>
+          </>)}
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flowhead line">
+          <span id="feedTitle">{ui.filters[0]}</span>
+          <div class="view">
+            {t.layouts.map((label, i) =>
+              <button data-layout={i} aria-pressed={i === 0} aria-label={label} title={label}>
+                <Icon name={i ? 'list' : 'card'} size={16} />
+              </button>
+            )}
+          </div>
+        </div>
+        <div class="feed" data-shade="0" data-density="1" data-image="0" data-look="0">
+          {notes.map(note =>
+            <div class="noteWrap">
+              <button draggable="true" class="note" data-note={note.id} aria-pressed="false">
+                <DemoNote note={note} />
+              </button>
+              <button class="put" data-put={note.id} title={ui.insert} aria-label={ui.insert + ' · ' + note.title}>
+                <Icon name="plus" size={16} />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+      <div class="stage" data-release={ui.release}>
+        <article class="article reader" hidden>
+          <div class="meta">
+            <button class="mobi back"><Icon name="left" size={15} /> {t.back}</button>
+            <span class="crumb">{t.vault}　›　</span><span class="topic"></span>
+            <span class="spacer"></span>
+            <button class="keep" aria-label={ui.save}><Icon name="bookmark" size={16} /></button>
+            <button class="ref push">{ui.insert}</button>
+          </div>
+          <h2 tabindex="-1"></h2>
+          <div class="meta byline"></div>
+          <div class="contents"></div>
+          <button class="line ref related"><Icon name="clip" size={15} /><span></span></button>
+        </article>
+        <article class="article writer">
+          <div class="meta">
+            <button class="mobi back"><Icon name="left" size={15} /> {t.back}</button>
+            <span class="crumb">{t.vault}　›　</span>{t.writing}
+            <span class="spacer"></span>
+            <button class="line undo" disabled><Icon name="reset" size={14} /> {t.undo}</button>
+          </div>
+          <h2 tabindex="-1">{t.draft}</h2>
+          <p>{t.intro}</p>
+          <button class="line drop">
+            <Icon name="plus" /><span class="pc">{t.drop}</span><span class="mobi">{t.pick}</span>
+          </button>
+          <div class="inserts" aria-live="polite"></div>
+          <Image src={cafe} alt={t.cafe} width={1080} loading="eager" />
+          <p>{t.outro}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tip line liveTip">
+  <Icon name="cursor" size={16} /><span class="pc">{t.hint}</span><span class="mobi">{t.mobileHint}</span>
+</div>
+<div class="tip actualTip" hidden>{t.actual}</div>
+<dialog class="demo-dialog">
+  <button class="close" aria-label={t.close}><Icon name="close" /></button>
+  <form class="quick" autocomplete="off" hidden>
+    <h2 id="quick-title">{ui.quick}</h2>
+    <textarea maxlength="300" aria-label={t.input} aria-describedby="quick-hint" placeholder={t.placeholder} required></textarea>
+    <p id="quick-hint">{t.privacy}</p>
+    <button class="line" type="submit" disabled>{t.submit} <Icon name="next" size={16} /></button>
+  </form>
+  <div class="pick" hidden>
+    <h2 id="pick-title">{t.pick}</h2>
+    <p></p>
+    <div class="pocket"></div>
+  </div>
+  <div class="choose" hidden>
+    <h2 id="choose-title">{t.how}</h2>
+    <p></p>
+    {t.options.map(([label, hint], i) =>
+      <button class="option" data-insert={i}>
+        <Icon name={optionIcons[i]} size={21} /><span><b>{label}</b><small>{hint}</small></span>
+        <span class="spacer"></span><Icon name="chev" />
+      </button>
+    )}
+  </div>
+  <div class="source" hidden>
+    <h2 id="source-title" tabindex="-1"></h2>
+    <div class="contents"></div>
+  </div>
+</dialog>
+<div class="demo-toast" role="status"></div>
+<template id="pick-card">
+  <button class="option"><Icon name="card" /><span></span><span class="spacer"></span><Icon name="next" /></button>
+</template>
+<template id="source-link">
+  <button class="ref line"><Icon name="clip" /><span></span></button>
+</template>
+<script>
+  import './demo';
+</script>
