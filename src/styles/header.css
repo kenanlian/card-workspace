@@ -374,13 +374,12 @@ a.cw-lang__option:hover {
   .cw-header .cw-brand__mark { width: 26px; height: 26px; }
 }
 @media (max-width: 379px) {
-  .cw-header .cw-docs { display: none; }
-}
-@media (max-width: 370px) {
-  .cw-header .cw-header__tools { gap: 4px; }
+  .cw-header .cw-header__tools { gap: 6px; }
   .cw-header .cw-brand__mark { width: 23px; height: 23px; }
   .cw-header .cw-header-install { padding-inline: 9px; }
 }
-@media (max-width: 328px) {
-  .cw-header .cw-brand__name { font-size: 13px; }
+@media (max-width: 359px) {
+  .cw-header .cw-brand__mark { display: none; }
+  .cw-header .cw-brand__name { font-size: 14px; }
+  .cw-header .cw-header__tools { gap: 4px; }
 }

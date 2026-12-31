@@ -108,7 +108,7 @@ async function check(lang, width, height, dpr = 1) {
     await find(`html[data-theme="${theme}"] .cw-page`).waitFor();
     report.layouts[theme] = await layout(page, prefix + '-' + theme);
     assert.equal(report.layouts[theme].width, width);
-    for (const selector of ['.cw-theme', '.cw-switch', '#try', '#new', '[data-mode="real"]',
+    for (const selector of ['.cw-theme', '.cw-switch', '.cw-docs', '#try', '#new', '[data-mode="real"]',
       '.feed button[data-note]', '.compare input', '[data-scene]', '.startnote', '#lookReal', '[data-detail]']) {
       assert(await find(selector).first().isVisible(), prefix + ' missing ' + selector);
     }
